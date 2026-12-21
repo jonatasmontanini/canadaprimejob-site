@@ -43,7 +43,7 @@ button{cursor:pointer}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
 input,select{min-height:42px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
 input:focus,select:focus{border-color:var(--red);outline:none}
-.msg{font-weight:600;font-size:14px}.msg.ok{color:var(--ok)}.msg.err{color:var(--red)}
+.msg{font-weight:600;font-size:14px}.msg.ok{color:var(--ok)}.msg.err{color:var(--red)}.msg.gbox{background:#e8f6ee;border:1px solid #9fd8b6;border-radius:10px;padding:12px 14px}
 /* layout */
 .shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh;background:linear-gradient(90deg,var(--ink) 232px,transparent 232px)}
 .side{position:sticky;top:0;height:100vh;background:var(--ink);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
@@ -266,9 +266,15 @@ function gate(msg, err) {
   <p class="msg ${err ? 'err' : 'ok'}" id="gm" role="status">${esc(msg || '')}</p>
   ${err ? '<button class="btn out sm" type="button" id="gx">Sair desta conta</button>' : ''}</form></div>`;
   const redirectTo = location.origin + location.pathname;
-  $('#gf').addEventListener('submit', async e => { e.preventDefault(); const em = $('#ge').value.trim();
+  $('#gf').addEventListener('submit', async e => { e.preventDefault(); const em = $('#ge').value.trim(), bt = $('#gf button[type=submit]'), gm = $('#gm');
+    bt.disabled = true; bt.textContent = 'Enviando…'; gm.className = 'msg'; gm.textContent = '';
     const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: redirectTo, data: { lang: 'pt' } } });
-    $('#gm').className = 'msg ' + (error ? 'err' : 'ok'); $('#gm').textContent = error ? 'Não foi possível enviar: ' + error.message : 'Link enviado para ' + em + '. Abra o e-mail neste aparelho.' });
+    const lim = error && /rate|seconds|security purposes|over_email/i.test(error.message || '');
+    if (error && !lim) { gm.className = 'msg err'; gm.textContent = 'Não foi possível enviar: ' + error.message; bt.disabled = false; bt.textContent = 'Receber link de acesso →'; return }
+    gm.className = 'msg ' + (lim ? 'err' : 'ok gbox');
+    gm.textContent = lim ? 'Já enviamos um link há pouco para ' + em + '. Confira a caixa de entrada e o spam; você pode pedir outro quando o contador zerar.'
+      : '✓ Link enviado para ' + em + '. Confira a caixa de entrada e o spam (assunto "Seu acesso ao Canada Prime Job") e abra o link neste aparelho.';
+    let t = 60; const tick = () => { if (t <= 0) { bt.disabled = false; bt.textContent = 'Reenviar link →'; return } bt.textContent = 'Reenviar em ' + t + ' s'; t--; setTimeout(tick, 1000) }; tick() });
   $('#gg')?.addEventListener('click', () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } }));
   $('#gx')?.addEventListener('click', async () => { await sb.auth.signOut(); location.reload() });
 }

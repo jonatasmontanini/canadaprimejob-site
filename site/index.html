@@ -1570,7 +1570,9 @@ if(!RD){RD={visto:store.get('cpj-read',{})};QS={visto:store.get('cpj-ebquiz',{})
 let curEb=store.get('cpj-cur','visto');if(!EB[curEb])curEb='visto';
 const rdOf=id=>RD[id]||(RD[id]={}),qzOf=id=>QS[id]||(QS[id]={});
 const nRead=id=>Object.keys(rdOf(id)).length,qok=id=>Object.keys(qzOf(id)).filter(i=>qzOf(id)[i]===EB[id].QZ[i][2]).length;
-function xpTotal(){return indXP()+buyOk().length*BXP+MS.reduce((a,m)=>a+(done[m.id]?m.x:0),0)+Object.keys(EB).reduce((a,id)=>a+nRead(id)*10+qok(id)*20,0)}
+const FITXP=15;
+function fitXP(){const f=store.get('cpj-fit',{});return f&&typeof f==='object'?Object.keys(f).length*FITXP:0}
+function xpTotal(){return fitXP()+indXP()+buyOk().length*BXP+MS.reduce((a,m)=>a+(done[m.id]?m.x:0),0)+Object.keys(EB).reduce((a,id)=>a+nRead(id)*10+qok(id)*20,0)}
 function lvlInfo(){const xp=xpTotal();let li=0;LV.forEach((l,i)=>{if(xp>=l[0])li=i});const nx=LV[li+1];return{xp,name:LV[li][1],nx,pct:nx?(xp-LV[li][0])/(nx[0]-LV[li][0])*100:100}}
 
 /* Indicação: link pessoal ?ref=, XP vem de cpj-ind (o backend preenche) */

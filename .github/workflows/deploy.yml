@@ -1,5 +1,5 @@
 # Publica o site no Cloudflare Pages (projeto canadaprimejob) a cada push na main.
-# Segredos do repositório: CLOUDFLARE_API_TOKEN (permissão "Cloudflare Pages: Edit") e CLOUDFLARE_ACCOUNT_ID.
+# Segredos do repositório: CLOUDFLARE_API_TOKEN (permissão "Cloudflare Pages: Edit").
 name: Publicar site
 on:
   push:
@@ -16,5 +16,5 @@ jobs:
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          accountId: 2c4179de27e46c91944514dbb37ded1e
           command: pages deploy site --project-name=canadaprimejob --branch=main

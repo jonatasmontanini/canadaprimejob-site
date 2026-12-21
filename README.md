@@ -5,4 +5,3 @@ Cada push na branch `main` publica sozinho no Cloudflare Pages (projeto `canadap
 
 Segredos do repositório (Settings > Secrets and variables > Actions):
 - `CLOUDFLARE_API_TOKEN`: token com permissão "Cloudflare Pages: Edit"
-- `CLOUDFLARE_ACCOUNT_ID`: 2c4179de27e46c91944514dbb37ded1e

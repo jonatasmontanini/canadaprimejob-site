@@ -13,9 +13,9 @@
 
   var FN = C.supabaseUrl.replace(/\/$/, '') + '/functions/v1/lead';
   // chaves sincronizadas: as atuais e variações por e-book (ex.: cpj-read-wpg, cpj-ebquiz-wpg)
-  var SYNC_RE = /^cpj-(done|read|ebquiz|rd2|qz2|cur|calc|quiz|fin|xp|perfil|buy|streak)(-[a-z0-9-]{1,30})?$/;
+  var SYNC_RE = /^cpj-(done|read|ebquiz|rd2|qz2|cur|calc|quiz|fin|xp|perfil|buy|streak|fit)(-[a-z0-9-]{1,30})?$/;
   var isSync = function (k) { return SYNC_RE.test(k) };
-  var isUnion = function (k) { return /^cpj-(done|read|ebquiz|buy|perfil)/.test(k) };
+  var isUnion = function (k) { return /^cpj-(done|read|ebquiz|buy|perfil|fit)/.test(k) };
   var syncKeys = function () { var o = []; for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (isSync(k)) o.push(k) } return o };
   var rawSet = Storage.prototype.setItem, rawGet = Storage.prototype.getItem, rawDel = Storage.prototype.removeItem;
   var ls = window.localStorage, ss = window.sessionStorage;

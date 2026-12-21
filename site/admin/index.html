@@ -262,14 +262,14 @@ function gate(msg, err) {
   <form id="gf"><h2>Entrar no painel</h2><p style="color:var(--soft)">Sem senha: enviamos um link de acesso para o seu e-mail.</p>
   <label>E-mail<input id="ge" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
   <button class="btn" type="submit">Receber link de acesso →</button>
-  <button class="btn out" type="button" id="gg">Entrar com Google</button>
+  ${(window.CPJ_CONFIG || {}).google ? '<button class="btn out" type="button" id="gg">Entrar com Google</button>' : ''}
   <p class="msg ${err ? 'err' : 'ok'}" id="gm" role="status">${esc(msg || '')}</p>
   ${err ? '<button class="btn out sm" type="button" id="gx">Sair desta conta</button>' : ''}</form></div>`;
   const redirectTo = location.origin + location.pathname;
   $('#gf').addEventListener('submit', async e => { e.preventDefault(); const em = $('#ge').value.trim();
-    const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } });
+    const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: redirectTo, data: { lang: 'pt' } } });
     $('#gm').className = 'msg ' + (error ? 'err' : 'ok'); $('#gm').textContent = error ? 'Não foi possível enviar: ' + error.message : 'Link enviado para ' + em + '. Abra o e-mail neste aparelho.' });
-  $('#gg').addEventListener('click', () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } }));
+  $('#gg')?.addEventListener('click', () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } }));
   $('#gx')?.addEventListener('click', async () => { await sb.auth.signOut(); location.reload() });
 }
 

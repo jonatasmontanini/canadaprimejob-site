@@ -1,0 +1,100 @@
+<!-- Seção do app para o site (substitui a seção id=app atual). CSS com prefixo .pwa- para não colidir.
+     Cole o bloco de estilo no head (ou junto do CSS do site) e a seção no lugar da atual. O script pode ir no fim do body.
+     Os elementos escondidos em .pwa-compat mantêm os ids que o script do site ainda usa (lvl, xpt, nxt, xpb, t-m/e/f, pm, pe, pf). -->
+<style>
+.pwa{position:relative;overflow:hidden;background:#0f0c0d;color:#fff}
+.pwa::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(208,16,47,.35),transparent 65%);pointer-events:none}
+.pwa::after{content:"";position:absolute;left:-15%;bottom:-30%;width:60vw;height:60vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(circle,rgba(61,143,214,.18),transparent 65%);pointer-events:none}
+.pwa .wrap{position:relative;z-index:1}
+.pwa-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center}
+.pwa h2{color:#fff}
+.pwa .lead{color:rgba(255,255,255,.78)}
+.pwa .kick{color:#ff4a66}
+.pwa-feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 30px}
+.pwa-feat{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.pwa-feat i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--c,#d0102f);font-style:normal;font-size:18px}
+.pwa-feat b{display:block;font-size:15px}.pwa-feat span{font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.4}
+.pwa-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pwa-stage{position:relative;display:grid;place-items:center;min-height:620px;perspective:1400px}
+.pwa-phone{position:relative;width:300px;aspect-ratio:390/844;border-radius:46px;padding:11px;background:linear-gradient(145deg,#3a3335,#141112);box-shadow:0 0 0 2px #4a4244,0 60px 120px rgba(0,0,0,.6),0 0 90px rgba(208,16,47,.25);transform:rotateY(-14deg) rotateX(4deg);transition:transform .8s cubic-bezier(.2,.7,.2,1);animation:pwaFloat 6s ease-in-out infinite}
+.pwa-stage:hover .pwa-phone{transform:rotateY(-4deg) rotateX(2deg)}
+.pwa-phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;display:block}
+.pwa-phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#0a0809;z-index:2}
+@keyframes pwaFloat{50%{translate:0 -12px}}
+.pwa-badge{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:rgba(255,255,255,.96);color:#151112;box-shadow:0 20px 50px rgba(0,0,0,.45);font-weight:700;font-size:14px;animation:pwaFloat 5s ease-in-out infinite}
+.pwa-badge i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;font:900 13px 'Archivo',sans-serif;color:#fff;background:#d0102f}
+.pwa-badge small{display:block;font-weight:500;font-size:12px;color:#6b6163}
+.pwa-b1{top:12%;left:-2%;animation-delay:-1s}.pwa-b2{bottom:16%;right:-4%;animation-delay:-2.5s}.pwa-b2 i{background:#ffc21a;color:#151112}
+.pwa-b3{bottom:4%;left:6%;animation-delay:-3.5s}.pwa-b3 i{background:#2bb673}
+.pwa-install{margin-top:clamp(50px,7vw,90px);padding:clamp(22px,3vw,36px);border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.pwa-ihead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.pwa-ihead h3{font-size:clamp(22px,2.4vw,30px);margin:0;color:#fff}
+.pwa-ihead p{margin:6px 0 0;color:rgba(255,255,255,.7)}
+.pwa-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08)}
+.pwa-seg button{border:0;background:none;color:rgba(255,255,255,.75);font:700 14px 'Inter',sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer}
+.pwa-seg button[aria-selected=true]{background:#fff;color:#151112}
+.pwa-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:pw;list-style:none;margin:0;padding:0}
+.pwa-steps li{counter-increment:pw;position:relative;padding:22px 18px 18px;border-radius:20px;background:#1d1819;border:1px solid rgba(255,255,255,.08);animation:pwaIn .5s cubic-bezier(.2,.7,.2,1) both}
+.pwa-steps li:nth-child(2){animation-delay:.08s}.pwa-steps li:nth-child(3){animation-delay:.16s}
+.pwa-steps li::before{content:counter(pw);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#d0102f;color:#fff;font:900 15px 'Archivo',sans-serif;margin-bottom:12px}
+.pwa-steps b{display:block;color:#fff;margin-bottom:4px}.pwa-steps span{font-size:14px;color:rgba(255,255,255,.72);line-height:1.45}
+.pwa-steps .ico{position:absolute;top:18px;right:18px;font-size:22px;opacity:.9}
+@keyframes pwaIn{from{opacity:0;transform:translateY(14px)}}
+.pwa-note{margin:16px 0 0;font-size:13.5px;color:rgba(255,255,255,.6)}
+@media(max-width:900px){.pwa-grid{grid-template-columns:1fr}.pwa-stage{min-height:540px;order:-1}.pwa-phone{width:250px}.pwa-steps{grid-template-columns:1fr}.pwa-feats{grid-template-columns:1fr}.pwa-b1{left:0}.pwa-b2{right:0}}
+@media(prefers-reduced-motion:reduce){.pwa-phone,.pwa-badge,.pwa-steps li{animation:none}}
+</style>
+
+<section class="band pwa" id="app">
+ <div class="pwa-compat" hidden aria-hidden="true"><span id="lvl"></span><span id="xpt"></span><span id="nxt"></span><i id="xpb"></i><button id="t-m"></button><button id="t-e"></button><button id="t-f"></button><div id="pm"></div><div id="pe"></div><div id="pf"></div></div>
+ <div class="wrap">
+  <div class="pwa-grid">
+   <div>
+    <span class="kick rv">App Prime Plan</span>
+    <h2 class="rv" style="--d:1">Seu plano para o Canadá, no bolso</h2>
+    <p class="lead rv" style="--d:2">Os 19 e-books com capítulos para marcar e perguntas que valem XP, missões, diagnóstico, escolas por cidade, cursos e a meta financeira da mudança. Grátis, e a mesma conta funciona aqui no site.</p>
+    <div class="pwa-feats">
+     <div class="pwa-feat rv" style="--d:3"><i>📚</i><div><b>E-books que dão XP</b><span>+10 por capítulo, +20 por pergunta certa.</span></div></div>
+     <div class="pwa-feat rv" style="--d:4;--c:#ffc21a"><i>🎯</i><div><b>Missões e níveis</b><span>De Sonhador a Pronto para embarcar.</span></div></div>
+     <div class="pwa-feat rv" style="--d:5;--c:#1d5f8f"><i>🏫</i><div><b>Escolas por cidade</b><span>10 cidades e 50 instituições.</span></div></div>
+     <div class="pwa-feat rv" style="--d:6;--c:#1f6b55"><i>💰</i><div><b>Meta da mudança</b><span>Prova de fundos oficial e quando você chega lá.</span></div></div>
+    </div>
+    <div class="pwa-btns rv" style="--d:7">
+     <a class="btn b-red" href="app/">Abrir o app grátis <span class="ar">→</span></a>
+     <a class="btn b-glass" href="#pwa-instalar">Como instalar</a>
+     <button class="btn b-glass" type="button" data-area="painel">Entrar pelo site</button>
+    </div>
+   </div>
+   <div class="pwa-stage rv z" style="--d:2" aria-hidden="true">
+    <div class="pwa-phone"><img src="img/app-home.jpg" alt="" loading="lazy" width="390" height="844"></div>
+    <div class="pwa-badge pwa-b1"><i>+50</i><div>Perfil completo<small>XP desbloqueado</small></div></div>
+    <div class="pwa-badge pwa-b2"><i>Nv 3</i><div>Candidato<small>faltam 130 XP</small></div></div>
+    <div class="pwa-badge pwa-b3"><i>✓</i><div>Capítulo lido<small>+10 XP</small></div></div>
+   </div>
+  </div>
+
+  <div class="pwa-install rv" id="pwa-instalar">
+   <div class="pwa-ihead">
+    <div><h3>Instale em 3 toques</h3><p>Sem loja de aplicativos: o Prime Plan vai direto para a tela inicial e abre em tela cheia.</p></div>
+    <div class="pwa-seg" role="tablist" aria-label="Seu aparelho">
+     <button role="tab" data-pwa="and" aria-selected="true">Android</button>
+     <button role="tab" data-pwa="ios" aria-selected="false">iPhone</button>
+     <button role="tab" data-pwa="pc" aria-selected="false">Computador</button>
+    </div>
+   </div>
+   <ol class="pwa-steps" id="pwa-steps"></ol>
+   <p class="pwa-note">No celular, abra <b>canadaprimejob.com/app</b>. Seus e-books, XP e plano ficam iguais no app e no site.</p>
+  </div>
+ </div>
+</section>
+
+<script>
+(()=>{const S={and:[['🌐','Abra no Chrome','Entre em canadaprimejob.com/app pelo Chrome do celular.'],['⋮','Toque em Instalar','Use o aviso "Instalar app" que aparece, ou o menu ⋮ e depois "Instalar app".'],['✅','Pronto','O ícone vermelho do Prime Plan aparece na tela inicial.']],
+ ios:[['🧭','Abra no Safari','Entre em canadaprimejob.com/app pelo Safari do iPhone.'],['⬆️','Toque em Compartilhar','É o quadrado com a seta para cima, na barra de baixo.'],['➕','Adicionar à Tela de Início','Role a lista, toque na opção e depois em "Adicionar".']],
+ pc:[['💻','Abra no Chrome ou Edge','Clique em "Abrir o app grátis" aqui em cima.'],['⤓','Clique em instalar','Use o ícone de instalar no fim da barra de endereço.'],['🪟','Janela própria','O Prime Plan abre como um programa, com atalho no computador.']]};
+ const ol=document.getElementById('pwa-steps'),tabs=document.querySelectorAll('[data-pwa]');if(!ol)return;
+ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ function draw(k){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.pwa===k));ol.innerHTML=S[k].map(s=>`<li><span class="ico">${s[0]}</span><b>${esc(s[1])}</b><span>${esc(s[2])}</span></li>`).join('')}
+ tabs.forEach(b=>b.addEventListener('click',()=>draw(b.dataset.pwa)));
+ draw(/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'and':'pc')})();
+</script>

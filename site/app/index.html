@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="../js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prime Plan · Canada Prime Job</title>
+<!--og-->
+<meta name="description" content="100% grátis, sem cartão e sem loja de apps: e-books com XP, missões, diagnóstico, escolas e a meta financeira da mudança.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Canada Prime Job">
+<meta property="og:title" content="Prime Plan: o app grátis para planejar o trabalho no Canadá">
+<meta property="og:description" content="100% grátis, sem cartão e sem loja de apps: e-books com XP, missões, diagnóstico, escolas e a meta financeira da mudança.">
+<meta property="og:url" content="https://canadaprimejob.com/app/">
+<meta property="og:image" content="https://canadaprimejob.com/img/og-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Canada Prime Job">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prime Plan: o app grátis para planejar o trabalho no Canadá">
+<meta name="twitter:description" content="100% grátis, sem cartão e sem loja de apps: e-books com XP, missões, diagnóstico, escolas e a meta financeira da mudança.">
+<meta name="twitter:image" content="https://canadaprimejob.com/img/og-pt.jpg">
+<meta name="theme-color" content="#d0102f">
+<!--/og-->
+<meta name="description" content="Seu plano para trabalhar no Canadá: e-books com XP, missões, diagnóstico, escolas, cursos e plano financeiro.">
+<meta name="theme-color" content="#0f0c0d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prime Plan">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="../js/config.js"></script>
+<script src="../js/cpj-backend.js"></script>
+<script src="../js/cursos.js"></script>
+<script src="data.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0f0c0d;--bg2:#161213;--card:#1d1819;--card2:#241e1f;--line:#30282a;--ink:#f7f1f1;--soft:#b9aeb0;--mute:#8b7f81;
+--red:#d0102f;--red2:#ff4a66;--gold:#ffc21a;--green:#2bb673;--blue:#3d8fd6;
+--h:'Archivo','Inter',system-ui,sans-serif;--f:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f)}
+body{min-height:100dvh;overflow-x:hidden}
+h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0 0 .4em;letter-spacing:-.02em}
+h1{font-size:30px;font-weight:900}h2{font-size:24px;font-weight:800}h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 .8em}a{color:inherit}img{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.shell{max-width:560px;margin:0 auto;min-height:100dvh;position:relative;background:var(--bg)}
+@media(min-width:700px){body{background:radial-gradient(1200px 700px at 20% -10%,rgba(208,16,47,.25),transparent 60%),radial-gradient(900px 600px at 110% 110%,rgba(61,143,214,.15),transparent 60%),#0a0809}.shell{box-shadow:0 0 0 1px var(--line),0 40px 120px rgba(0,0,0,.6)}}
+/* topo */
+.top{position:sticky;top:0;z-index:20;padding:calc(var(--st) + 10px) 18px 10px;display:flex;align-items:center;gap:12px;background:rgba(15,12,13,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05)}
+.logo{display:flex;align-items:center;gap:9px;font:900 17px var(--h);text-decoration:none}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--red);box-shadow:0 6px 18px rgba(208,16,47,.45)}
+.logo svg{width:20px;height:20px}
+.logo small{display:block;font:600 11px var(--f);color:var(--mute);letter-spacing:.02em}
+.logo span{white-space:nowrap}
+@media(max-width:420px){.logo small{display:none}.top{gap:8px;padding-left:14px;padding-right:14px}}
+.xpchip{white-space:nowrap;margin-left:auto;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px;cursor:pointer}
+.xpchip b{color:var(--gold)}
+.xpchip .fl{font-size:15px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 15px var(--h);background:linear-gradient(140deg,var(--red),#7d0a1e);border:2px solid rgba(255,255,255,.15);cursor:pointer;flex:none}
+/* views */
+main{padding:16px 18px calc(110px + var(--sb))}
+.view{animation:vin .45s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec{margin-top:26px}
+.sec>.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sec>.hd h2{font-size:19px;margin:0}
+.lnk{background:none;border:0;padding:0;color:var(--red2);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;font:700 15px var(--f);cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s;position:relative;overflow:hidden}
+.btn:active{transform:scale(.97)}
+.b-red{background:var(--red);color:#fff;box-shadow:0 10px 26px rgba(208,16,47,.4)}
+.b-gold{background:var(--gold);color:#151112;box-shadow:0 10px 26px rgba(255,194,26,.3)}
+.b-out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.b-glass{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.btn.full{width:100%}
+.btn.sm{min-height:40px;padding:0 16px;font-size:13.5px}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:sh 3.6s 1s infinite}
+.b-out::after,.b-glass::after{display:none}
+@keyframes sh{0%,70%{left:-80%}100%{left:130%}}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
+.tag.red{background:rgba(208,16,47,.18);color:var(--red2)}.tag.gold{background:rgba(255,194,26,.16);color:var(--gold)}.tag.green{background:rgba(43,182,115,.16);color:#57d896}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+/* hero do nível */
+.lvlcard{position:relative;overflow:hidden;border-radius:26px;padding:22px;background:linear-gradient(150deg,#e2163a 0%,#9b0a22 55%,#3b0610 100%);box-shadow:0 24px 60px rgba(208,16,47,.35)}
+.lvlcard::before{content:"";position:absolute;right:-60px;top:-60px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
+.lvlcard .leafbg{position:absolute;right:-26px;bottom:-34px;width:170px;opacity:.12;transform:rotate(-12deg)}
+.lvlrow{display:flex;align-items:center;gap:18px;position:relative}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:rgba(255,255,255,.18)}.ring .fgc{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset 1.2s var(--ease)}
+.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 22px var(--h);text-align:center;line-height:1}
+.ring b small{display:block;font:700 10px var(--f);opacity:.8;margin-top:3px;letter-spacing:.05em}
+.lvlcard h1{color:#fff;margin:2px 0 4px;font-size:26px}
+.lvlcard p{color:rgba(255,255,255,.85);margin:0;font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;position:relative}
+.stats div{background:rgba(0,0,0,.22);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font:900 20px var(--h)}.stats span{display:block;font-size:11.5px;line-height:1.3;color:rgba(255,255,255,.8)}
+/* grade de atalhos */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 4px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer;text-decoration:none;font-size:12px;font-weight:600;text-align:center;transition:transform .2s var(--ease)}
+.tile:active{transform:scale(.95)}
+.tile i{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--c,var(--red))}
+.tile svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* banner perfil */
+.promo{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(110deg,rgba(255,194,26,.16),rgba(255,194,26,.04));border:1px solid rgba(255,194,26,.35);cursor:pointer;text-align:left;width:100%}
+.promo .pi{width:44px;height:44px;border-radius:14px;background:var(--gold);display:grid;place-items:center;flex:none;font:900 14px var(--h);color:#151112}
+.promo b{display:block}.promo small{color:var(--soft)}
+.promo .go{margin-left:auto;color:var(--gold);font-weight:800;white-space:nowrap}
+/* continue */
+.cont{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.cv{aspect-ratio:3/4;border-radius:14px;display:flex;align-items:flex-end;padding:10px;color:#fff;font:800 12px/1.15 var(--h);background-size:cover;background-position:center;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12);position:relative;overflow:hidden}
+.cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:rgba(0,0,0,.25)}
+.cv::after{content:"E-BOOK";position:absolute;top:9px;left:14px;font:700 8.5px var(--f);letter-spacing:.12em;opacity:.8}
+.cv span{position:relative;padding-left:4px}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--red),var(--red2));transition:width .8s var(--ease)}
+.small{font-size:13px;color:var(--soft)}
+/* listas de missões */
+.ms{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);cursor:pointer;margin-bottom:8px;transition:background .25s,border-color .25s,transform .15s}
+.ms:active{transform:scale(.985)}
+.ms .ck{width:26px;height:26px;border-radius:9px;border:2px solid #4a4042;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none;transition:all .25s var(--ease)}
+.ms .tx{flex:1;font-weight:600;font-size:14.5px;line-height:1.3}
+.ms .tx small{display:block;font-weight:500;font-size:12px;color:var(--mute);margin-top:2px}
+.ms .x{font:800 13px var(--h);color:var(--gold);white-space:nowrap}
+.ms.done{background:rgba(43,182,115,.09);border-color:rgba(43,182,115,.35)}
+.ms.done .ck{background:var(--green);border-color:var(--green);color:#fff;transform:rotate(-8deg) scale(1.05)}
+.ms.done .tx{color:var(--soft)}
+.grp{font:700 12px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 2px 8px}
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 6px;margin:0 -18px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;scroll-snap-align:start;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:#fff;color:#151112;border-color:#fff}
+/* e-books */
+.books{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.book{background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.book .cv{font-size:14px;padding:14px;transition:transform .3s var(--ease)}
+.book:active .cv{transform:scale(.97)}
+.book h3{font-size:14px;margin:10px 0 2px;line-height:1.25}
+.book .bar{height:5px;margin:6px 0 0}
+.mine{position:absolute;top:8px;right:8px;z-index:1;background:var(--gold);color:#151112;font:800 10px var(--f);padding:3px 8px;border-radius:999px}
+/* leitor */
+.rhero{position:relative;border-radius:26px;overflow:hidden;padding:22px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center}
+.rhero h1{color:#fff;font-size:26px}
+.back{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:0;border-radius:999px;padding:8px 14px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;position:absolute;top:14px;left:14px;backdrop-filter:blur(8px)}
+.back.plain{position:static;background:var(--card);margin-bottom:14px}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+.qa b{display:block;margin-bottom:10px;font-size:15px}
+.qa .op{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);margin-bottom:7px;cursor:pointer;font-weight:500}
+.qa .op.ok{background:rgba(43,182,115,.16);border-color:var(--green);color:#7ff0b5}
+.qa .op.no{background:rgba(208,16,47,.14);border-color:var(--red);color:#ff8fa1}
+.qa .op:disabled{cursor:default}
+.qa small{color:var(--soft)}
+/* cursos */
+.courses{display:grid;gap:14px}
+.course{border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;width:100%;display:block}
+.course .ph{height:150px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding:12px}
+.course .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,8,9,.9))}
+.course .ph>*{position:relative}
+.course .bd{padding:14px 16px 16px}
+.course h3{margin:0 0 4px}
+.course p{color:var(--soft);font-size:13.5px;margin:0 0 10px}
+.course .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.xpb{display:inline-flex;align-items:center;gap:5px;font:800 12.5px var(--h);color:var(--gold)}
+.owned{background:rgba(43,182,115,.16);color:#57d896;font:800 11px var(--f);padding:4px 9px;border-radius:999px}
+/* página de venda dentro do app */
+.sp-hero{position:relative;margin:-16px -18px 0;min-height:330px;padding:70px 20px 24px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center}
+.sp-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,13,.2),rgba(15,12,13,.96))}
+.sp-hero>*{position:relative}
+.sp-hero>.back{position:absolute;top:14px;left:18px}
+.buybar .btn{white-space:nowrap}
+.sp-hero h1{font-size:28px}
+.sp-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sp-list li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.sp-list li i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(43,182,115,.18);color:#57d896;font-style:normal;font-weight:900}
+.reward{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:linear-gradient(120deg,rgba(255,194,26,.2),rgba(208,16,47,.15));border:1px solid rgba(255,194,26,.4)}
+.reward .big{font:900 28px var(--h);color:var(--gold);white-space:nowrap}
+.buybar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + var(--sb));width:min(560px,100%);padding:12px 18px;background:linear-gradient(180deg,transparent,rgba(15,12,13,.95) 30%);z-index:15}
+/* escolas */
+.schools{display:grid;gap:12px}
+.school{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.mono{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:900 15px var(--h);color:#fff;background:linear-gradient(140deg,var(--sc,var(--red)),#151112)}
+.school h3{font-size:15px;margin:2px 0}
+.school .btn{grid-column:1/-1}
+.cityhero{position:relative;border-radius:24px;overflow:hidden;padding:20px;margin-bottom:14px;background:linear-gradient(140deg,var(--sc,var(--red)),#151112)}
+.cityhero h2{color:#fff;margin:2px 0 0}
+.cityhero small{color:rgba(255,255,255,.8)}
+/* formulários */
+label{display:block;font-weight:600;font-size:13.5px;margin-bottom:12px}
+input,select{display:block;width:100%;margin-top:6px;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);font-size:16px;font-weight:500}
+input:focus,select:focus{outline:2px solid var(--red);border-color:transparent}
+.opt{font-weight:500;color:var(--soft)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.fgrid .w{grid-column:1/-1}
+/* finanças */
+.fin{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.fin .ring,.fin .ring svg{width:150px;height:150px}
+.fin .ring b{font-size:30px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kv div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kv b{display:block;font:900 19px var(--h)}.kv span{font-size:12px;color:var(--mute)}
+.stk{display:flex;height:12px;border-radius:9px;overflow:hidden;margin:12px 0 8px;gap:2px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--soft)}
+.leg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:6px}
+/* diagnóstico */
+.qprog{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:12px 0 18px}
+.qprog i{display:block;height:100%;background:var(--gold);transition:width .4s var(--ease)}
+.qopt{display:block;width:100%;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin-bottom:9px;font-weight:600;cursor:pointer;transition:transform .15s,border-color .2s}
+.qopt:active{transform:scale(.98);border-color:var(--red)}
+.pbars{display:grid;gap:10px;margin:16px 0}
+.pbar{display:grid;grid-template-columns:96px 1fr 34px;gap:10px;align-items:center;font-size:13.5px;font-weight:600}
+.pbar .t{height:10px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.pbar .t i{display:block;height:100%;width:0;background:var(--blue);transition:width 1s var(--ease)}
+.pbar.low .t i{background:var(--red)}
+/* perfil */
+.me{display:flex;align-items:center;gap:14px}
+.me .av{width:64px;height:64px;font-size:26px}
+.install{position:relative;overflow:hidden;border-radius:24px;padding:20px;background:linear-gradient(140deg,#1d5f8f,#0b2a44)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:#151112;font:900 13px var(--h);display:grid;place-items:center}
+.seg{display:flex;background:var(--bg2);border-radius:999px;padding:4px;gap:4px;margin:12px 0 4px;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed=true]{background:#fff;color:#151112}
+/* barra de abas */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + var(--sb));background:rgba(20,16,17,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.07)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;text-decoration:none;font-size:11px;font-weight:600;color:var(--mute);position:relative}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.tabbar a[aria-current=page]{color:#fff}
+.tabbar a[aria-current=page] svg{transform:translateY(-2px);stroke:var(--red2)}
+.tabbar a[aria-current=page]::before{content:"";position:absolute;top:-8px;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--red)}
+/* cadastro */
+.onb{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg)}
+.onb .wrap{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+.onb .ph{position:relative;flex:1 0 46vh;min-height:300px;background:url(../img/aeroporto.jpg) center 30%/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--st) + 20px) 22px 26px}
+.onb .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,13,.25),rgba(15,12,13,.15) 40%,var(--bg))}
+.onb .ph>*{position:relative}
+.onb h1{font-size:34px;color:#fff}
+.onb h1 em{font-style:normal;color:var(--gold)}
+.onb .fm{padding:6px 22px calc(26px + var(--sb))}
+.perks{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.perks span{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.fine{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);animation:fd .25s}
+.sheet .in{width:min(560px,100%);max-height:92dvh;overflow-y:auto;background:var(--bg2);border-radius:26px 26px 0 0;padding:10px 20px calc(22px + var(--sb));animation:up .4s var(--ease);border-top:1px solid var(--line)}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:#4a4042;margin:0 auto 14px}
+@keyframes fd{from{opacity:0}}@keyframes up{from{transform:translateY(100%)}}
+.x{position:absolute}
+/* efeitos */
+.burst{position:fixed;z-index:90;pointer-events:none;font:900 20px var(--h);color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6);animation:bu 1s var(--ease) forwards}
+@keyframes bu{to{transform:translateY(-70px) scale(1.25);opacity:0}}
+.conf{position:fixed;z-index:90;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:cf 1s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(96px + var(--sb));transform:translateX(-50%);z-index:95;background:#fff;color:#151112;padding:12px 18px;border-radius:16px;font-weight:700;font-size:14px;box-shadow:0 16px 40px rgba(0,0,0,.5);animation:tin .35s var(--ease);max-width:calc(100% - 32px);text-align:center}
+@keyframes tin{from{opacity:0;transform:translate(-50%,16px)}}
+.lvup{position:fixed;inset:0;z-index:96;display:grid;place-items:center;background:rgba(0,0,0,.7);animation:fd .3s}
+.lvup .in{text-align:center;padding:32px;border-radius:28px;background:linear-gradient(150deg,#e2163a,#5c0714);width:min(340px,86vw);animation:pop .6s var(--ease)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.lvup b{display:block;font:900 34px var(--h);margin:6px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.reader{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#fff;animation:fd .25s}
+.reader .rbar{display:flex;align-items:center;gap:10px;padding:calc(var(--st) + 8px) 12px 8px;background:#0f0c0d;color:#fff;border-bottom:1px solid var(--line)}
+.reader .rbar .rb{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.reader .rinfo{flex:1;min-width:0}.reader .rinfo b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader .rinfo .bar{height:5px;margin:5px 0 0}
+.reader .rxp{font:800 13px var(--h);color:var(--gold);white-space:nowrap}
+.reader .rpdf{color:rgba(255,255,255,.6);font-size:12px;text-decoration:underline;white-space:nowrap}
+.reader iframe{flex:1;width:100%;border:0;background:#fff}
+.dsc{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:linear-gradient(120deg,rgba(208,16,47,.28),rgba(255,194,26,.12));border:1px solid rgba(255,194,26,.35)}
+.dsc .pc{flex:none;font:900 30px var(--h);color:var(--gold);white-space:nowrap}
+.free{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(43,182,115,.12);border:1px solid rgba(43,182,115,.4);font-size:13px;font-weight:600;color:#7ff0b5}
+.free b{width:100%;color:#fff;font:800 15px var(--h)}
+.offline{position:fixed;top:calc(var(--st) + 64px);left:50%;transform:translateX(-50%);z-index:25;background:var(--gold);color:#151112;font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="top">
+  <a class="logo" href="#inicio" aria-label="Prime Plan, início"><i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 2l2.6 5.4 3-1.6-1.2 6.6 4.2-4.4.8 2.6 4.6-1-1.6 4.8 1.8 1-6.6 5.2.8 2.6-6.4-.8.2 6.6h-2.4l.2-6.6-6.4.8.8-2.6-6.6-5.2 1.8-1L4 9.6l4.6 1 .8-2.6 4.2 4.4-1.2-6.6 3 1.6z"/></svg></i><span>Prime Plan<small>Canada Prime Job</small></span></a>
+  <button class="xpchip" id="xpchip" type="button" aria-label="Seu XP"><span class="fl" aria-hidden="true">🔥</span><span id="streak">1</span><span style="opacity:.4">|</span><b id="a-xp">0 XP</b></button>
+  <button class="av" id="avbtn" type="button" aria-label="Meu perfil">?</button>
+  <span id="a-lvl" hidden></span><span id="loginlbl" hidden></span>
+ </header>
+ <main id="view" aria-live="polite"></main>
+</div>
+
+<nav class="tabbar" aria-label="Seções do app">
+ <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Início</a>
+ <a href="#ebooks" data-tab="ebooks"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M8 9h8M8 13h6"/></svg>E-books</a>
+ <a href="#missoes" data-tab="missoes"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>Missões</a>
+ <a href="#cursos" data-tab="cursos"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg>Cursos</a>
+ <a href="#perfil" data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a>
+</nav>
+
+<!-- cadastro simples: nome + e-mail. Os ids lform/li-nome/li-email são os mesmos do site, para o login real (js/cpj-backend.js) funcionar aqui também -->
+<section class="onb" id="onb" hidden aria-label="Criar conta">
+ <div class="wrap">
+  <div class="ph">
+   <span class="tag gold" style="align-self:flex-start;margin-bottom:12px">App Prime Plan · 100% grátis</span>
+   <h1>Seu plano para o Canadá, <em>no bolso</em></h1>
+   <p style="color:rgba(255,255,255,.85);margin:0">Missões, XP, e-books com perguntas, escolas por cidade e a meta financeira da mudança.</p>
+  </div>
+  <div class="fm">
+   <div class="free" style="margin-bottom:14px"><b>Grátis para usar</b><span>✓ Sem cartão de crédito</span><span>✓ Sem assinatura</span><span>✓ Sem passar pela loja de apps</span></div>
+   <div class="perks"><span>🎯 Diagnóstico</span><span>📚 E-books com XP</span><span>🏫 Escolas</span><span>💰 Meta da mudança</span></div>
+   <form id="lform">
+    <label>Seu nome<input id="li-nome" autocomplete="given-name" required placeholder="Como quer ser chamado"></label>
+    <label>E-mail<input id="li-email" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+    <button class="btn b-red full" type="submit" id="onb-go">Criar minha conta grátis →</button>
+   </form>
+   <p class="fine">Leva 10 segundos. Sem senha: a mesma conta vale no site e no app. Completar o perfil depois vale +50 XP.</p>
+   <p class="fine" style="margin-top:4px">Ao continuar, você aceita receber os materiais e e-mails do Canada Prime Job. Dá para sair quando quiser.</p>
+  </div>
+ </div>
+</section>
+
+<button id="a-out" hidden type="button">Sair</button>
+
+<script>
+(()=>{
+'use strict';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LEAF='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 2l2.6 5.4 3-1.6-1.2 6.6 4.2-4.4.8 2.6 4.6-1-1.6 4.8 1.8 1-6.6 5.2.8 2.6-6.4-.8.2 6.6h-2.4l.2-6.6-6.4.8.8-2.6-6.6-5.2 1.8-1L4 9.6l4.6 1 .8-2.6 4.2 4.4-1.2-6.6 3 1.6z"/></svg>';
+const IMG='../img/',PDF='../files/';
+
+/* ---------- modelo de XP (igual ao do site) ---------- */
+if(!MS.find(m=>m.id==='perfil'))MS.splice(4,0,{id:'perfil',t:'Completar seu perfil',p:'Começo',x:50});
+const CC=window.CPJ_CURSOS||null;
+const BUYXP=(CC&&CC.BXP)||250; // XP por curso com compra aprovada (cpj-buy st:'ok')
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// cursos: usa site/js/cursos.js (mesmos dados das páginas de venda do site) e cai para a lista embutida
+const GN={idi:'Idiomas',car:'Carreira',tec:'Tecnologia',ofi:'Ofícios',sau:'Saúde'};
+const G2P={idi:'idi',tec:'pro',ofi:'pro',sau:'pro',car:'exp'},P2G={idi:'idi',pro:'tec',exp:'car',net:'car'};
+let COURSES=courses.map(c=>Object.assign({},c,{id:slug(c.t),g:P2G[c.p],area:PN[c.p],ar:{}}));
+if(CC&&Array.isArray(CC.CR)&&CC.CR.length){const AR=CC.AR||{};
+ COURSES=CC.CR.map(c=>{const ar=AR[c.a]||{};return{id:String(c.id),t:c.t,d:c.d||'',g:ar.g||'car',p:c.a==='car'?'net':(G2P[ar.g]||'exp'),img:ar.img||'estudo',pos:ar.pos||'50% 40%',col:ar.c,area:ar.n||'',ar,prod:c.pr||'',price:c.pre||'',n:c.n,r:c.r,fm:c.fm||'Curso',pu:c.pu||'',pri:c.p||2,ty:'Afiliado',url:c.l||'',sale:'../#curso-'+encodeURIComponent(c.id)}})
+  .sort((a,b)=>(!!b.url-!!a.url)||(a.pri-b.pri)||((b.r||0)-(a.r||0)));
+ const o=courses.find(c=>c.ty==='Nosso curso');o&&COURSES.push(Object.assign({},o,{id:'prime-job',g:'car',area:'Canada Prime Job',ar:{}}))}
+let done=store.get('cpj-done',{});
+let RD=store.get('cpj-rd2',null),QS=store.get('cpj-qz2',null);
+if(!RD){RD={visto:store.get('cpj-read',{})};QS={visto:store.get('cpj-ebquiz',{})}}
+let curEb=store.get('cpj-cur','visto');if(!EB[curEb])curEb='visto';
+let BUY=store.get('cpj-buy',{});
+const rdOf=id=>RD[id]||(RD[id]={}),qzOf=id=>QS[id]||(QS[id]={});
+const nRead=id=>Object.keys(rdOf(id)).length,qok=id=>Object.keys(qzOf(id)).filter(i=>qzOf(id)[i]===EB[id].QZ[i][2]).length;
+const IND_X=100,IND_MAX=20,IND_EU=50;
+const indS=()=>store.get('cpj-ind',{n:0,l:0,eu:false})||{n:0,l:0,eu:false};
+const indXP=()=>{const v=indS();return Math.min(+v.n||0,IND_MAX)*IND_X+(v.eu?IND_EU:0)};
+const owned=id=>!!(BUY[id]&&BUY[id].st==='ok');
+function xpTotal(){return indXP()+MS.reduce((a,m)=>a+(done[m.id]?m.x:0),0)+Object.keys(EB).reduce((a,id)=>a+nRead(id)*10+qok(id)*20,0)+Object.keys(BUY).filter(owned).length*BUYXP}
+function lvlInfo(){const xp=xpTotal();let li=0;LV.forEach((l,i)=>{if(xp>=l[0])li=i});const nx=LV[li+1];return{xp,li,name:LV[li][1],nx,pct:nx?(xp-LV[li][0])/(nx[0]-LV[li][0])*100:100}}
+window.cpjXP=()=>{const L=lvlInfo();return{xp:L.xp,nivel:L.name}};
+const user=()=>store.get('cpj-user',null);
+const DS=typeof DSC!=='undefined'?DSC:[[250,5],[700,10],[1200,15],[2000,20]];
+const dscOf=xp=>DS.reduce((a,d)=>xp>=d[0]?d[1]:a,0),dscNext=xp=>DS.find(d=>xp<d[0])||null;
+function dscCard(){const xp=xpTotal(),d=dscOf(xp),n=dscNext(xp);return `<div class="dsc"><span class="pc">${d}%</span><div><b>Seu desconto no curso Prime Job Canadá</b><br><span class="small">${n?`Com ${n[0]} XP vira ${n[1]}%. Faltam ${n[0]-xp} XP.`:'Desconto máximo garantido.'} Lista de espera com aula especial ao vivo e gratuita.</span></div></div>`}
+let lastLv=lvlInfo().li;
+function save(){store.set('cpj-done',done);store.set('cpj-rd2',RD);store.set('cpj-qz2',QS);store.set('cpj-cur',curEb);store.set('cpj-buy',BUY);hdr();
+ const L=lvlInfo();if(L.li>lastLv)levelUp(L);lastLv=L.li}
+function addXP(id){if(done[id])return false;done[id]=1;save();return true}
+
+/* ---------- sequência de dias ---------- */
+(function(){const t=new Date().toISOString().slice(0,10),s=store.get('cpj-streak',{d:'',n:0});if(s.d===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);s.n=s.d===y?s.n+1:1;s.d=t;store.set('cpj-streak',s)})();
+
+/* ---------- efeitos ---------- */
+function burst(el,t){if(RM||!el)return;const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='burst';b.textContent=t;b.style.left=(r.right-70)+'px';b.style.top=(r.top)+'px';document.body.append(b);setTimeout(()=>b.remove(),1000)}
+function confetti(el){if(RM||!el)return;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+20,cs=['#d0102f','#ffc21a','#ffffff','#3d8fd6'];for(let i=0;i<28;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%4]};--x:${(Math.random()-.5)*280}px;--y:${(Math.random()-.85)*260}px`;document.body.append(c);setTimeout(()=>c.remove(),1000)}}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2800)}
+function levelUp(L){const d=document.createElement('div');d.className='lvup';d.innerHTML=`<div class="in"><div style="width:64px;margin:0 auto">${LEAF}</div><small style="font-weight:700;letter-spacing:.1em">NOVO NÍVEL</small><b>${esc(L.name)}</b><p style="color:rgba(255,255,255,.85)">${L.xp} XP. ${L.nx?'Faltam '+(L.nx[0]-L.xp)+' para '+esc(L.nx[1])+'.':'Você chegou ao topo.'}</p><button class="btn b-gold full" type="button">Continuar</button></div>`;document.body.append(d);confetti(d.querySelector('b'));d.addEventListener('click',e=>{if(e.target===d||e.target.closest('button'))d.remove()})}
+
+/* ---------- topo ---------- */
+function hdr(){const u=user(),L=lvlInfo();$('a-xp').textContent=L.xp+' XP';$('a-lvl').textContent=L.name;$('streak').textContent=store.get('cpj-streak',{n:1}).n;$('avbtn').textContent=u?(u.nome||'?')[0].toUpperCase():'?'}
+$('avbtn').onclick=()=>go('perfil');$('xpchip').onclick=()=>go('missoes');
+
+/* ---------- capa ---------- */
+const cvr=(id,extra='')=>`<div class="cv" style="background-image:linear-gradient(160deg,${EB[id].c}cc,#151112ee),url(${IMG}${EB[id].img}.jpg)">${extra}<span>${esc(EB[id].t)}</span></div>`;
+const ebFrom=src=>{src=String(src||'');for(const k of Object.keys(EB))if(src===k||src.endsWith('-'+k))return k;const t=src.split('-').pop();if(SRCMAP[t])return SRCMAP[t];if(src.startsWith('nova-area'))return 'nova-area';return null};
+const mineSet=()=>{const s=new Set(['visto']);store.get('cpj-leads',[]).forEach(l=>{const k=ebFrom(l.origem);if(k)s.add(k)});return s};
+function addLead(origem,extra){const u=user()||{};const l=store.get('cpj-leads',[]);if(l.some(x=>x.origem===origem))return;l.push(Object.assign({nome:u.nome||'',email:u.email||'',origem,quando:new Date().toLocaleString('pt-BR')},extra||{}));store.set('cpj-leads',l)}
+const ring=(pct,size,label,sub)=>{const r=size/2-8,C=2*Math.PI*r;return `<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" style="width:${size}px;height:${size}px"><circle class="bgc" cx="${size/2}" cy="${size/2}" r="${r}"/><circle class="fgc" cx="${size/2}" cy="${size/2}" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-Math.min(100,pct)/100)}"/></svg><b>${label}${sub?`<small>${sub}</small>`:''}</b></div>`};
+const icon=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+const TI={eb:'<path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M8 9h8M8 13h6"/>',dg:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',sc:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>',fi:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',cu:'<path d="M5 3h14v18l-7-4-7 4z"/>',ms:'<path d="M4 12l5 5L20 6"/>',pin:'<path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',na:'<path d="M4 12h14M12 5l7 7-7 7"/>'};
+
+/* ---------- perfil completo ---------- */
+const PF=[['whats','WhatsApp','tel','+55 11 90000-0000'],['cidade','Cidade onde mora hoje','text','Ex.: Curitiba'],['profissao','Sua profissão','text','Ex.: Enfermeira'],['destino','Cidade que você quer no Canadá','sel',['Ainda não sei',...Object.values(SCH).map(c=>c.n),'Outra']],['ingles','Seu inglês','sel',['Básico','Intermediário','Avançado','Fluente']],['frances','Seu francês','sel',['Nenhum','Básico','Intermediário ou mais']],['quando','Quando quer mudar','sel',['Em até 12 meses','Em 1 a 2 anos','Mais de 2 anos','Já estou no Canadá']],['familia','Quem vai com você','sel',['Só eu','Com cônjuge','Com cônjuge e filhos','Com filhos']]];
+const perfil=()=>store.get('cpj-perfil',{});
+const pfDone=()=>{const p=perfil();return PF.filter(f=>p[f[0]]).length};
+
+/* ---------- telas ---------- */
+const V={};
+V.inicio=()=>{const u=user()||{nome:''},L=lvlInfo(),n=nRead(curEb),E=EB[curEb],mine=mineSet(),pf=pfDone(),quiz=store.get('cpj-quiz',[]),next=MS.filter(x=>!done[x.id]).slice(0,3);
+ const rec=recommend();
+ return `<div class="lvlcard"><div class="leafbg">${LEAF}</div><div class="lvlrow">${ring(L.pct,96,L.xp,'XP')}<div><span class="tag">Nível ${L.li+1} de ${LV.length}</span><h1>${esc(L.name)}</h1><p>${L.nx?`Faltam <b>${L.nx[0]-L.xp} XP</b> para ${esc(L.nx[1])}`:'Nível máximo. Você está pronto para embarcar.'}</p></div></div>
+ <div class="stats"><div><b>${mine.size}</b><span>e-books</span></div><div><b>${MS.filter(x=>done[x.id]).length}/${MS.length}</b><span>missões</span></div><div><b>${store.get('cpj-streak',{n:1}).n}🔥</b><span>dias seguidos</span></div></div></div>
+ <p style="margin:18px 2px 0;color:var(--soft)">Olá, <b style="color:var(--ink)">${esc((u.nome||'').split(' ')[0]||'viajante')}</b>! Cada passo da sua mudança vale XP.</p>
+ ${pf<PF.length&&!done.perfil?`<div class="sec" style="margin-top:14px"><button class="promo" data-go="perfil-edit"><span class="pi">+50</span><span><b>Complete seu perfil</b><small>${pf} de ${PF.length} itens · leva 1 minuto</small></span><span class="go">→</span></button></div>`:''}
+ <div class="sec"><div class="tiles">
+  <a class="tile" href="#diagnostico" style="--c:#e2163a"><i>${icon(TI.dg)}</i>Diagnóstico</a>
+  <a class="tile" href="#escolas" style="--c:#1d5f8f"><i>${icon(TI.sc)}</i>Escolas</a>
+  <a class="tile" href="#financas" style="--c:#1f6b55"><i>${icon(TI.fi)}</i>Finanças</a>
+  <a class="tile" href="#novaarea" style="--c:#6b46c1"><i>${icon(TI.na)}</i>Nova área</a>
+ </div></div>
+ ${!quiz.length?`<div class="sec"><div class="card" style="background:linear-gradient(120deg,#241e1f,#1d1819);display:flex;gap:14px;align-items:center"><div style="flex:1"><span class="tag gold">+120 XP</span><h3 style="margin:8px 0 4px">Descubra seu gargalo</h3><p class="small" style="margin:0">9 perguntas sobre idioma, profissão, experiência e networking.</p></div><a class="btn b-red sm" href="#diagnostico">Começar</a></div></div>`:''}
+ <div class="sec"><div class="hd"><h2>Continue de onde parou</h2><a class="lnk" href="#ebooks">Todos</a></div>
+  <button class="card cont" data-read="${curEb}" style="text-align:left;width:100%;cursor:pointer">${cvr(curEb)}<div><span class="tag red">${n?'Lendo':'Comece aqui'}</span><h3 style="margin:8px 0 2px">${esc(E.t)}</h3><div class="bar"><i style="width:${n/E.CH.length*100}%"></i></div><span class="small">${n}/${E.CH.length} capítulos · ${qok(curEb)}/${E.QZ.length} perguntas</span><div class="lnk" style="margin-top:6px">${n?'Continuar leitura':'Ler agora'} →</div></div></button></div>
+ <div class="sec"><div class="hd"><h2>Próximas missões</h2><a class="lnk" href="#missoes">Ver todas</a></div>${next.map(msBtn).join('')||'<p class="small">Todas feitas. Parabéns!</p>'}</div>
+ <div class="sec">${dscCard()}</div>
+ <div class="sec"><div class="card" style="border-color:rgba(43,182,115,.4);background:linear-gradient(120deg,rgba(43,182,115,.14),rgba(43,182,115,.03))"><span class="tag green">App grátis</span><div class="free" style="background:none;border:0;padding:10px 0 12px"><b>Grátis para usar</b><span>✓ Sem cartão de crédito</span><span>✓ Sem assinatura</span><span>✓ Sem passar pela loja de apps</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn b-out" data-invite>Convidar alguém</button><a class="btn b-red" href="#indicar">Indique e ganhe</a></div></div></div>
+ ${rec?`<div class="sec"><div class="hd"><h2>Indicado para você</h2><a class="lnk" href="#cursos">Cursos</a></div>${courseCard(rec)}</div>`:''}
+ <div class="sec"><a class="card" href="#escolas" style="display:flex;gap:14px;align-items:center;text-decoration:none;background:linear-gradient(120deg,rgba(29,95,143,.35),rgba(29,95,143,.08));border-color:rgba(61,143,214,.35)"><i style="width:48px;height:48px;border-radius:14px;background:#1d5f8f;display:grid;place-items:center;flex:none">${icon(TI.sc).replace('<svg','<svg style="width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2"')}</i><div><h3 style="margin:0 0 2px">Estudar no Canadá</h3><span class="small">10 cidades, 50 instituições. Escolha a sua.</span></div><span style="margin-left:auto;color:var(--red2);font-weight:800">→</span></a></div>`};
+function recommend(){const q=store.get('cpj-quiz',[]);let p=null;if(q.length>=Q.length){const s=score();p=Object.keys(s).sort((a,b)=>s[a]-s[b])[0]}
+ const pool=COURSES.filter(c=>c.ty!=='Nosso curso'&&!owned(c.id)&&(!p||c.p===p));return pool[0]||COURSES.find(c=>!owned(c.id))}
+const msBtn=m=>`<button class="ms${done[m.id]?' done':''}" data-m="${m.id}" aria-pressed="${!!done[m.id]}"><span class="ck">${done[m.id]?'✓':''}</span><span class="tx">${esc(m.t)}<small>${esc(m.p)}</small></span><span class="x">+${m.x}</span></button>`;
+
+V.missoes=()=>{const groups=[...new Set(MS.map(m=>m.p))],dn=MS.filter(x=>done[x.id]).length;
+ return `<h1>Missões</h1><p class="small">Marque o que já fez. As mesmas missões aparecem na sua área do site.</p>
+ <div class="card" style="display:flex;align-items:center;gap:16px;margin-top:14px">${ring(dn/MS.length*100,84,dn,'de '+MS.length)}<div><h3 style="margin:0 0 4px">${dn===MS.length?'Tudo feito!':'Sua jornada'}</h3><p class="small" style="margin:0">Missões, capítulos lidos, perguntas certas e cursos comprados somam XP.</p></div></div>
+ ${groups.map(g=>`<div class="grp">${esc(g)}</div>${MS.filter(m=>m.p===g).map(msBtn).join('')}`).join('')}
+ <div class="grp">Bônus</div>
+ <div class="card"><div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;font-size:14px;align-items:center">
+ <span>📖</span><span>Cada capítulo marcado</span><b style="color:var(--gold)">+10</b>
+ <span>✅</span><span>Cada pergunta certa nos e-books</span><b style="color:var(--gold)">+20</b>
+ <span>🎓</span><span>Cada curso parceiro comprado (aprovado)</span><b style="color:var(--gold)">+${BUYXP}</b></div></div>`};
+
+let ebf='all';
+V.ebooks=()=>{const mine=mineSet(),G=[['all','Todos'],['mine','Meus'],['guia','Guias'],['prog','Programas'],['cid','Cidades']];
+ const ids=Object.keys(EB).filter(id=>ebf==='all'||(ebf==='mine'?mine.has(id):EB[id].g===ebf));
+ return `<h1>E-books</h1><p class="small">${Object.keys(EB).length} e-books grátis. Leia aqui marcando capítulos (+10 XP) e respondendo perguntas (+20 XP), ou baixe o PDF.</p>
+ <div class="chips" style="margin-top:12px" id="ebchips">${G.map(([k,v])=>`<button data-ebf="${k}" aria-pressed="${ebf===k}">${v}</button>`).join('')}</div>
+ <div class="books" style="margin-top:14px">${ids.map(id=>{const n=nRead(id);return `<button class="book" data-href="#ebook/${id}" style="position:relative">${cvr(id,mine.has(id)?'<span class="mine">SEU</span>':'')}<h3>${esc(EB[id].t)}</h3><span class="small">${n}/${EB[id].CH.length} cap. · ${qok(id)}/${EB[id].QZ.length} perguntas</span><div class="bar"><i style="width:${n/EB[id].CH.length*100}%"></i></div></button>`}).join('')}</div>`};
+
+V.ebook=id=>{if(!EB[id])return V.ebooks();const E=EB[id],r=rdOf(id),q=qzOf(id),n=nRead(id);curEb=id;store.set('cpj-cur',id);
+ if(!mineSet().has(id)){addLead(id);if(addXP('lead'))setTimeout(()=>toast('E-book adicionado à sua biblioteca · +30 XP'),300)}
+ return `<div class="rhero" style="background-image:linear-gradient(180deg,rgba(15,12,13,.1),rgba(15,12,13,.95)),linear-gradient(160deg,${E.c}aa,transparent),url(${IMG}${E.img}.jpg)"><button class="back" data-href="#ebooks">← E-books</button><span class="tag" style="align-self:flex-start;margin-bottom:8px">Edição 2027–2028</span><h1>${esc(E.t)}</h1><div class="bar" style="background:rgba(255,255,255,.2)"><i style="width:${n/E.CH.length*100}%"></i></div><span style="font-size:13px;color:rgba(255,255,255,.85)">${n}/${E.CH.length} capítulos · ${qok(id)}/${E.QZ.length} perguntas certas · até ${E.CH.length*10+E.QZ.length*20} XP</span></div>
+ <div style="display:flex;gap:10px;margin-top:14px"><button class="btn b-red" style="flex:1" data-read="${id}">${n?'Continuar leitura':'Ler agora'} →</button><button class="btn b-out sm" data-href="#quiz/${id}">Perguntas</button></div><p class="small" style="text-align:center;margin:10px 0 0">Texto completo aqui no app, marcando cada capítulo lido (+10 XP). Prefere imprimir? <a href="${PDF}${id}.pdf" target="_blank" rel="noopener" data-pdf="${id}">Baixar PDF</a></p>
+ <div class="grp">Capítulos · marque o que leu</div>
+ ${E.CH.map((c,i)=>`<button class="ms${r[i]?' done':''}" data-ch="${i}" aria-pressed="${!!r[i]}"><span class="ck">${r[i]?'✓':''}</span><span class="tx">${i+1}. ${esc(c)}</span><span class="x">+10</span></button>`).join('')}
+ <div class="grp" id="qz">Teste o que aprendeu</div>${quizHtml(id)}`};
+const quizHtml=id=>{const E=EB[id],q=qzOf(id);return E.QZ.map((x,i)=>{const a=q[i];return `<div class="qa"><b>${i+1}. ${esc(x[0])}</b>${x[1].map((o,j)=>`<button class="op ${a==null?'':j===x[2]?'ok':a===j?'no':''}" data-q="${i}" data-a="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}${a!=null?`<small>${a===x[2]?'Certo! +20 XP':'A resposta certa está em verde. Vale reler o capítulo.'}</small>`:''}</div>`}).join('')};
+V.quiz=id=>{if(!EB[id])return V.ebooks();setTimeout(()=>{const z=$('qz');z&&z.scrollIntoView({behavior:RM?'auto':'smooth'})},60);return V.ebook(id)};
+
+/* diagnóstico */
+let qi=0,ans=[];
+function score(){const a=store.get('cpj-quiz',[]),s={idi:0,pro:0,exp:0,net:0};a.forEach((x,i)=>{const e=Q[i]&&Q[i].o[x]&&Q[i].o[x][1];for(const k in e)s[k]+=e[k]});for(const k in s)s[k]=Math.min(100,Math.round(s[k]/MAX[k]*100));return s}
+V.diagnostico=()=>{const saved=store.get('cpj-quiz',[]);
+ if(saved.length>=Q.length&&qi===0&&!ans.length){const s=score(),low=Object.keys(s).sort((a,b)=>s[a]-s[b])[0],m=MIS[low],bk=saved[8]===2?'nova-area':m[1],cs=COURSES.filter(c=>c.p===low&&c.ty!=='Nosso curso');
+  setTimeout(()=>document.querySelectorAll('.pbar .t i').forEach(i=>i.style.width=i.dataset.v+'%'),80);
+  return `<button class="back plain" data-href="#inicio">← Início</button><span class="tag gold">★ +120 XP</span><h1 style="margin-top:10px">Seu gargalo é ${esc({idi:'Idioma',pro:'Profissão',exp:'Experiência',net:'Networking'}[low])}</h1>
+  <div class="card pbars">${Object.keys(s).map(k=>`<div class="pbar${k===low?' low':''}"><span>${{idi:'Idioma',pro:'Profissão',exp:'Experiência',net:'Networking'}[k]}</span><div class="t"><i data-v="${s[k]}"></i></div><b>${s[k]}</b></div>`).join('')}</div>
+  <div class="card" style="border-color:rgba(255,194,26,.4)"><b>Missão desta semana</b><p class="small" style="margin:6px 0 0">${esc(m[0])}</p></div>
+  <div class="sec"><div class="hd"><h2>Leia primeiro</h2></div><a class="card cont" href="#ebook/${bk}" style="text-decoration:none">${cvr(bk)}<div><h3>${esc(EB[bk].t)}</h3><span class="small">Grátis, com perguntas que valem XP.</span></div></a></div>
+  ${cs.length?`<div class="sec"><div class="hd"><h2>Cursos para destravar</h2></div><div class="courses">${cs.map(courseCard).join('')}</div></div>`:''}
+  <button class="btn b-out full" style="margin-top:18px" id="redo">Refazer o diagnóstico</button>`}
+ const q=Q[qi];return `<button class="back plain" data-href="#inicio">← Início</button><div class="small">Pergunta ${qi+1} de ${Q.length}</div><div class="qprog"><i style="width:${qi/Q.length*100}%"></i></div><h2>${esc(q.q)}</h2><div style="margin-top:14px">${q.o.map((o,i)=>`<button class="qopt" data-o="${i}">${esc(o[0])}</button>`).join('')}</div>${qi?'<button class="lnk" id="qback" style="margin-top:8px">← Voltar</button>':''}`};
+
+/* cursos e página de venda */
+const PNn={idi:'Idioma',pro:'Profissão',exp:'Experiência',net:'Networking'};
+const stars=c=>c.n?`<span class="small" style="color:var(--gold);font-weight:700">★ ${String(c.n).replace('.',',')}</span>${c.r?`<span class="small"> (${Number(c.r).toLocaleString('pt-BR')})</span>`:''}`:'';
+const courseCard=c=>`<button class="course" data-href="#curso/${encodeURIComponent(c.id)}"><div class="ph" style="background-image:${c.col?`linear-gradient(160deg,${c.col}66,transparent 60%),`:''}url(${IMG}${c.img}.jpg);background-position:${c.pos||'center'}"><span class="tag">${esc(c.area||PNn[c.p]||'')}</span>${owned(c.id)?'<span class="owned">✓ Comprado</span>':c.ty==='Nosso curso'?'<span class="tag gold">Nosso curso</span>':`<span class="tag gold">+${BUYXP} XP</span>`}</div><div class="bd"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="row"><span>${stars(c)}${c.prod?`<span class="small"> · ${esc(c.prod)}</span>`:''}</span><span style="font:800 15px var(--h);white-space:nowrap">${esc(c.price||'')}</span></div></div></button>`;
+let cf='all';
+V.cursos=()=>{const gs=[...new Set(COURSES.map(c=>c.g))].filter(g=>GN[g]);const list=COURSES.filter(c=>cf==='all'||c.g===cf),rec=recommend();
+ return `<h1>Cursos</h1><p class="small">Escolhidos para quem quer trabalhar no Canadá. Cada compra aprovada vale <b style="color:var(--gold)">+${BUYXP} XP</b> na sua jornada.</p>
+ <div class="sec" style="margin-top:14px">${dscCard()}</div>
+ ${rec&&cf==='all'?`<div class="sec" style="margin-top:14px"><div class="hd"><h2>Indicado pelo seu diagnóstico</h2></div>${courseCard(rec)}</div>`:''}
+ <div class="chips" style="margin-top:18px" id="cchips">${[['all','Todos'],...gs.map(g=>[g,GN[g]])].map(([k,v])=>`<button data-cf="${k}" aria-pressed="${cf===k}">${v}</button>`).join('')}</div>
+ <div class="courses" style="margin-top:14px">${list.map(courseCard).join('')}</div>`};
+V.curso=id=>{const c=COURSES.find(x=>x.id===id);if(!c)return V.cursos();const own=owned(c.id),pend=BUY[c.id]&&BUY[c.id].st==='pendente',ours=c.ty==='Nosso curso',ar=c.ar||{};
+ if(!ours&&addXP('curso'))setTimeout(()=>toast('Curso escolhido · +30 XP'),300);
+ const eb=EB[ar.eb]?ar.eb:({idi:'frances',pro:'profissoes',exp:'curriculo',net:'curriculo'}[c.p]);
+ const ch=ar.ch||({idi:['Treino do jeito que a prova cobra','Plano de estudo semanal','Certificado'],pro:['Profissão com falta de gente no Canadá','Projetos práticos','Base para licença ou college'],exp:['Habilidade pedida nas vagas','Resultados em números','Certificado'],net:['Currículo no padrão canadense','Mensagens para recrutadores','Palavras-chave das vagas']}[c.p]);
+ const why=ar.why||{idi:'O idioma é o pilar que mais soma pontos no Express Entry.',pro:'Profissões em falta têm sorteios próprios no Express Entry e vagas nos programas provinciais.',exp:'O recrutador canadense quer ver resultado em números.',net:'A maioria das vagas no Canadá é preenchida por indicação.'}[c.p];
+ const others=COURSES.filter(x=>x.g===c.g&&x.id!==c.id&&x.ty!=='Nosso curso').slice(0,2);
+ return `<div class="sp-hero" style="background-image:url(${IMG}${c.img}.jpg);background-position:${c.pos||'center'}"><button class="back" data-href="#cursos">← Cursos</button><span class="tag ${ours?'gold':'red'}" style="align-self:flex-start;margin-bottom:10px">${esc(c.area||PNn[c.p])}${c.fm?' · '+esc(c.fm):''}</span><h1>${esc(c.t)}</h1><p style="color:rgba(255,255,255,.88)">${esc(c.d)}</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${stars(c)}${c.prod?`<span class="tag">${esc(c.prod)}</span>`:''}${c.pu?`<span class="tag">${esc(c.pu)}</span>`:''}</div></div>
+ ${ours?`<div class="sec">${dscCard()}</div>`:''}<div class="sec"${ours?' hidden':''}><div class="reward"><span class="big">+${BUYXP}</span><div><b>XP ao comprar</b><br><span class="small">${own?'Você já ganhou esse XP. Bons estudos!':pend?'Compra em confirmação: o XP entra quando a Hotmart aprovar.':'Compra aprovada = XP na sua jornada, no app e no site.'}</span></div></div></div>
+ <div class="sec"><div class="hd"><h2>Por que isso pesa no Canadá</h2></div><div class="card"><p style="margin:0;color:var(--soft)">${esc(why)}</p></div></div>
+ <div class="sec"><div class="hd"><h2>O que você ganha</h2></div><ul class="sp-list">${ch.map(x=>`<li><i>✓</i><span>${esc(x)}</span></li>`).join('')}</ul></div>
+ ${ar.fit?`<div class="sec"><div class="hd"><h2>Para quem é</h2></div><div class="card" style="border-color:rgba(61,143,214,.35)"><p style="margin:0">${esc(ar.fit)}</p></div></div>`:''}
+ ${ar.mis?`<div class="sec"><div class="card" style="border-color:rgba(255,194,26,.4)"><span class="tag gold">Missão bônus</span><p style="margin:8px 0 0">${esc(ar.mis)}</p></div></div>`:''}
+ ${ar.cav?`<p class="small" style="margin-top:14px">ⓘ ${esc(ar.cav)}</p>`:''}
+ <div class="sec"><div class="hd"><h2>Comece de graça</h2></div><a class="card cont" href="#ebook/${eb}" style="text-decoration:none">${cvr(eb)}<div><span class="tag">Ler grátis</span><h3 style="margin:8px 0 0">${esc(EB[eb].t)}</h3></div></a></div>
+ ${others.length?`<div class="sec"><div class="hd"><h2>Compare com</h2></div><div class="courses">${others.map(courseCard).join('')}</div></div>`:''}
+ <p class="small" style="margin-top:18px">${ours?'Turma 2027 com vagas limitadas. Na lista de espera você ganha uma aula especial ao vivo e gratuita, e o seu XP vira até 20% de desconto.':'Curso de parceiro. O Canada Prime Job pode receber comissão pela indicação, sem custo extra para você.'}</p>
+ ${c.sale?`<a class="btn b-out full" href="${esc(c.sale)}">Ver a página completa no site</a>`:''}
+ <div style="height:130px"></div>
+ <div class="buybar">${own?`<div class="btn b-out full" style="cursor:default">✓ Curso comprado · +${BUYXP} XP</div>`:ours?`<button class="btn b-red full" id="wait">Entrar na lista de espera →</button>`:pend?`<div class="btn b-out full" style="cursor:default">⏳ Compra em confirmação</div>`:`<div style="display:grid;grid-template-columns:1fr auto;gap:8px"><a class="btn b-red" ${c.url?`href="${esc(c.url)}" target="_blank" rel="noopener sponsored"`:'href="#" data-soon="1"'} data-go-buy="${esc(c.id)}">${c.url?`Comprar${c.price?' · '+esc(c.price):''} →`:'Avise-me quando abrir'}</a>${c.url?`<button class="btn b-out" data-bought="${esc(c.id)}">Já comprei</button>`:''}</div>`}</div>`};
+/* escolas */
+let sc=store.get('cpj-sc','wpg');if(!SCH[sc])sc='wpg';
+const mono=n=>n.replace(/\(.*\)/,'').split(/\s+/).filter(w=>/^[A-ZÉ]/.test(w)&&!/^(of|de|the)$/i.test(w)).map(w=>w[0]).join('').slice(0,4);
+V.escolas=()=>{const c=SCH[sc];return `<button class="back plain" data-href="#inicio">← Início</button><h1>Estudar no Canadá</h1><p class="small">Escolha a cidade e veja as principais instituições. Toque em "Quero saber mais" e mandamos cursos, custos e prazos.</p>
+ <div class="chips" style="margin-top:12px" id="scchips">${Object.entries(SCH).map(([k,v])=>`<button data-sc="${k}" aria-pressed="${sc===k}">${esc(v.n)}</button>`).join('')}</div>
+ <div class="cityhero view" style="--sc:${c.c};margin-top:12px"><small>${esc(c.pv)}</small><h2>${esc(c.n)}</h2><small>${c.l.length} instituições</small></div>
+ <div class="schools">${c.l.map(x=>`<article class="school view" style="--sc:${c.c}"><div class="mono">${esc(mono(x[0]))}</div><div><span class="tag">${esc(x[1])}${x[2]!=='EN'?' · '+(x[2]==='FR'?'em francês':'bilíngue'):''}</span><h3>${esc(x[0])}</h3><span class="small">${esc(c.n)}, ${esc(c.pv)}</span></div><button class="btn b-red sm" data-school="${esc(x[0])}" data-city="${esc(c.n)}">Quero saber mais →</button></article>`).join('')}</div>`};
+
+/* nova área */
+let na=Object.keys(NA)[0];
+V.novaarea=()=>{const a=NA[na];return `<button class="back plain" data-href="#inicio">← Início</button><h1>Recomeçar em outra área</h1><p class="small">Muita gente muda de profissão no Canadá. Escolha a sua área de hoje e veja caminhos possíveis.</p>
+ <div class="chips" style="margin-top:12px" id="nachips">${Object.entries(NA).map(([k,v])=>`<button data-na="${k}" aria-pressed="${na===k}">${esc(v.n)}</button>`).join('')}</div>
+ <div class="card view" style="margin-top:12px"><span class="tag">Hoje</span><h3 style="margin:8px 0 4px">${esc(a.n)}</h3><p class="small" style="margin:0">${esc(a.w)}</p></div>
+ ${a.to.map((t,i)=>`<div class="card view" style="margin-top:10px;border-color:rgba(255,194,26,.3)"><span class="tag gold">Caminho ${i+1}</span><h3 style="margin:8px 0 2px">${esc(t[0])}</h3><span class="small" style="color:var(--gold)">${esc(t[1])}</span><p class="small" style="margin:6px 0 0">${esc(t[2])}</p></div>`).join('')}
+ <a class="btn b-red full" style="margin-top:16px" href="#ebook/nova-area">Ler agora: Recomeçar em outra área →</a>`};
+
+/* finanças */
+const CK=['c-fam','c-mes','c-custo','c-cambio','c-pass','c-tenho','c-mensal'],CDEF={'c-fam':2,'c-mes':9,'c-custo':3200,'c-cambio':4,'c-pass':4500,'c-tenho':40000,'c-mensal':3000};
+function fin(){const s=Object.assign({},CDEF,store.get('cpj-calc',{})),v=k=>Math.max(0,parseFloat(String(s[k]).replace(',','.'))||0);
+ const fam=v('c-fam')||1,mes=v('c-mes'),custo=v('c-custo'),cb=v('c-cambio'),pass=v('c-pass'),tenho=v('c-tenho'),mensal=v('c-mensal');
+ const pof=POF[Math.min(7,fam)],res=mes*custo,extra=Math.max(pof,res)-pof,parts=[['Prova de fundos',pof*cb,'#d0102f'],['Reserva extra',extra*cb,'#3d8fd6'],['Passagens',pass*fam,'#ffc21a']];
+ const meta=parts.reduce((a,p)=>a+p[1],0),falta=Math.max(0,meta-tenho),meses=falta?(mensal?Math.ceil(falta/mensal):Infinity):0;
+ let dt='Já!';if(meses===Infinity)dt='defina quanto guarda';else if(meses>0){const d=new Date();d.setMonth(d.getMonth()+meses);dt=d.toLocaleDateString('pt-BR',{month:'short',year:'numeric'})}
+ return{s,fam,pof,meta,falta,meses,dt,parts,pct:meta?Math.min(100,tenho/meta*100):100}}
+V.financas=()=>{const F=fin(),s=F.s;const fld=(k,l,o)=>o?`<label>${l}<select data-fk="${k}">${o.map(x=>`<option value="${x[0]}" ${String(s[k])===String(x[0])?'selected':''}>${x[1]}</option>`).join('')}</select></label>`:`<label>${l}<input data-fk="${k}" type="number" inputmode="decimal" min="0" value="${esc(s[k])}"></label>`;
+ return `<button class="back plain" data-href="#inicio">← Início</button><h1>Finanças</h1><p class="small">A prova de fundos oficial do Express Entry é o piso. Somamos a reserva dos primeiros meses e as passagens.</p>
+ <div class="card" id="finout">${finOut(F)}</div>
+ <div class="grp">Ajuste à sua realidade</div><div class="card fgrid">
+ ${fld('c-fam','Pessoas',[1,2,3,4,5,6,7].map(n=>[n,n+(n>1?' pessoas':' pessoa')]))}${fld('c-mes','Reserva',[[6,'6 meses'],[9,'9 meses'],[12,'12 meses']])}
+ ${fld('c-custo','Custo/mês (CAD)')}${fld('c-cambio','Câmbio R$/CAD')}${fld('c-pass','Passagem (R$)')}${fld('c-tenho','Já tenho (R$)')}<div class="w">${fld('c-mensal','Guardo por mês (R$)')}</div></div>
+ <p class="small" style="margin-top:12px">Prova de fundos do IRCC vigente em dezembro de 2026. Custo, câmbio e passagens são estimativas suas.</p>
+ <a class="btn b-out full" href="#ebook/custos">Ler agora: Quanto custa mudar para o Canadá</a>`};
+const finOut=F=>`<div class="fin">${ring(F.pct,150,Math.round(F.pct)+'%','guardado')}<div><span class="small">Meta da mudança</span><div style="font:900 28px var(--h);margin:2px 0 6px">${brl(F.meta)}</div><span class="small">Meta batida em</span><div style="font:800 18px var(--h);color:var(--gold)">${esc(F.dt)}</div></div></div>
+ <div class="stk">${F.parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]/F.meta*100}%;background:${p[2]}"></i>`).join('')}</div><div class="leg">${F.parts.filter(p=>p[1]>0).map(p=>`<span style="--c:${p[2]}">${p[0]}: ${brl(p[1])}</span>`).join('')}</div>
+ <div class="kv"><div><b>${brl(F.falta)}</b><span>faltam</span></div><div><b>${F.meses===Infinity?'∞':F.meses}</b><span>meses guardando</span></div></div>`;
+
+/* perfil */
+let osTab=/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'and':'pc';
+const STEPS={and:['Abra este app no Chrome do celular.','Toque em "Instalar app" abaixo, ou no menu ⋮ e depois em "Instalar app".','Confirme. O ícone do Prime Plan aparece na tela inicial.'],ios:['Abra este app no Safari do iPhone.','Toque no botão Compartilhar (o quadrado com a seta para cima).','Role e toque em "Adicionar à Tela de Início", depois em "Adicionar".'],pc:['Abra este app no Chrome ou no Edge.','Clique no ícone de instalar na barra de endereço, ou em "Instalar app" abaixo.','O Prime Plan abre em janela própria, como um programa.']};
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+V.perfil=()=>{const u=user()||{},p=perfil(),pf=pfDone(),L=lvlInfo();
+ return `<div class="me"><div class="av">${esc((u.nome||'?')[0].toUpperCase())}</div><div><h2 style="margin:0">${esc(u.nome||'Visitante')}</h2><span class="small">${esc(u.email||'')}</span><br><span class="tag red" style="margin-top:6px">${esc(L.name)} · ${L.xp} XP</span></div></div>
+ <div class="sec"><button class="promo" data-go="perfil-edit" style="${done.perfil?'border-color:rgba(43,182,115,.4);background:rgba(43,182,115,.08)':''}"><span class="pi" style="${done.perfil?'background:var(--green);color:#fff':''}">${done.perfil?'✓':'+50'}</span><span><b>${done.perfil?'Perfil completo':'Complete seu perfil'}</b><small>${pf} de ${PF.length} itens${done.perfil?' · editar':' · ganhe 50 XP'}</small></span><span class="go">→</span></button></div>
+ <div class="sec install" id="inst">${standalone()?`<span class="tag green">✓ Instalado</span><h3 style="margin:10px 0 4px;color:#fff">O app está na sua tela inicial</h3><p class="small" style="color:rgba(255,255,255,.8);margin:0">Ele abre direto, mesmo sem internet para o que você já viu.</p>`:`<span class="tag">Instale o app</span><h3 style="margin:10px 0 4px;color:#fff">Tenha o Prime Plan na tela inicial</h3><p class="small" style="color:rgba(255,255,255,.8);margin:0">Abre em 1 toque, em tela cheia, e funciona offline para o que você já abriu.</p>
+  <div class="seg" role="group" aria-label="Seu aparelho">${[['and','Android'],['ios','iPhone'],['pc','Computador']].map(([k,v])=>`<button data-os="${k}" aria-pressed="${osTab===k}">${v}</button>`).join('')}</div>
+  <ol class="steps">${STEPS[osTab].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  ${osTab!=='ios'?`<button class="btn b-gold full" style="margin-top:14px" id="instbtn">Instalar app</button>`:''}`}</div>
+ <div class="sec"><div class="hd"><h2>Mais</h2></div>
+  <a class="ms" href="../" style="text-decoration:none"><span class="ck">🌐</span><span class="tx">Abrir o site<small>A mesma conta, com a sua área</small></span><span class="x">→</span></a>
+  <a class="ms" href="#financas" style="text-decoration:none"><span class="ck">💰</span><span class="tx">Plano financeiro</span><span class="x">→</span></a>
+  <a class="ms" href="#diagnostico" style="text-decoration:none"><span class="ck">🎯</span><span class="tx">Diagnóstico dos 4 pilares</span><span class="x">→</span></a>
+  <a class="ms" href="https://www.instagram.com/canadaprimejob" target="_blank" rel="noopener" style="text-decoration:none"><span class="ck">📸</span><span class="tx">Canada Prime Job no Instagram</span><span class="x">→</span></a>
+  <a class="ms" href="#indicar" style="text-decoration:none"><span class="ck">💌</span><span class="tx">Indique e ganhe XP<small>Amigos com conta: ${+indS().n||0}</small></span><span class="x">+${IND_X}</span></a>
+  <button class="ms" id="logout"><span class="ck">↩</span><span class="tx">Sair desta conta</span></button>
+ </div>
+ <p class="small" id="cloudnote" style="text-align:center;margin-top:16px">${window.CPJ&&CPJ.live?'Progresso salvo na nuvem: aparece igual no site.':'Versão de teste: o progresso fica salvo neste aparelho.'}</p>`};
+
+function sheet(html,onMount){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="in" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.remove()});onMount&&onMount(d);const f=d.querySelector('input,select,button');f&&f.focus();return d}
+function profileSheet(){const p=perfil();sheet(`<h2>Complete seu perfil</h2><p class="small">Com isso, o app escolhe missões, e-books e cursos certos para você. <b style="color:var(--gold)">+50 XP</b> ao completar.</p><form id="pform">${PF.map(([k,l,t,o])=>t==='sel'?`<label>${l}<select name="${k}"><option value="">Escolha</option>${o.map(x=>`<option ${p[k]===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`:`<label>${l}<input name="${k}" type="${t}" value="${esc(p[k]||'')}" placeholder="${esc(o)}" ${k==='whats'?'autocomplete="tel" inputmode="tel"':''}></label>`).join('')}<button class="btn b-red full" type="submit">Salvar perfil</button><button class="btn b-out full" type="button" data-close style="margin-top:8px">Depois</button></form>`,d=>{
+ d.querySelector('#pform').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),o={};PF.forEach(([k])=>{const v=String(fd.get(k)||'').trim().slice(0,120);if(v)o[k]=v});store.set('cpj-perfil',o);
+  const all=PF.every(([k])=>o[k]);const btn=e.target.querySelector('[type=submit]');
+  if(all&&addXP('perfil')){addLead('app-perfil',{whats:o.whats||'',momento:o.quando||'',cidade:o.destino||''});confetti(btn);toast('Perfil completo · +50 XP')}else toast(all?'Perfil salvo':'Salvo. Faltam '+(PF.length-Object.keys(o).length)+' itens para ganhar os 50 XP');
+  d.remove();render()})})}
+function schoolSheet(school,city){const u=user()||{},p=perfil();sheet(`<span class="tag">${esc(city)}</span><h2 style="margin-top:8px">${esc(school)}</h2><p class="small">Mandamos para o seu e-mail os cursos mais procurados, custos, prazos de inscrição e como funciona a permissão de trabalho depois.</p><form id="sform"><label>E-mail<input name="email" type="email" required value="${esc(u.email||'')}"></label><label class="opt">WhatsApp (opcional)<input name="whats" type="tel" inputmode="tel" value="${esc(p.whats||'')}" placeholder="+55 11 90000-0000"></label><label class="opt">O que quer estudar (opcional)<input name="area" placeholder="Ex.: enfermagem, TI, elétrica"></label><button class="btn b-red full" type="submit">Quero saber mais</button></form>`,d=>{
+ d.querySelector('#sform').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);addLead('escola-'+slug(city)+'-'+slug(school),{email:String(fd.get('email')),whats:String(fd.get('whats')||''),momento:'Interesse: '+String(fd.get('area')||'').slice(0,80),cidade:city});
+  const gained=addXP('dest');d.querySelector('.in').innerHTML=`<div class="grab"></div><div style="text-align:center;padding:16px 0"><div style="font-size:44px">🎓</div><h2>Pedido enviado!</h2><p class="small">Em breve você recebe as informações de ${esc(school)} no seu e-mail.${gained?' <b style="color:var(--gold)">+30 XP</b> por escolher seu destino.':''}</p><button class="btn b-red full" data-close>Fechar</button></div>`;confetti(d.querySelector('h2'))})})}
+
+/* ---------- leitor completo (../ler/<id>/) ---------- */
+let rdr=null;
+function rbar(){if(!rdr)return;const id=rdr.dataset.id,E=EB[id],n=nRead(id);rdr.querySelector('.rinfo').innerHTML=`<b>${esc(E.t)}</b><div class="bar"><i style="width:${n/E.CH.length*100}%"></i></div>`;rdr.querySelector('.rxp').textContent=`${n}/${E.CH.length} cap. · ${xpTotal()} XP`}
+function openReader(id){if(!EB[id])return;curEb=id;store.set('cpj-cur',id);if(!mineSet().has(id)){addLead(id);addXP('lead')}
+ closeReader();rdr=document.createElement('div');rdr.className='reader';rdr.dataset.id=id;rdr.setAttribute('role','dialog');rdr.setAttribute('aria-label','Leitura: '+EB[id].t);
+ rdr.innerHTML=`<div class="rbar"><button class="rb" type="button" data-rclose>← Voltar</button><div class="rinfo"></div><div style="text-align:right"><div class="rxp"></div><a class="rpdf" href="${PDF}${id}.pdf" target="_blank" rel="noopener" data-pdf="${id}">PDF</a></div></div><iframe src="../ler/${id}/" title="${esc(EB[id].t)}"></iframe>`;
+ document.body.append(rdr);document.body.style.overflow='hidden';rbar()}
+function closeReader(){if(rdr){rdr.remove();rdr=null;document.body.style.overflow='';render()}}
+addEventListener('message',e=>{const d=e.data;if(!d||d.cpj!=='eb')return;RD=store.get('cpj-rd2',RD);QS=store.get('cpj-qz2',QS);const before=lastLv;hdr();rbar();const L=lvlInfo();if(L.li>before)levelUp(L);lastLv=L.li});
+
+const TT=x=>window.CPJ_t?CPJ_t(x):x;
+function refCode(){try{if(typeof window.cpjRef==='function'){const c=window.cpjRef();if(c)return c}}catch(e){}const u=user();if(!u||!u.email)return '';let h=7;for(const ch of u.email.toLowerCase())h=(h*31+ch.charCodeAt(0))>>>0;return 'cpj'+h.toString(36)}
+function refLink(){const c=refCode();return 'https://canadaprimejob.com/'+(c?'?ref='+encodeURIComponent(c):'')}
+const refMsg=()=>TT('Estou usando o Canada Prime Job para planejar o trabalho no Canadá. Os e-books e o app são grátis. Entra pelo meu link:');
+const refWa=()=>'https://wa.me/?text='+encodeURIComponent(refMsg()+' '+refLink());
+async function refCopy(b){try{await navigator.clipboard.writeText(refLink())}catch(e){const i=document.createElement('textarea');i.value=refLink();document.body.append(i);i.select();try{document.execCommand('copy')}catch(_){}i.remove()}toast(TT('Link copiado!'))}
+V.indicar=()=>{const v=indS(),n=+v.n||0,l=+v.l||0,c=Math.min(n,IND_MAX);
+ return `<button class="back plain" data-href="#perfil">← Perfil</button><br><span class="tag green">Indicar</span><h1 style="margin-top:10px">Indique e ganhe XP</h1><p class="small">Cada amigo que cria a conta pelo seu link vale +${IND_X} XP para você, até ${IND_MAX} amigos. Quem chega pelo seu convite também ganha +${IND_EU} XP.</p>
+ <div class="card" style="margin-top:14px;border-color:rgba(43,182,115,.4)"><span class="small">Seu link pessoal</span><div style="font:700 14px ui-monospace,monospace;word-break:break-all;margin:8px 0 12px;padding:12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)">${esc(refLink())}</div>
+  <button class="btn b-red full" data-refcopy>Copiar link</button>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><a class="btn" style="background:#25d366;color:#08240f" href="${esc(refWa())}" target="_blank" rel="noopener">WhatsApp</a><button class="btn b-out" data-invite>Compartilhar</button></div></div>
+ <div class="kv" style="grid-template-columns:repeat(3,1fr)"><div><b>${n}</b><span>Amigos com conta</span><br><span style="color:var(--gold);font-weight:700">+${c*IND_X} XP</span></div><div><b>${l}</b><span>Leram um e-book</span><br><span>pelo seu link</span></div><div><b>${(IND_MAX-c)*IND_X} XP</b><span>Ainda pode ganhar</span><br><span>com ${IND_MAX-c} amigos</span></div></div>
+ <p class="small" style="margin-top:14px">O XP entra quando o seu amigo cria a conta com um e-mail novo. Indicar a si mesmo não conta.${v.eu?' Você chegou por convite e já ganhou +'+IND_EU+' XP.':''}</p>`};
+async function invite(){if(user()){try{if(navigator.share){await navigator.share({title:'Canada Prime Job',text:refMsg(),url:refLink()});return}}catch(e){if(e&&e.name==='AbortError')return}refCopy();return}const url=location.origin+location.pathname.replace(/index\.html$/,''),text='Conheça o Prime Plan, o app grátis para planejar o trabalho no Canadá.';
+ try{if(navigator.share){await navigator.share({title:'Prime Plan',text,url});return}await navigator.clipboard.writeText(text+' '+url);toast('Link copiado!')}catch(e){if(e&&e.name!=='AbortError')toast(url)}}
+
+/* ---------- roteador ---------- */
+let route='inicio';
+function render(){const [r,arg]=(location.hash.slice(1)||'inicio').split('/');route=V[r]?r:'inicio';
+ const v=$('view');v.innerHTML=`<div class="view">${V[route](arg?decodeURIComponent(arg):undefined)}</div>`;
+ const tab={indicar:'perfil',ebook:'ebooks',quiz:'ebooks',curso:'cursos',diagnostico:'inicio',escolas:'inicio',financas:'inicio',novaarea:'inicio'}[route]||route;
+ document.querySelectorAll('.tabbar a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.tab===tab)||a.dataset.tab===tab&&a.setAttribute('aria-current','page'));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>v.querySelectorAll('.fgc[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)));
+ hdr();if(route!=='quiz')scrollTo(0,0)}
+function go(h){if(location.hash==='#'+h)render();else location.hash=h}
+addEventListener('hashchange',()=>{if(rdr){rdr.remove();rdr=null;document.body.style.overflow=''}render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&rdr)closeReader()});
+
+/* ---------- cliques ---------- */
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-invite]')){invite();return}
+ if(t.closest('[data-refcopy]')){refCopy();return}
+ if(t.closest('[data-rclose]')){closeReader();return}
+ const rd=t.closest('[data-read]');if(rd){openReader(rd.dataset.read);return}
+ const h=t.closest('[data-href]');if(h){go(h.dataset.href.slice(1));return}
+ const m=t.closest('[data-m]');if(m){const id=m.dataset.m,x=MS.find(y=>y.id===id);if(id==='perfil'&&!done.perfil){profileSheet();return}if(done[id])delete done[id];else{done[id]=1;burst(m,'+'+x.x+' XP');confetti(m)}save();render();return}
+ const ch=t.closest('[data-ch]');if(ch){const r=rdOf(curEb),i=+ch.dataset.ch;if(r[i])delete r[i];else{r[i]=1;burst(ch,'+10 XP')}save();const y=scrollY;render();scrollTo(0,y);return}
+ const q=t.closest('[data-q]');if(q&&!q.disabled){const i=+q.dataset.q,a=+q.dataset.a;qzOf(curEb)[i]=a;if(a===EB[curEb].QZ[i][2]){burst(q,'+20 XP');confetti(q)}save();const y=scrollY;render();scrollTo(0,y);return}
+ const f=t.closest('[data-ebf]');if(f){ebf=f.dataset.ebf;render();return}
+ const c=t.closest('[data-cf]');if(c){cf=c.dataset.cf;render();return}
+ const s=t.closest('[data-sc]');if(s){sc=s.dataset.sc;store.set('cpj-sc',sc);render();return}
+ const n=t.closest('[data-na]');if(n){na=n.dataset.na;addXP('area');render();return}
+ const sch=t.closest('[data-school]');if(sch){schoolSheet(sch.dataset.school,sch.dataset.city);return}
+ const o=t.closest('[data-o]');if(o){ans[qi]=+o.dataset.o;qi++;if(qi>=Q.length){store.set('cpj-quiz',ans);ans=[];qi=0;const g=addXP('quiz');render();if(g){toast('Diagnóstico concluído · +120 XP');confetti($('view').querySelector('h1'))}}else render();return}
+ if(t.id==='qback'){qi--;ans.length=qi;render();return}
+ if(t.id==='redo'){store.set('cpj-quiz',[]);ans=[];qi=0;render();return}
+ const pe=t.closest('[data-go="perfil-edit"]');if(pe){profileSheet();return}
+ const os=t.closest('[data-os]');if(os){osTab=os.dataset.os;render();setTimeout(()=>$('inst')&&$('inst').scrollIntoView({block:'center'}),30);return}
+ if(t.closest('#instbtn')){install();return}
+ if(t.closest('#logout')){if(window.CPJ&&CPJ.live){$('a-out').click();return}store.set('cpj-user',null);showOnb();return}
+ const gb=t.closest('[data-go-buy]');if(gb){const id=gb.dataset.goBuy;addLead('curso-'+id);if(!BUY[id]){BUY[id]={st:'clique',t:Date.now(),em:(user()||{}).email||''};save()}if(gb.dataset.soon){e.preventDefault();toast('Link do parceiro em configuração. Avisamos por e-mail quando abrir.')}return}
+ const bo=t.closest('[data-bought]');if(bo){const id=bo.dataset.bought,cc=COURSES.find(x=>x.id===id),u=user()||{};sheet(`<h2>Já comprou ${esc(cc.t)}?</h2><p class="small">Confirme com o e-mail usado na compra. Assim que a Hotmart aprovar o pagamento, os <b style="color:var(--gold)">+${BUYXP} XP</b> entram sozinhos na sua jornada.</p><label>E-mail da compra<input id="buyem" type="email" value="${esc(u.email||'')}"></label><button class="btn b-gold full" id="okbuy">Confirmar compra</button><button class="btn b-out full" data-close style="margin-top:8px">Ainda não comprei</button>`,d=>d.querySelector('#okbuy').addEventListener('click',()=>{if(!owned(id))BUY[id]={st:'pendente',t:Date.now(),em:d.querySelector('#buyem').value.trim()};save();d.remove();render();toast('Compra em confirmação. O XP entra quando a Hotmart aprovar.')}));return}
+ const w=t.closest('#wait');if(w){addLead('lista-espera-curso');toast('Você está na lista! Avisamos da aula especial ao vivo e do seu desconto de '+dscOf(xpTotal())+'%.');return}
+});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.fk;if(!k)return;const s=Object.assign({},CDEF,store.get('cpj-calc',{}));s[k]=e.target.value;store.set('cpj-calc',s);if(addXP('meta'))toast('Meta definida · +20 XP');const o=$('finout');if(o){o.innerHTML=finOut(fin());requestAnimationFrame(()=>requestAnimationFrame(()=>o.querySelectorAll('.fgc[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)))}});
+
+/* ---------- cadastro ---------- */
+function showOnb(){$('onb').hidden=false;document.body.style.overflow='hidden'}
+function hideOnb(){$('onb').hidden=true;document.body.style.overflow=''}
+// o clique vem antes do envio: registra o lead mesmo quando o login real (link mágico) assume o formulário
+$('onb-go').addEventListener('click',()=>{const nm=$('li-nome').value.trim(),em=$('li-email').value.trim();if(!nm||!/.+@.+\..+/.test(em))return;const l=store.get('cpj-leads',[]);if(!l.some(x=>x.email===em&&x.origem==='app-cadastro')){l.push({nome:nm,email:em,origem:'app-cadastro',quando:new Date().toLocaleString('pt-BR')});store.set('cpj-leads',l)}});
+$('lform').addEventListener('submit',e=>{e.preventDefault();const nm=$('li-nome').value.trim(),em=$('li-email').value.trim();store.set('cpj-user',{nome:nm||em.split('@')[0],email:em});addXP('login');hideOnb();go('inicio');setTimeout(()=>{toast('Conta criada · +20 XP');confetti(document.querySelector('.lvlcard'))},350)});
+// login real concluído pelo link mágico
+new MutationObserver(()=>{if(user()&&!$('onb').hidden){hideOnb();render()}}).observe($('loginlbl'),{childList:true,characterData:true,subtree:true});
+
+/* ---------- instalação (PWA) ---------- */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+addEventListener('appinstalled',()=>{deferred=null;store.set('cpj-inst',1);if(addXP('app'))toast('App instalado!');render()});
+async function install(){if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')toast('Instalando o Prime Plan…')}else toast(osTab==='ios'?'No iPhone, use Compartilhar → Adicionar à Tela de Início':'Use o menu do navegador → Instalar app')}
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+function net(){let b=document.querySelector('.offline');if(navigator.onLine){b&&b.remove();return}if(!b){b=document.createElement('div');b.className='offline';b.textContent='Sem internet: mostrando o que já está salvo';document.body.append(b)}}
+addEventListener('online',net);addEventListener('offline',net);net();
+
+/* ---------- início ---------- */
+const qs=new URLSearchParams(location.search);
+if(!user()){showOnb();if(qs.get('email'))$('li-email').value=qs.get('email')}
+render();
+window.cpjRefresh=()=>{done=store.get('cpj-done',{});RD=store.get('cpj-rd2',RD);QS=store.get('cpj-qz2',QS);BUY=store.get('cpj-buy',{});render()};
+addEventListener('storage',e=>{if(/^cpj-/.test(e.key||'')){done=store.get('cpj-done',{});RD=store.get('cpj-rd2',RD);QS=store.get('cpj-qz2',QS);BUY=store.get('cpj-buy',{});render()}});
+})();
+</script>
+</body>
+</html>

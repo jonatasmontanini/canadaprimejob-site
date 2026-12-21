@@ -1,0 +1,26 @@
+/* Prime Plan — service worker: abre offline e guarda o que a pessoa já viu */
+const V = 'primeplan-v3';
+const SHELL = ['./', './index.html', './data.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
+  '../js/config.js', '../js/cpj-backend.js', '../js/i18n.js', '../js/i18n-dict.js', '../img/aeroporto.jpg'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET') return;
+  if (u.origin !== location.origin) {
+    // fontes do Google: guarda depois da primeira vez; o resto (Supabase etc.) vai direto para a rede
+    if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(caches.open(V).then(c => c.match(r).then(m => m || fetch(r).then(res => { c.put(r, res.clone()); return res }))));
+    return;
+  }
+  // imagens e PDFs: cache primeiro; páginas e scripts: rede primeiro, cache se estiver offline
+  const cacheFirst = /\.(jpg|jpeg|png|webp|svg|pdf)$/i.test(u.pathname);
+  e.respondWith(caches.open(V).then(async c => {
+    if (cacheFirst) { const m = await c.match(r); if (m) return m; }
+    try { const res = await fetch(r); if (res.ok) c.put(r, res.clone()); return res; }
+    catch (err) { return (await c.match(r)) || (await c.match('./index.html')) || Response.error(); }
+  }));
+});

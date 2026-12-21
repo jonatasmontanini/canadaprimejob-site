@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d0102f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CPJ Admin">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Centro de controle · Canada Prime Job</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="../js/config.js"></script>
+<style>
+:root{--red:#d0102f;--red2:#8e0b21;--ink:#151112;--soft:#5d5557;--mute:#8d8486;--line:#ece6e7;--bg:#f7f4f4;--card:#fff;--blue:#1d5f8f;--ok:#1f6b55;--warn:#9a6a00;--r:18px}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font-weight:700;background:var(--red);color:#fff;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(208,16,47,.25)}
+.btn.out{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.out:hover{box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn svg{width:16px;height:16px}
+:focus-visible{outline:3px solid rgba(208,16,47,.45);outline-offset:2px}
+.leaf{width:28px;height:28px;flex:none}
+/* login */
+.gate{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.gate .art{background:linear-gradient(150deg,#e2163a,#8e0b21 60%,#151112);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.gate .art:after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,255,255,.07)}
+.gate .art h1{font-size:clamp(34px,4vw,54px);font-weight:900;max-width:12ch}
+.gate .art p{opacity:.85;max-width:40ch;margin-top:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Archivo;font-weight:800;font-size:18px}
+.gate form{align-self:center;justify-self:center;width:min(400px,90%);display:grid;gap:14px;padding:32px 0}
+.gate form h2{font-size:28px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select{min-height:42px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+input:focus,select:focus{border-color:var(--red);outline:none}
+.msg{font-weight:600;font-size:14px}.msg.ok{color:var(--ok)}.msg.err{color:var(--red)}
+/* layout */
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh;background:linear-gradient(90deg,var(--ink) 232px,transparent 232px)}
+.side{position:sticky;top:0;height:100vh;background:var(--ink);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.side .brand{padding:0 10px 18px;font-size:17px}
+.side .brand small{display:block;font:600 11px Inter;opacity:.6;letter-spacing:.06em;text-transform:uppercase}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:rgba(255,255,255,.72);padding:11px 12px;border-radius:12px;font-weight:600;text-align:left;transition:background .15s,color .15s}
+.nav button svg{width:19px;height:19px;flex:none}
+.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav button[aria-current=page]{background:var(--red);color:#fff}
+.side .foot{margin-top:auto;font-size:12px;opacity:.7;padding:10px;display:grid;gap:8px}
+.side .foot .btn{background:rgba(255,255,255,.1);min-height:34px;font-size:13px}
+main{padding:24px 28px 60px;max-width:1360px;width:100%;margin:0 auto;min-width:0}
+.demo{background:#fff6dc;border:1px solid #f1d98a;color:#6b4a00;padding:10px 16px;border-radius:12px;margin-bottom:18px;font-weight:600;font-size:14px}
+.head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.head h1{font-size:32px;font-weight:900}
+.head p{color:var(--soft);font-size:14px;margin-top:4px}
+.head .l{margin-right:auto}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px;color:var(--soft);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.range{display:none;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px 8px;margin-bottom:16px;flex-wrap:wrap}
+.range.on{display:flex}
+.range input{min-height:36px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpis.k3{grid-template-columns:repeat(3,1fr)}
+.kpi{background:var(--card);border-radius:var(--r);padding:18px 20px;border:1px solid var(--line);animation:up .5s both;position:relative;overflow:hidden}
+.kpi small{color:var(--soft);font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px}
+.kpi small svg{width:15px;height:15px;color:var(--red)}
+.kpi b{display:block;font:800 34px/1.1 Archivo;margin:6px 0 2px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.hero{background:linear-gradient(150deg,#e2163a,#8e0b21);color:#fff;border:0}
+.kpi.hero small,.kpi.hero span,.kpi.hero small svg{color:rgba(255,255,255,.88)}
+.kpi.dark{background:var(--ink);color:#fff;border:0}.kpi.dark small,.kpi.dark span{color:rgba(255,255,255,.75)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;min-width:0;animation:up .5s both}
+.card h3{font-size:18px}
+.card .sub{color:var(--mute);font-size:13px;margin:2px 0 14px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+/* barras */
+.hb{display:grid;gap:8px}
+.hb .row{display:grid;grid-template-columns:minmax(100px,38%) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.hb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .tr{height:14px;position:relative}
+.hb .tr i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:0 4px 4px 0;transition:width .8s cubic-bezier(.2,.8,.2,1);min-width:2px}
+.hb.blue .tr i{background:var(--blue)}
+.hb .v{font-weight:700;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.hb .row:hover .tr i{filter:brightness(.88)}
+.empty{color:var(--mute);font-size:14px;padding:16px 0}
+/* funil */
+.fun{display:grid;gap:10px}
+.fstep{display:grid;grid-template-columns:200px 1fr 120px;gap:12px;align-items:center}
+.fstep .nm{font-weight:600;font-size:14px}
+.fstep .tr{height:34px;position:relative}
+.fstep .tr i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--red),#e2163a);border-radius:0 4px 4px 0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.fstep .tr b{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#fff;font:800 15px Archivo;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.fstep .tr b.out{color:var(--ink);text-shadow:none}
+.fstep .pc{font-size:13px;color:var(--soft);text-align:right}
+.fstep .pc strong{color:var(--ink)}
+/* linha */
+.lc svg{width:100%;height:240px;display:block;overflow:visible}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .12s;z-index:50;white-space:nowrap}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);margin-bottom:6px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+/* tabela */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools input[type=search]{flex:1;min-width:200px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:#faf7f7;text-align:left;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#fdf6f7}
+td a{color:var(--blue)}
+.nowrap{white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#f2eded;color:var(--soft);white-space:nowrap}
+.pill.ebook{background:#fde7eb;color:var(--red2)}.pill.escola{background:#e3eef7;color:#0b3a5c}.pill.destino{background:#fff1dc;color:#7a4a00}
+.pill.programa{background:#ecebf8;color:#3a2d7a}.pill.lista-espera,.pill.curso{background:#e2f2ec;color:#14523f}
+.st{font-size:12px;font-weight:700}.st.enviado{color:var(--ok)}.st.erro{color:var(--red)}.st.pendente,.st.sem-integracao{color:var(--warn)}
+.pg{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;font-size:14px;color:var(--soft)}
+.lvl{font:700 12px Inter;color:var(--red)}
+.xpb{height:6px;background:#f2eded;border-radius:3px;width:120px;overflow:hidden}.xpb i{display:block;height:100%;background:var(--red)}
+.ebrow{display:grid;grid-template-columns:1fr 160px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ebrow:last-child{border:0}
+.conv{display:inline-flex;align-items:center;gap:8px}
+.conv i{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--ok)}
+/* cronograma */
+.prog{height:12px;background:#f2eded;border-radius:999px;overflow:hidden;display:flex;gap:2px}
+.prog i{display:block;height:100%}
+.week{margin-top:22px}
+.week h3{font-size:16px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.week h3 span{font:600 13px Inter;color:var(--mute)}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.post{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;border-left:5px solid #cfc7c9;animation:up .4s both}
+.post[data-s=gravado]{border-left-color:#1d5f8f}.post[data-s=agendado]{border-left-color:#9a6a00}.post[data-s=postado]{border-left-color:#1f6b55}
+.post .top1{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--soft);font-weight:600;flex-wrap:wrap}
+.post h4{font:700 16px/1.25 Archivo;letter-spacing:-.01em}
+.post .kw{font:800 11px Inter;letter-spacing:.06em;background:var(--ink);color:#fff;padding:3px 8px;border-radius:6px}
+.post .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.post .row2 input,.post .row2 select,.post input{min-height:38px;font-size:14px;width:100%}
+.post .met{display:flex;gap:14px;font-size:13px;color:var(--soft)}
+.post .met b{color:var(--ink);font-variant-numeric:tabular-nums}
+.post .acts{display:flex;gap:8px;flex-wrap:wrap}
+.stsel{font-weight:700}
+.stsel[data-v=a-fazer]{background:#f6f2f3}.stsel[data-v=gravado]{background:#e3eef7;color:#0b3a5c}.stsel[data-v=agendado]{background:#fff1dc;color:#6b4a00}.stsel[data-v=postado]{background:#e2f2ec;color:#14523f}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.nav-m{display:none}
+/* relatório para imprimir */
+.rep{display:none}
+@media print{.side,.nav-m,.head .ctrl,.demo,.range,.toast,.tip{display:none!important}.shell{display:block}main{padding:0}.card,.kpi{break-inside:avoid;animation:none}body{background:#fff}}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.fstep{grid-template-columns:130px 1fr 90px}.ebrow{grid-template-columns:1fr}}
+@media (max-width:760px){
+ .shell{display:block;background:none}.side{display:none}
+ main{padding:16px 14px 110px}
+ .head h1{font-size:26px}.head{align-items:flex-start}
+ .kpis,.kpis.k3{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.kpi b{font-size:26px}
+ .card{padding:16px}.gate{grid-template-columns:1fr}.gate .art{min-height:260px;padding:28px}
+ .fstep{grid-template-columns:96px 1fr 64px;gap:8px}.fstep .nm{font-size:12px}
+ .posts{grid-template-columns:1fr}
+ .mtop{display:flex!important;align-items:center;gap:10px;margin-bottom:14px}
+ .nav-m{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(21,17,18,.97);backdrop-filter:blur(10px);padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;gap:2px}
+ .nav-m button{flex:1 0 62px;border:0;background:none;color:rgba(255,255,255,.65);display:grid;justify-items:center;gap:3px;font-size:10.5px;font-weight:600;padding:6px 2px;border-radius:12px}
+ .nav-m button svg{width:21px;height:21px}
+ .nav-m button[aria-current=page]{color:#fff;background:rgba(208,16,47,.9)}
+}
+.mtop{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+const C = window.CPJ_CONFIG || {};
+const LIVE = C.supabaseUrl && C.supabaseAnonKey && !/COLE_AQUI/.test(C.supabaseUrl + C.supabaseAnonKey) && !new URLSearchParams(location.search).has('demo');
+const SITE = (C.siteUrl || (LIVE ? location.origin : 'https://canadaprimejob.com')).replace(/\/$/, '');
+const $ = s => document.querySelector(s), app = $('#app'), tip = $('#tip');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('pt-BR');
+const brl = n => 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (a, b) => b ? (Math.round(a / b * 1000) / 10).toLocaleString('pt-BR') + '%' : '–';
+const dt = s => s ? new Date(s).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
+const dday = s => s ? new Date(s + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' }) : 'sem data';
+const LEAF = '<svg class="leaf" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d0102f"/><path fill="#fff" d="M16 5l2 4 3-1-1 5 3-2 1 3 3-1-2 6 1 1-6 1 0 4h-2l0-4-6-1 1-1-2-6 3 1 1-3 3 2-1-5 3 1z"/></svg>';
+const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  visao: I('<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>'),
+  acessos: I('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  leads: I('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>'),
+  vendas: I('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><path d="M15 8h5v5"/>'),
+  cronograma: I('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 15l2 2 4-4"/>'),
+  alunos: I('<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'),
+  ebooks: I('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'),
+  ref: I('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'),
+  print: I('<path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>'),
+  dl: I('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>'),
+  link: I('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),
+  click: I('<path d="M9 9l5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2L8 5.1M5.1 8l-2.9-.8M14 4.1L12 6.2M6.2 12l-2.1 2"/>'),
+  money: I('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'),
+  phone: I('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')
+};
+const TABS = [['visao', 'Visão geral', 'Visão'], ['acessos', 'Acessos', 'Acessos'], ['leads', 'Leads', 'Leads'], ['vendas', 'Cliques e vendas', 'Vendas'], ['cronograma', 'Cronograma de posts', 'Posts'], ['alunos', 'Alunos', 'Alunos'], ['ebooks', 'E-books', 'E-books']];
+const SUBS = { visao: 'Tudo o que aconteceu no período, do primeiro acesso à venda.', acessos: 'Quem chegou ao site, de onde, em que página, país e idioma.', leads: 'Cada pessoa que deixou nome e e-mail.', vendas: 'Cliques nos links de afiliado, vendas aprovadas e comissão.', cronograma: 'Os 30 posts do plano de conteúdo. Marque o status e veja o que cada post gerou.', alunos: 'Contas criadas no site e no app.', ebooks: 'Catálogo, status e desempenho de cada e-book.' };
+const TIPOS = {ebook:'E-book', destino:'Destino', programa:'Programa', escola:'Escola', 'lista-espera':'Lista de espera', curso:'Cursos', 'nova-area':'Nova área', newsletter:'Newsletter'};
+const ST = { 'a-fazer': ['A fazer', '#cfc7c9'], gravado: ['Gravado', '#1d5f8f'], agendado: ['Agendado', '#c98b00'], postado: ['Postado', '#1f6b55'] };
+const PAIS = { BR: 'Brasil', CA: 'Canadá', PT: 'Portugal', US: 'Estados Unidos', MX: 'México', CO: 'Colômbia', AR: 'Argentina', CL: 'Chile', PE: 'Peru', ES: 'Espanha', GB: 'Reino Unido', FR: 'França', IN: 'Índia', PH: 'Filipinas', '?': 'Não identificado' };
+const IDI = { pt: 'Português', en: 'Inglês', es: 'Espanhol', fr: 'Francês' };
+const ORIG = { instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok', facebook: 'Facebook', email: 'E-mail', direto: 'Direto (digitou o site)', google: 'Google', whatsapp: 'WhatsApp' };
+
+let sb = null, me = null, dias = 30, de = null, ate = null, tab = (location.hash.slice(1) || 'visao'), D = null, leads = [], alunos = [], ebooks = [], posts = [], deferredInstall = null;
+if (!TABS.some(t => t[0] === tab)) tab = 'visao';
+const state = { q: '', tipo: '', page: 0, pf: '', pr: '' };
+
+/* ---------------- dados ---------------- */
+async function boot() {
+  if (!LIVE) { me = { email: 'exemplo@canadaprimejob.com', demo: true }; demoData(); return render() }
+  const m = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  sb = m.createClient(C.supabaseUrl, C.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
+  const { data: { session } } = await sb.auth.getSession();
+  sb.auth.onAuthStateChange((ev, s) => { if (ev === 'SIGNED_IN' && !me) start(s) });
+  if (!session) return gate();
+  start(session);
+}
+async function start(s) {
+  const { data: p } = await sb.from('profiles').select('nome,email,is_admin').eq('id', s.user.id).maybeSingle();
+  if (!p || !p.is_admin) return gate('Esta conta (' + s.user.email + ') não é administradora. Peça para incluir o e-mail na tabela admin_emails.', true);
+  me = p; await load(); render();
+}
+function desdeISO() { return de ? new Date(de + 'T00:00').toISOString() : new Date(Date.now() - dias * 864e5).toISOString() }
+async function load() {
+  if (!LIVE) { demoData(); return }
+  let q = sb.from('leads').select('*').gte('criado_em', desdeISO()).order('criado_em', { ascending: false }).limit(5000);
+  if (ate) q = q.lte('criado_em', new Date(ate + 'T23:59:59').toISOString());
+  const [a, b, c, d, e] = await Promise.all([
+    sb.rpc('admin_dashboard', de ? { p_dias: null, p_de: de, p_ate: ate || null } : { p_dias: dias }),
+    q,
+    sb.from('profiles').select('nome,email,xp,nivel,criado_em,visto_em,whatsapp,momento').order('xp', { ascending: false }).limit(2000),
+    sb.from('ebooks').select('*').order('ordem'),
+    sb.from('posts').select('*').order('ordem')
+  ]);
+  if (a.error) { toast('Erro ao carregar o painel: ' + a.error.message); return }
+  D = a.data; leads = b.data || []; alunos = c.data || []; ebooks = d.data || [];
+  const st = Object.fromEntries((D.posts || []).map(p => [p.id, p]));
+  posts = (e.data || []).map(p => ({ ...p, visitas: st[p.id]?.visitas || 0, leads: st[p.id]?.leads || 0 }));
+}
+
+/* ---------------- login ---------------- */
+function gate(msg, err) {
+  app.innerHTML = `<div class="gate"><div class="art"><div class="brand">${LEAF} Canada Prime Job</div><div><h1>Centro de controle do Canada Prime Job.</h1><p>Acessos, leads, cliques, vendas, e-books e o cronograma de posts num lugar só. Acesso restrito a administradores.</p></div><small style="opacity:.7">Acesso protegido por regras no banco de dados.</small></div>
+  <form id="gf"><h2>Entrar no painel</h2><p style="color:var(--soft)">Sem senha: enviamos um link de acesso para o seu e-mail.</p>
+  <label>E-mail<input id="ge" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+  <button class="btn" type="submit">Receber link de acesso →</button>
+  <button class="btn out" type="button" id="gg">Entrar com Google</button>
+  <p class="msg ${err ? 'err' : 'ok'}" id="gm" role="status">${esc(msg || '')}</p>
+  ${err ? '<button class="btn out sm" type="button" id="gx">Sair desta conta</button>' : ''}</form></div>`;
+  const redirectTo = location.origin + location.pathname;
+  $('#gf').addEventListener('submit', async e => { e.preventDefault(); const em = $('#ge').value.trim();
+    const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } });
+    $('#gm').className = 'msg ' + (error ? 'err' : 'ok'); $('#gm').textContent = error ? 'Não foi possível enviar: ' + error.message : 'Link enviado para ' + em + '. Abra o e-mail neste aparelho.' });
+  $('#gg').addEventListener('click', () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } }));
+  $('#gx')?.addEventListener('click', async () => { await sb.auth.signOut(); location.reload() });
+}
+
+/* ---------------- layout ---------------- */
+function periodoTxt() {
+  if (de) return 'De ' + new Date(de + 'T12:00').toLocaleDateString('pt-BR') + ' a ' + new Date((ate || new Date().toISOString().slice(0, 10)) + 'T12:00').toLocaleDateString('pt-BR');
+  return { 7: 'Últimos 7 dias', 30: 'Últimos 30 dias', 90: 'Últimos 90 dias', 365: 'Últimos 12 meses' }[dias];
+}
+function render() {
+  const nav = TABS.map(([k, v]) => `<button data-tab="${k}" ${tab === k ? 'aria-current="page"' : ''}>${IC[k]}<span>${v}</span></button>`).join('');
+  const navm = TABS.map(([k, , s]) => `<button data-tab="${k}" ${tab === k ? 'aria-current="page"' : ''}>${IC[k]}<span>${s}</span></button>`).join('');
+  const per = tab !== 'cronograma' && tab !== 'ebooks' && tab !== 'alunos';
+  app.innerHTML = `<div class="shell"><aside class="side"><div class="brand">${LEAF}<div>Canada Prime Job<small>Centro de controle</small></div></div>
+   <nav class="nav" aria-label="Seções">${nav}</nav>
+   <div class="foot"><div>${esc(me.nome || '')}<br>${esc(me.email)}</div>${deferredInstall ? `<button class="btn" id="inst">${IC.phone} Instalar no celular</button>` : ''}${LIVE ? '<button class="btn" id="out">Sair</button>' : ''}</div></aside>
+   <main><div class="mtop">${LEAF}<b style="font-family:Archivo">Centro de controle</b><span style="flex:1"></span>${deferredInstall ? `<button class="btn sm" id="inst2">${IC.phone} Instalar</button>` : ''}</div>
+   ${me.demo ? '<div class="demo">Modo demonstração: os números são dados de exemplo gerados no navegador. Quando o Supabase estiver configurado em js/config.js, o painel mostra os dados reais.</div>' : ''}
+   <div class="head"><div class="l"><h1>${TABS.find(t => t[0] === tab)[1]}</h1><p>${SUBS[tab]}${per ? ' · <b>' + periodoTxt() + '</b>' : ''}</p></div>
+    <div class="ctrl">${per ? `<div class="seg" role="group" aria-label="Período">${[[7, '7d'], [30, '30d'], [90, '90d'], [365, '12m']].map(([d, l]) => `<button data-d="${d}" aria-pressed="${!de && dias === d}">${l}</button>`).join('')}<button data-d="x" aria-pressed="${!!de}">Datas</button></div>` : ''}
+     <button class="btn out sm" id="ref" title="Atualizar">${IC.ref}<span>Atualizar</span></button>
+     ${per ? `<button class="btn out sm" id="rel">${IC.print}<span>Relatório</span></button><button class="btn sm" id="exp">${IC.dl}<span>Exportar</span></button>` : ''}</div></div>
+   <div class="range ${de ? 'on' : ''}" id="range"><label style="display:flex;gap:6px;align-items:center">De <input type="date" id="r1" value="${de || ''}"></label><label style="display:flex;gap:6px;align-items:center">até <input type="date" id="r2" value="${ate || ''}"></label><button class="btn sm" id="rok">Aplicar</button></div>
+   <div id="view"></div></main></div><nav class="nav-m" aria-label="Seções">${navm}</nav>`;
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; history.replaceState(null, '', '#' + tab); render(); scrollTo(0, 0) }));
+  $('.seg')?.addEventListener('click', async e => { const b = e.target.closest('[data-d]'); if (!b) return; if (b.dataset.d === 'x') { $('#range').classList.add('on'); $('#r1').focus(); return } dias = +b.dataset.d; de = ate = null; await load(); render() });
+  $('#rok')?.addEventListener('click', async () => { const a = $('#r1').value, b = $('#r2').value; if (!a) return toast('Escolha a data inicial'); de = a; ate = b || null; dias = Math.max(1, Math.round(((b ? new Date(b) : new Date()) - new Date(a)) / 864e5)); await load(); render() });
+  $('#ref').addEventListener('click', async () => { await load(); render(); toast('Dados atualizados') });
+  $('#rel')?.addEventListener('click', relatorio);
+  $('#exp')?.addEventListener('click', exportar);
+  $('#out')?.addEventListener('click', async () => { await sb.auth.signOut(); location.reload() });
+  [$('#inst'), $('#inst2')].forEach(b => b?.addEventListener('click', async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; render() }));
+  ({ visao, acessos: vAcessos, leads: vLeads, vendas: vVendas, cronograma: vCrono, alunos: vAlunos, ebooks: vEbooks })[tab]();
+  requestAnimationFrame(() => document.querySelectorAll('[data-w]').forEach(i => i.style.width = i.dataset.w));
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200) }
+
+/* ---------------- peças ---------------- */
+function hbars(list, key = 'n', label = 'nome', unit = 'leads', cls = '') {
+  if (!list || !list.length || !list.some(x => x[key])) return '<p class="empty">Ainda sem dados neste período.</p>';
+  const max = Math.max(...list.map(x => x[key] || 0), 1);
+  return `<div class="hb ${cls}">${list.slice(0, 12).map(x => `<div class="row" data-tip="${esc(x[label])}: ${fmt(x[key])} ${unit}${x.extra ? ' · ' + esc(x.extra) : ''}"><span class="nm">${esc(x[label])}</span><span class="tr"><i style="width:0" data-w="${(x[key] || 0) / max * 100}%"></i></span><span class="v">${fmt(x[key])}</span></div>`).join('')}</div>`;
+}
+const kpi = (ic, label, val, sub, cls = '') => `<div class="kpi ${cls}"><small>${ic || ''}${label}</small><b>${val}</b><span>${sub}</span></div>`;
+function line(el, rows, series, label) {
+  if (!el) return; if (!rows.length) { el.innerHTML = '<p class="empty">Sem dados.</p>'; return }
+  const W = el.clientWidth || 500, H = 240, P = { l: 40, r: 10, t: 10, b: 26 };
+  const max = Math.max(4, ...rows.flatMap(r => series.map(s => r[s.k] || 0)));
+  const nice = Math.ceil(max / 4) * 4, x = i => P.l + (rows.length < 2 ? 0 : i / (rows.length - 1) * (W - P.l - P.r)), y = v => H - P.b - (v || 0) / nice * (H - P.t - P.b);
+  const path = k => rows.map((r, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(r[k]).toFixed(1)).join('');
+  const ticks = [0, 1, 2, 3, 4].map(t => t * nice / 4);
+  const lab = rows.length > 1 ? [0, Math.floor((rows.length - 1) / 2), rows.length - 1] : [0];
+  const dd = s => { const [, M, Dd] = s.split('-'); return Dd + '/' + M };
+  el.innerHTML = `<div class="legend">${series.map(s => `<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+   ${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="#ece6e7"/><text x="${P.l - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="#8d8486">${fmt(t)}</text>`).join('')}
+   ${lab.map(i => `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'}" font-size="11" fill="#8d8486">${dd(rows[i].dia)}</text>`).join('')}
+   <path d="${path(series[0].k)} L${x(rows.length - 1)} ${y(0)} L${x(0)} ${y(0)}Z" fill="${series[0].c}" opacity=".08"/>
+   ${series.map(s => `<path d="${path(s.k)}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`).join('')}
+   <line class="xh" y1="${P.t}" y2="${H - P.b}" stroke="#151112" stroke-dasharray="3 3" opacity="0"/>
+   ${series.map((s, j) => `<circle class="dt" data-j="${j}" r="5" fill="${s.c}" stroke="#fff" stroke-width="2" opacity="0"/>`).join('')}
+   <rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent" class="hit"/></svg>`;
+  const svg = el.querySelector('svg'), hit = svg.querySelector('.hit'), xh = svg.querySelector('.xh');
+  const mv = e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(rows.length - 1, Math.round((px - P.l) / ((W - P.l - P.r) / Math.max(1, rows.length - 1))))), d = rows[i];
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('opacity', .5);
+    svg.querySelectorAll('.dt').forEach(c => { const s = series[c.dataset.j]; c.setAttribute('cx', x(i)); c.setAttribute('cy', y(d[s.k])); c.setAttribute('opacity', 1) });
+    showTip(e, `<b>${dday(d.dia)}</b>` + series.map(s => `<br>${s.n}: ${fmt(d[s.k])}`).join('')) };
+  hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+  hit.addEventListener('pointerleave', () => { xh.setAttribute('opacity', 0); svg.querySelectorAll('.dt').forEach(c => c.setAttribute('opacity', 0)); tip.style.opacity = 0 });
+}
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 10, e.clientX + 14)) + 'px'; tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 12) + 'px' }
+document.addEventListener('pointermove', e => { const t = e.target.closest?.('[data-tip]'); if (t) showTip(e, esc(t.dataset.tip)); else if (!e.target.closest?.('.hit')) tip.style.opacity = 0 });
+const S1 = [{ k: 'leads', n: 'Leads', c: '#d0102f' }, { k: 'contas', n: 'Contas', c: '#1d5f8f' }];
+const S2 = [{ k: 'visitantes', n: 'Visitantes', c: '#d0102f' }, { k: 'pageviews', n: 'Páginas vistas', c: '#1d5f8f' }];
+const nomeOrig = s => ORIG[s] || s;
+
+/* ---------------- visão geral ---------------- */
+function visao() {
+  const k = D.kpis, f = D.funil;
+  const postados = posts.filter(p => p.status === 'postado').length;
+  $('#view').innerHTML = `
+  <div class="kpis">
+   ${kpi(IC.acessos, 'Visitantes', fmt(k.visitantes), fmt(k.pageviews) + ' páginas vistas')}
+   ${kpi(IC.leads, 'Leads', fmt(k.leads_unicos), 'conversão ' + pct(k.leads_unicos, k.visitantes) + ' · ' + fmt(k.leads_total) + ' no total', 'hero')}
+   ${kpi(IC.click, 'Cliques em cursos', fmt(k.cliques_afiliado), fmt(k.compras) + ' vendas · ' + pct(k.compras, k.cliques_afiliado) + ' dos cliques')}
+   ${kpi(IC.money, 'Comissão', brl(k.comissao), fmt(k.compras) + ' vendas' + (k.reembolsos ? ' · ' + fmt(k.reembolsos) + ' reembolsos' : ''), 'dark')}
+  </div>
+  <div class="kpis" style="margin-top:14px">
+   ${kpi(IC.alunos, 'Contas criadas', fmt(k.contas), fmt(k.contas_total) + ' no total · XP médio ' + fmt(k.xp_medio))}
+   ${kpi(IC.ebooks, 'PDFs baixados', fmt(k.pdfs), 'leitura no app conta à parte')}
+   ${kpi(IC.visao, 'Interesse em escolas', fmt(k.interesse_escola), k.email_erros ? `<strong style="color:var(--red)">${k.email_erros} e-mails com erro</strong>` : 'todos os e-mails entregues')}
+   ${kpi(IC.cronograma, 'Posts publicados', postados + ' de ' + posts.length, posts.filter(p => p.status === 'gravado' || p.status === 'agendado').length + ' prontos para sair')}
+  </div>
+  <div class="grid">
+   <section class="card c7"><h3>Funil</h3><p class="sub">Do primeiro acesso à venda. A porcentagem compara com a etapa anterior (as últimas, com o total de leads).</p><div class="fun">${f.map((s, i) => { const w = f[0].n ? s.n / f[0].n * 100 : 0; return `<div class="fstep" data-tip="${esc(s.etapa)}: ${fmt(s.n)}"><span class="nm">${esc(s.etapa)}</span><span class="tr"><i style="width:0" data-w="${Math.max(w, .6)}%"></i><b class="${w < 18 ? 'out' : ''}" style="${w < 18 ? `left:calc(${Math.max(w, .6)}% + 8px)` : ''}">${fmt(s.n)}</b></span><span class="pc">${!i ? 'base' : i >= 5 ? `<strong>${pct(s.n, f[1].n)}</strong> dos leads` : `<strong>${pct(s.n, f[i - 1].n)}</strong> da anterior`}</span></div>` }).join('')}</div></section>
+   <section class="card c5"><h3>Visitas por dia</h3><p class="sub">Passe o dedo ou o mouse para ver cada dia.</p><div class="lc" id="lc2"></div></section>
+   <section class="card c6"><h3>Leads e contas por dia</h3><p class="sub">Cadastros no período.</p><div class="lc" id="lc"></div></section>
+   <section class="card c6"><h3>De onde vêm os leads</h3><p class="sub">utm_source dos links (Instagram, YouTube...).</p>${hbars(D.por_origem_utm.map(x => ({ ...x, nome: nomeOrig(x.nome) })))}</section>
+   <section class="card c6"><h3>Downloads por e-book</h3><p class="sub">Pedidos de cada e-book.</p>${hbars(D.por_ebook.map(e => ({ nome: e.titulo, n: e.leads, extra: fmt(e.pdfs) + ' PDFs · ' + fmt(e.leitores || 0) + ' lendo no app' })))}</section>
+   <section class="card c6"><h3>Leads por palavra-chave</h3><p class="sub">Palavra comentada no post (utm_campaign).</p>${hbars(D.por_palavra)}</section>
+   <section class="card c4"><h3>Cidades de interesse</h3><p class="sub">E-book de cidade ou info de escola.</p>${hbars(D.por_cidade)}</section>
+   <section class="card c4"><h3>Programas de imigração</h3><p class="sub">E-books de programa pedidos.</p>${hbars(D.por_programa)}</section>
+   <section class="card c4"><h3>Momento do lead</h3><p class="sub">Onde a pessoa está na jornada.</p>${hbars(D.por_momento)}</section>
+  </div>`;
+  line($('#lc'), D.por_dia, S1, 'Leads e contas por dia'); line($('#lc2'), D.por_dia, S2, 'Visitas por dia');
+}
+
+/* ---------------- acessos ---------------- */
+function vAcessos() {
+  const k = D.kpis, A = D.acessos || {};
+  const mob = (A.por_aparelho || []).find(x => x.nome === 'celular')?.n || 0, tot = (A.por_aparelho || []).reduce((s, x) => s + x.n, 0);
+  $('#view').innerHTML = `<div class="kpis">
+   ${kpi(IC.acessos, 'Visitantes únicos', fmt(k.visitantes), 'pessoas diferentes', 'hero')}
+   ${kpi(IC.visao, 'Páginas vistas', fmt(k.pageviews), (k.visitantes ? (k.pageviews / k.visitantes).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : '–') + ' por visitante')}
+   ${kpi(IC.phone, 'No celular', pct(mob, tot), fmt(mob) + ' de ' + fmt(tot) + ' visitas')}
+   ${kpi(IC.leads, 'Viraram lead', pct(k.leads_unicos, k.visitantes), fmt(k.leads_unicos) + ' leads')}</div>
+  <div class="grid">
+   <section class="card c12"><h3>Visitantes e páginas por dia</h3><p class="sub">Cada visitante conta uma vez por dia.</p><div class="lc" id="lc2"></div></section>
+   <section class="card c6"><h3>Origem das visitas</h3><p class="sub">Rede social, link ou site que trouxe a pessoa.</p>${hbars((A.por_origem || []).map(x => ({ ...x, nome: nomeOrig(x.nome) })), 'n', 'nome', 'visitas')}</section>
+   <section class="card c6"><h3>Campanhas (palavra-chave)</h3><p class="sub">utm_campaign dos links dos posts.</p>${hbars((A.por_campanha || []).map(x => ({ ...x, nome: String(x.nome).toUpperCase() })), 'n', 'nome', 'visitas', 'blue')}</section>
+   <section class="card c6"><h3>Páginas mais vistas</h3><p class="sub">Caminho da página no site.</p>${hbars(A.por_pagina, 'n', 'nome', 'vistas')}</section>
+   <section class="card c3"><h3>País</h3><p class="sub">Pelo fuso horário do aparelho.</p>${hbars((A.por_pais || []).map(x => ({ ...x, nome: PAIS[x.nome] || x.nome })), 'n', 'nome', 'visitas', 'blue')}</section>
+   <section class="card c3"><h3>Idioma</h3><p class="sub">Idioma do navegador.</p>${hbars((A.por_idioma || []).map(x => ({ ...x, nome: IDI[x.nome] || x.nome })), 'n', 'nome', 'visitas', 'blue')}</section>
+  </div>`;
+  line($('#lc2'), D.por_dia, S2, 'Visitantes por dia');
+}
+
+/* ---------------- leads ---------------- */
+function filtered() {
+  const q = state.q.toLowerCase();
+  return leads.filter(l => (!state.tipo || l.tipo === state.tipo) && (!q || [l.nome, l.email, l.origem, l.cidade, l.programa, l.escola, l.whatsapp, l.utm_campaign].join(' ').toLowerCase().includes(q)));
+}
+const LCOLS = ['criado_em', 'nome', 'email', 'whatsapp', 'momento', 'tipo', 'origem', 'ebook_id', 'cidade', 'programa', 'escola', 'utm_source', 'utm_campaign', 'utm_content', 'email_status'];
+function vLeads() {
+  $('#view').innerHTML = `<div class="tools"><input id="q" type="search" placeholder="Buscar por nome, e-mail, cidade, palavra-chave..." value="${esc(state.q)}" aria-label="Buscar leads">
+   <select id="ft" aria-label="Tipo"><option value="">Todos os tipos</option>${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}" ${state.tipo === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+   <button class="btn sm" id="csv">${IC.dl} CSV dos leads</button></div><div id="lt"></div>`;
+  $('#q').addEventListener('input', e => { state.q = e.target.value; state.page = 0; tbl() });
+  $('#ft').addEventListener('change', e => { state.tipo = e.target.value; state.page = 0; tbl() });
+  $('#csv').addEventListener('click', () => csv(filtered(), 'leads-canada-prime-job.csv', LCOLS));
+  tbl();
+}
+function tbl() {
+  const L = filtered(), per = 50, pages = Math.max(1, Math.ceil(L.length / per)); state.page = Math.min(state.page, pages - 1);
+  const rows = L.slice(state.page * per, state.page * per + per);
+  $('#lt').innerHTML = `<div class="tw"><table><thead><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Tipo</th><th>Interesse</th><th>Origem</th><th>Post</th><th>E-mail</th></tr></thead><tbody>
+   ${rows.map(l => `<tr><td class="nowrap">${dt(l.criado_em)}</td><td>${esc(l.nome)}</td><td>${esc(l.email)}</td><td class="nowrap">${l.whatsapp ? `<a href="https://wa.me/${esc(l.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(l.whatsapp)}</a>` : ''}</td><td><span class="pill ${esc(l.tipo)}">${esc(TIPOS[l.tipo] || l.tipo)}</span></td><td>${esc([l.escola, l.cidade, l.programa, l.ebook_id && (ebooks.find(e => e.id === l.ebook_id)?.titulo || l.ebook_id)].filter(Boolean).join(' · '))}</td><td>${esc(nomeOrig(l.utm_source || 'direto'))}${l.utm_campaign ? ` <span class="pill">${esc(String(l.utm_campaign).toUpperCase())}</span>` : ''}</td><td>${esc(l.utm_content || '')}</td><td><span class="st ${esc(l.email_status)}">${esc(l.email_status)}</span></td></tr>`).join('') || '<tr><td colspan="9" class="empty">Nenhum lead encontrado.</td></tr>'}
+   </tbody></table></div><div class="pg">${fmt(L.length)} leads · página ${state.page + 1} de ${pages}<button class="btn out sm" id="pv" ${state.page ? '' : 'disabled'} aria-label="Página anterior">←</button><button class="btn out sm" id="nx" ${state.page < pages - 1 ? '' : 'disabled'} aria-label="Próxima página">→</button></div>`;
+  $('#pv').addEventListener('click', () => { state.page--; tbl() }); $('#nx').addEventListener('click', () => { state.page++; tbl() });
+}
+function csv(rows, name, cols, head) {
+  const q = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"' };
+  const blob = new Blob(['\ufeff' + [(head || cols).join(';'), ...rows.map(r => cols.map(c => q(r[c])).join(';'))].join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------------- cliques e vendas ---------------- */
+function vVendas() {
+  const k = D.kpis, af = D.afiliados || [];
+  const ticket = k.compras ? k.comissao / k.compras : 0;
+  const maxc = Math.max(1, ...af.map(a => a.conversao || 0));
+  $('#view').innerHTML = `<div class="kpis">
+   ${kpi(IC.click, 'Cliques nos cursos', fmt(k.cliques_afiliado), 'links de afiliado no site e no app')}
+   ${kpi(IC.vendas, 'Vendas aprovadas', fmt(k.compras), 'conversão ' + pct(k.compras, k.cliques_afiliado) + ' dos cliques', 'hero')}
+   ${kpi(IC.money, 'Comissão', brl(k.comissao), 'média de ' + brl(ticket) + ' por venda', 'dark')}
+   ${kpi(IC.ref, 'Reembolsos', fmt(k.reembolsos), 'reembolso ou chargeback no período')}</div>
+  <div class="grid">
+   <section class="card c6"><h3>Cliques por curso</h3><p class="sub">Quem clicou em "Quero este curso".</p>${hbars(af.map(a => ({ nome: a.nome || a.curso, n: a.cliques })), 'n', 'nome', 'cliques', 'blue')}</section>
+   <section class="card c6"><h3>Vendas por curso</h3><p class="sub">Compras aprovadas pela Hotmart.</p>${hbars(af.filter(a => a.vendas).map(a => ({ nome: a.nome || a.curso, n: a.vendas, extra: 'comissão ' + brl(a.comissao) })), 'n', 'nome', 'vendas')}</section>
+   <section class="card c12"><h3>Conversão por curso</h3><p class="sub">Cliques, vendas e comissão. A barra verde mostra a conversão de clique em venda.</p>
+    <div class="tw"><table><thead><tr><th>Curso</th><th class="n">Cliques</th><th class="n">Vendas</th><th>Conversão</th><th class="n">Comissão</th></tr></thead><tbody>
+    ${af.map(a => `<tr><td>${esc(a.nome || a.curso)}</td><td class="n">${fmt(a.cliques)}</td><td class="n">${fmt(a.vendas)}</td><td><span class="conv"><i style="width:${(a.conversao || 0) / maxc * 90}px"></i>${a.conversao == null ? '–' : a.conversao.toLocaleString('pt-BR') + '%'}</span></td><td class="n">${brl(a.comissao)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Ainda sem cliques neste período.</td></tr>'}
+    </tbody></table></div></section>
+  </div>`;
+}
+
+/* ---------------- cronograma ---------------- */
+const linkPost = p => `${SITE}/?utm_source=${encodeURIComponent(origemDe(p.rede))}&utm_medium=${/e-mail/i.test(p.rede || p.formato || '') ? 'email' : 'social'}&utm_campaign=${encodeURIComponent(String(p.palavra_chave || 'geral').toLowerCase())}&utm_content=${encodeURIComponent(p.id)}`;
+function origemDe(r) { r = (r || '').toLowerCase(); return /youtube/.test(r) && !/reels/.test(r) ? 'youtube' : /tiktok|reels/.test(r) ? 'instagram' : /instagram/.test(r) ? 'instagram' : /e-mail/.test(r) ? 'email' : 'instagram' }
+function semana(d) { if (!d) return 'Sem data'; const x = new Date(d + 'T12:00'); const seg = new Date(x); seg.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return seg.toISOString().slice(0, 10) }
+async function salvarPost(id, upd) {
+  const p = posts.find(x => x.id === id); Object.assign(p, upd);
+  if (LIVE) { const { error } = await sb.from('posts').update({ ...upd, atualizado_em: new Date().toISOString() }).eq('id', id); if (error) return toast('Não salvou: ' + error.message) }
+  else { const o = JSON.parse(localStorage.getItem('cpj-admin-posts') || '{}'); o[id] = { ...(o[id] || {}), ...upd }; localStorage.setItem('cpj-admin-posts', JSON.stringify(o)) }
+  toast('Salvo');
+}
+function vCrono() {
+  const cnt = s => posts.filter(p => p.status === s).length, tot = posts.length || 1;
+  const vis = posts.reduce((s, p) => s + (p.visitas || 0), 0), lds = posts.reduce((s, p) => s + (p.leads || 0), 0);
+  const hoje = new Date().toISOString().slice(0, 10), atras = posts.filter(p => p.data && p.data < hoje && p.status !== 'postado').length;
+  const top = [...posts].filter(p => p.leads).sort((a, b) => b.leads - a.leads).slice(0, 8);
+  const redes = [...new Set(posts.map(p => p.rede).filter(Boolean))];
+  $('#view').innerHTML = `<div class="kpis">
+   ${kpi(IC.cronograma, 'Postados', cnt('postado') + ' de ' + posts.length, cnt('agendado') + ' agendados · ' + cnt('gravado') + ' gravados', 'hero')}
+   ${kpi(IC.acessos, 'Visitas vindas dos posts', fmt(vis), 'pelos links com UTM')}
+   ${kpi(IC.leads, 'Leads vindos dos posts', fmt(lds), 'conversão ' + pct(lds, vis))}
+   ${kpi(IC.ref, 'Atrasados', fmt(atras), atras ? 'com data passada e não postados' : 'tudo em dia')}</div>
+  <div class="grid">
+   <section class="card c12"><h3>Andamento do plano</h3><p class="sub">${Object.entries(ST).map(([k, [n, c]]) => `<span style="margin-right:14px"><span class="dot" style="background:${c}"></span>${n}: <b>${cnt(k)}</b></span>`).join('')}</p>
+    <div class="prog" role="img" aria-label="Andamento">${['postado', 'agendado', 'gravado', 'a-fazer'].map(k => `<i style="width:${cnt(k) / tot * 100}%;background:${ST[k][1]}" data-tip="${ST[k][0]}: ${cnt(k)}"></i>`).join('')}</div></section>
+   <section class="card c6"><h3>Leads por palavra-chave</h3><p class="sub">Palavra que a pessoa comentou ou que está no link.</p>${hbars(D.por_palavra)}</section>
+   <section class="card c6"><h3>Posts que mais geraram leads</h3><p class="sub">Pelo utm_content do link do post.</p>${hbars(top.map(p => ({ nome: p.id.toUpperCase() + ' · ' + p.titulo, n: p.leads, extra: fmt(p.visitas) + ' visitas' })))}</section>
+  </div>
+  <div class="tools" style="margin-top:22px"><select id="pf" aria-label="Filtrar status"><option value="">Todos os status</option>${Object.entries(ST).map(([k, [n]]) => `<option value="${k}" ${state.pf === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+   <select id="pr" aria-label="Filtrar rede"><option value="">Todas as redes</option>${redes.map(r => `<option ${state.pr === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select>
+   <span style="flex:1"></span><button class="btn out sm" id="pcsv">${IC.dl} CSV do cronograma</button></div>
+  <div id="wk"></div>`;
+  $('#pf').addEventListener('change', e => { state.pf = e.target.value; semanas() });
+  $('#pr').addEventListener('change', e => { state.pr = e.target.value; semanas() });
+  $('#pcsv').addEventListener('click', () => csv(posts.map(p => ({ ...p, link: linkPost(p), status: ST[p.status]?.[0] || p.status })), 'cronograma-posts.csv', ['id', 'data', 'titulo', 'formato', 'rede', 'palavra_chave', 'destino', 'status', 'link_post', 'visitas', 'leads', 'link']));
+  semanas();
+}
+function semanas() {
+  const L = posts.filter(p => (!state.pf || p.status === state.pf) && (!state.pr || p.rede === state.pr));
+  const g = {}; L.forEach(p => (g[semana(p.data)] ||= []).push(p));
+  const ks = Object.keys(g).sort();
+  $('#wk').innerHTML = ks.map((k, i) => `<div class="week"><h3>Semana ${i + 1} <span>${k === 'Sem data' ? k : 'a partir de ' + dday(k)}</span></h3><div class="posts">${g[k].sort((a, b) => (a.data || '').localeCompare(b.data || '') || a.ordem - b.ordem).map(p => `
+   <article class="post" data-s="${esc(p.status)}" data-id="${esc(p.id)}">
+    <div class="top1"><span>${esc(p.id.toUpperCase())}</span><span>·</span><span>${esc(p.formato || '')}</span>${p.palavra_chave ? `<span class="kw">${esc(p.palavra_chave)}</span>` : ''}</div>
+    <h4>${esc(p.titulo)}</h4>
+    <div style="font-size:13px;color:var(--soft)">${esc(p.rede || '')}${p.destino ? ' → ' + esc(p.destino) : ''}</div>
+    <div class="row2"><select class="stsel" data-v="${esc(p.status)}" data-f="status" aria-label="Status">${Object.entries(ST).map(([v, [n]]) => `<option value="${v}" ${p.status === v ? 'selected' : ''}>${n}</option>`).join('')}</select><input type="date" data-f="data" value="${esc(p.data || '')}" aria-label="Data"></div>
+    <input type="url" data-f="link_post" value="${esc(p.link_post || '')}" placeholder="Link do post publicado" aria-label="Link do post">
+    <div class="met"><span><b>${fmt(p.visitas)}</b> visitas</span><span><b>${fmt(p.leads)}</b> leads</span><span>conv. <b>${pct(p.leads, p.visitas)}</b></span></div>
+    <div class="acts"><button class="btn out sm" data-copy>${IC.link} Copiar link com UTM</button>${p.link_post ? `<a class="btn out sm" href="${esc(p.link_post)}" target="_blank" rel="noopener">Ver post</a>` : ''}</div>
+   </article>`).join('')}</div></div>`).join('') || '<p class="empty">Nenhum post com esse filtro.</p>';
+  $('#wk').onchange = e => { const f = e.target.dataset.f, card = e.target.closest('.post'); if (!f || !card) return; let v = e.target.value.trim();
+    if (f === 'link_post' && v && !/^https:\/\//.test(v)) return toast('Use um link que comece com https://');
+    if (f === 'status') { e.target.dataset.v = v; card.dataset.s = v }
+    salvarPost(card.dataset.id, { [f]: v || null }) };
+  $('#wk').onclick = async e => { const b = e.target.closest('[data-copy]'); if (!b) return; const p = posts.find(x => x.id === b.closest('.post').dataset.id), url = linkPost(p);
+    try { await navigator.clipboard.writeText(url); toast('Link copiado: use na bio, nos stories ou na mensagem do ManyChat') } catch { prompt('Copie o link:', url) } };
+}
+
+/* ---------------- alunos ---------------- */
+function vAlunos() {
+  $('#view').innerHTML = `<div class="tools"><input id="qa" type="search" placeholder="Buscar aluno" aria-label="Buscar aluno"><button class="btn sm" id="csv2">${IC.dl} CSV dos alunos</button></div>
+  <div class="tw"><table><thead><tr><th>Aluno</th><th>E-mail</th><th>Nível</th><th>XP</th><th>Conta criada</th><th>Último acesso</th></tr></thead><tbody id="ab"></tbody></table></div>`;
+  const draw = q => $('#ab').innerHTML = alunos.filter(a => !q || (a.nome + ' ' + a.email).toLowerCase().includes(q)).map(a => `<tr><td><b>${esc(a.nome)}</b></td><td>${esc(a.email)}</td><td><span class="lvl">${esc(a.nivel)}</span></td><td><div style="display:flex;gap:8px;align-items:center"><span style="min-width:34px;font-weight:700">${fmt(a.xp)}</span><span class="xpb"><i style="width:${Math.min(100, a.xp / 400 * 100)}%"></i></span></div></td><td class="nowrap">${dt(a.criado_em)}</td><td class="nowrap">${dt(a.visto_em)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Nenhum aluno ainda.</td></tr>';
+  $('#qa').addEventListener('input', e => draw(e.target.value.toLowerCase())); draw('');
+  $('#csv2').addEventListener('click', () => csv(alunos, 'alunos-canada-prime-job.csv', ['nome', 'email', 'nivel', 'xp', 'criado_em', 'visto_em']));
+}
+
+/* ---------------- e-books ---------------- */
+function vEbooks() {
+  const stats = Object.fromEntries((D?.por_ebook || []).map(e => [e.id, e]));
+  $('#view').innerHTML = `<section class="card"><h3>Catálogo de e-books</h3><p class="sub">Mude o status para "disponível" quando o e-book sair: o site e o app passam a liberar o PDF.</p>
+   ${ebooks.map(e => `<div class="ebrow"><div><b>${esc(e.titulo)}</b><br><small style="color:var(--mute)">${esc(e.categoria || '')} · ${fmt(stats[e.id]?.leads)} pedidos · ${fmt(stats[e.id]?.pdfs)} PDFs · ${fmt(stats[e.id]?.leitores)} lendo no app · ${e.capitulos || 0} capítulos</small></div>
+   <select data-st="${esc(e.id)}" aria-label="Status">${['disponivel', 'em-breve', 'rascunho'].map(s => `<option value="${s}" ${e.status === s ? 'selected' : ''}>${{ disponivel: 'Disponível', 'em-breve': 'Em breve', rascunho: 'Rascunho' }[s]}</option>`).join('')}</select>
+   <input data-pdf="${esc(e.id)}" value="${esc(e.pdf_url || '')}" placeholder="/files/nome-do-ebook.pdf" aria-label="Link do PDF">
+   <button class="btn out sm" data-save="${esc(e.id)}">Salvar</button></div>`).join('')}</section>`;
+  $('#view').addEventListener('click', async ev => { const b = ev.target.closest('[data-save]'); if (!b) return; const id = b.dataset.save;
+    const upd = { status: $(`[data-st="${id}"]`).value, pdf_url: $(`[data-pdf="${id}"]`).value.trim() || null };
+    if (LIVE) { const { error } = await sb.from('ebooks').update(upd).eq('id', id); if (error) { b.textContent = 'Erro'; return } }
+    Object.assign(ebooks.find(e => e.id === id), upd); b.textContent = 'Salvo ✓'; setTimeout(() => b.textContent = 'Salvar', 1500) });
+}
+
+/* ---------------- relatório e exportação ---------------- */
+function linhasRelatorio() {
+  const k = D.kpis, R = [], add = (sec, item, val, extra = '') => R.push({ secao: sec, item, valor: val, extra });
+  add('Resumo', 'Período', periodoTxt());
+  [['Visitantes', k.visitantes], ['Páginas vistas', k.pageviews], ['Leads (pessoas)', k.leads_unicos], ['Pedidos de e-book e formulários', k.leads], ['Contas criadas', k.contas], ['PDFs baixados', k.pdfs], ['Cliques em cursos', k.cliques_afiliado], ['Vendas', k.compras], ['Comissão (R$)', Number(k.comissao || 0).toFixed(2).replace('.', ',')], ['Reembolsos', k.reembolsos]].forEach(([a, b]) => add('Resumo', a, b));
+  D.funil.forEach(f => add('Funil', f.etapa, f.n));
+  (D.acessos?.por_origem || []).forEach(x => add('Origem das visitas', nomeOrig(x.nome), x.n));
+  (D.acessos?.por_pagina || []).forEach(x => add('Páginas', x.nome, x.n));
+  (D.acessos?.por_pais || []).forEach(x => add('País', PAIS[x.nome] || x.nome, x.n));
+  D.por_origem_utm.forEach(x => add('Origem dos leads', nomeOrig(x.nome), x.n));
+  (D.por_palavra || []).forEach(x => add('Leads por palavra-chave', x.nome, x.n));
+  D.por_ebook.forEach(x => add('E-books', x.titulo, x.leads, fmt(x.pdfs) + ' PDFs'));
+  (D.afiliados || []).forEach(x => add('Cursos', x.nome || x.curso, x.vendas + ' vendas', x.cliques + ' cliques · ' + brl(x.comissao)));
+  posts.forEach(p => add('Posts', p.id.toUpperCase() + ' ' + p.titulo, (ST[p.status]?.[0] || p.status), fmt(p.visitas) + ' visitas · ' + fmt(p.leads) + ' leads'));
+  D.por_dia.forEach(d => add('Por dia', d.dia, d.leads + ' leads', d.visitantes + ' visitantes · ' + d.vendas + ' vendas'));
+  return R;
+}
+function exportar() { csv(linhasRelatorio(), 'relatorio-cpj-' + (de || new Date().toISOString().slice(0, 10)) + '.csv', ['secao', 'item', 'valor', 'extra'], ['Seção', 'Item', 'Valor', 'Detalhe']) }
+function relatorio() {
+  const R = linhasRelatorio(), w = window.open('', '_blank'); if (!w) return toast('Libere pop-ups para abrir o relatório');
+  const secs = [...new Set(R.map(r => r.secao))].filter(s => s !== 'Por dia');
+  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório Canada Prime Job</title><style>body{font:14px/1.5 Inter,system-ui,sans-serif;color:#151112;max-width:900px;margin:32px auto;padding:0 20px}h1{font:900 30px Archivo,sans-serif;color:#d0102f;margin:0}h2{font:800 18px Archivo,sans-serif;margin:26px 0 8px;border-bottom:2px solid #d0102f;padding-bottom:4px}table{width:100%;border-collapse:collapse}td{padding:6px 8px;border-bottom:1px solid #ece6e7}td:nth-child(2){text-align:right;font-weight:700;white-space:nowrap}td:nth-child(3){color:#5d5557;font-size:13px}p{color:#5d5557}button{margin:16px 0;padding:10px 18px;border:0;border-radius:999px;background:#d0102f;color:#fff;font-weight:700;cursor:pointer}@media print{button{display:none}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body>
+   <h1>Relatório Canada Prime Job</h1><p>${esc(periodoTxt())} · gerado em ${new Date().toLocaleString('pt-BR')}</p><button onclick="print()">Imprimir ou salvar em PDF</button>
+   ${secs.map(s => `<h2>${esc(s)}</h2><table>${R.filter(r => r.secao === s).map(r => `<tr><td>${esc(r.item)}</td><td>${esc(typeof r.valor === 'number' ? fmt(r.valor) : r.valor)}</td><td>${esc(r.extra)}</td></tr>`).join('')}</table>`).join('')}</body></html>`);
+  w.document.close();
+}
+
+addEventListener('hashchange', () => { const t = location.hash.slice(1); if (me && t !== tab && TABS.some(x => x[0] === t)) { tab = t; render() } });
+/* ---------------- PWA ---------------- */
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (me) render() });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------------- dados de exemplo (modo demonstração) ---------------- */
+function demoData() {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
+  ebooks = [['visto', 'Seu visto de trabalho para o Canadá', 'disponivel', 'Imigração'], ['nova-area', 'Recomeçar em outra área no Canadá', 'disponivel', 'Carreira'], ['curriculo', 'Currículo e entrevista no padrão canadense', 'disponivel', 'Networking'], ['profissoes', 'As profissões que o Canadá está escolhendo', 'disponivel', 'Profissão'], ['rural', 'Imigração rural: as 14 cidades do RCIP', 'disponivel', 'Destino'], ['frances', 'Francês: o atalho para a residência', 'disponivel', 'Idioma'], ['custos', 'Quanto custa mudar para o Canadá', 'disponivel', 'Planilha']].map(([id, titulo, status, categoria], i) => ({ id, titulo, status, categoria, ordem: i, capitulos: 6, pdf_url: '/files/' + id + '.pdf' }));
+  const nomes = ['Ana Souza', 'Bruno Lima', 'Carla Mendes', 'Diego Rocha', 'Elisa Prado', 'Felipe Nunes', 'Gabriela Reis', 'Hugo Alves', 'Isabela Costa', 'João Pires', 'Larissa Melo', 'Marcos Teixeira', 'Natália Freitas', 'Otávio Ramos', 'Paula Dias', 'Rafael Moura'];
+  const cidades = ['Winnipeg', 'Toronto', 'Calgary', 'Vancouver', 'Halifax', 'Saskatoon', 'Moncton', 'Sudbury'];
+  const escolas = [['Red River College', 'Winnipeg'], ['SAIT', 'Calgary'], ['Saskatchewan Polytechnic', 'Saskatoon'], ['NSCC', 'Halifax'], ['Collège Boréal', 'Sudbury']];
+  const progs = ['Express Entry', 'Programas provinciais (PNP)', 'Rural (RCIP)', 'Atlântico (AIP)', 'Francófono (FCIP)'];
+  const moms = ['No Brasil, pesquisando', 'No Brasil, quero mudar em até 12 meses', 'No Canadá há menos de 2 anos', 'No Canadá há mais de 2 anos'];
+  const utms = ['instagram', 'instagram', 'instagram', 'youtube', 'tiktok', 'facebook', 'email', ''];
+  // posts: plano de conteúdo + alterações salvas neste navegador
+  const sv = JSON.parse(localStorage.getItem('cpj-admin-posts') || '{}');
+  posts = POSTS.map((p, i) => ({ ...p, status: i < 9 ? 'postado' : i < 12 ? 'agendado' : i < 16 ? 'gravado' : 'a-fazer', link_post: i < 9 ? 'https://www.instagram.com/canadaprimejob/' : '', visitas: i < 9 ? Math.round(40 + rnd() * 260) : 0, ...sv[p.id] }));
+  posts.forEach(p => { p.leads = p.status === 'postado' ? Math.round(p.visitas * (.05 + rnd() * .12)) : 0; if (p.status !== 'postado') p.visitas = 0 });
+  leads = []; const n = Math.round(dias * 9.5);
+  for (let i = 0; i < n; i++) { const t = pick(['ebook', 'ebook', 'ebook', 'ebook', 'destino', 'destino', 'escola', 'programa', 'lista-espera', 'nova-area', 'curso']); const nm = pick(nomes), e = escolas[Math.floor(rnd() * escolas.length)];
+    const pp = rnd() > .45 ? pick(posts.filter(p => p.status === 'postado')) : null, us = pp ? origemDe(pp.rede) : pick(utms);
+    leads.push({ criado_em: new Date(Date.now() - rnd() ** 1.4 * dias * 864e5).toISOString(), nome: nm, email: nm.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(' ', '.') + (i % 9) + '@exemplo.com', whatsapp: rnd() > .5 ? '+55 11 9' + String(10000000 + Math.floor(rnd() * 89999999)) : '', momento: pick(moms), tipo: t,
+      ebook_id: t === 'ebook' ? pick(['visto', 'visto', 'visto', 'curriculo', 'profissoes', 'rural', 'frances', 'custos']) : t === 'nova-area' ? 'nova-area' : null, cidade: t === 'destino' ? pick(cidades) : t === 'escola' ? e[1] : null, programa: t === 'programa' ? pick(progs) : null, escola: t === 'escola' ? e[0] : null,
+      origem: t, utm_source: us, utm_campaign: pp ? String(pp.palavra_chave || '').toLowerCase() : '', utm_content: pp ? pp.id : '', email_status: rnd() > .03 ? 'enviado' : 'erro' }) }
+  leads.sort((a, b) => b.criado_em.localeCompare(a.criado_em));
+  const cnt = (f) => { const m = {}; leads.forEach(l => { const k = f(l); if (k) m[k] = (m[k] || 0) + 1 }); return Object.entries(m).map(([nome, n]) => ({ nome, n })).sort((a, b) => b.n - a.n) };
+  const uniq = new Set(leads.map(l => l.email)).size, vis = Math.round(uniq / .072), contas = Math.round(uniq * .41);
+  alunos = Array.from({ length: Math.min(contas, 60) }, (_, i) => { const nm = pick(nomes), xp = Math.round(rnd() ** 1.6 * 760); return { nome: nm, email: nm.toLowerCase().replace(/\s/g, '.').normalize('NFD').replace(/[\u0300-\u036f]/g, '') + i + '@exemplo.com', xp, nivel: xp >= 400 ? 'Pronto para embarcar' : xp >= 250 ? 'Candidato' : xp >= 100 ? 'Planejador' : 'Sonhador', criado_em: new Date(Date.now() - rnd() * dias * 864e5).toISOString(), visto_em: new Date(Date.now() - rnd() * 4 * 864e5).toISOString() } }).sort((a, b) => b.xp - a.xp);
+  const por_dia = []; for (let d = dias; d >= 0; d--) { const day = new Date(Date.now() - d * 864e5).toISOString().slice(0, 10); const l = leads.filter(x => x.criado_em.slice(0, 10) === day).length; const v = Math.round(l / .072 * (.8 + rnd() * .4)); por_dia.push({ dia: day, leads: l, contas: Math.round(l * (.3 + rnd() * .2)), visitantes: v, pageviews: Math.round(v * (2.2 + rnd())), vendas: rnd() > .6 ? 1 : 0 }) }
+  const pv = por_dia.reduce((s, d) => s + d.pageviews, 0);
+  const af = [['5401', 'Pacote Full-Stack', 64, 9, 886.5], ['6120', 'Francês para imigração', 51, 6, 534], ['3988', 'Inglês para entrevistas', 47, 5, 412.5], ['7002', 'Excel e Power BI', 38, 3, 147], ['2210', 'Inglês do zero ao avançado', 41, 0, 0], ['8833', 'Técnico em logística', 12, 0, 0]].map(([curso, nome, cliques, vendas, comissao]) => ({ curso, nome, cliques, vendas, comissao, conversao: cliques ? Math.round(vendas / cliques * 1000) / 10 : null }));
+  const vend = af.reduce((s, a) => s + a.vendas, 0), com = af.reduce((s, a) => s + a.comissao, 0), cl = af.reduce((s, a) => s + a.cliques, 0);
+  const ori = cnt(l => l.utm_source || 'direto').map(x => ({ nome: x.nome, n: Math.round(x.n / .072) }));
+  D = { kpis: { visitantes: vis, pageviews: pv, leads: leads.length, leads_unicos: uniq, contas, contas_total: contas + 37, leads_total: uniq + 112, pdfs: Math.round(uniq * .55), interesse_escola: leads.filter(l => l.tipo === 'escola').length, xp_medio: 142, email_erros: leads.filter(l => l.email_status === 'erro').length, cliques_afiliado: cl, compras: vend, comissao: com, reembolsos: 1 },
+    funil: [['Visitaram o site', vis], ['Viraram lead', uniq], ['Criaram conta', contas], ['Leram 1 capítulo no app', Math.round(contas * .62)], ['Terminaram um e-book', Math.round(contas * .21)], ['Pediram info de escola ou curso', Math.round(uniq * .18)], ['Compraram um curso', vend]].map(([etapa, n]) => ({ etapa, n })),
+    por_ebook: ebooks.map(e => ({ id: e.id, titulo: e.titulo, status: e.status, leads: leads.filter(l => l.ebook_id === e.id).length, pdfs: Math.round(leads.filter(l => l.ebook_id === e.id).length * .4), leitores: Math.round(leads.filter(l => l.ebook_id === e.id).length * .5) })).sort((a, b) => b.leads - a.leads),
+    por_cidade: cnt(l => l.cidade), por_programa: cnt(l => l.programa), por_escola: cnt(l => l.escola), por_tipo: cnt(l => l.tipo), por_momento: cnt(l => l.momento), por_origem_utm: cnt(l => l.utm_source || 'direto'),
+    por_palavra: cnt(l => l.utm_campaign && l.utm_campaign.toUpperCase()),
+    por_dia, top_xp: alunos.slice(0, 8), afiliados: af,
+    acessos: { por_origem: ori, por_pagina: [['/', .46], ['/#ebooks', .17], ['/ler/visto/', .12], ['/#destinos', .08], ['/#cursos', .07], ['/app/', .06], ['/#escolas', .04]].map(([nome, f]) => ({ nome, n: Math.round(pv * f) })),
+      por_pais: [['BR', .71], ['CA', .19], ['PT', .04], ['US', .03], ['MX', .02], ['?', .01]].map(([nome, f]) => ({ nome, n: Math.round(vis * f) })),
+      por_idioma: [['pt', .86], ['en', .09], ['es', .05]].map(([nome, f]) => ({ nome, n: Math.round(vis * f) })),
+      por_aparelho: [['celular', .78], ['computador', .22]].map(([nome, f]) => ({ nome, n: Math.round(vis * f) })),
+      por_campanha: cnt(l => l.utm_campaign).map(x => ({ nome: x.nome, n: Math.round(x.n / .09) })) } };
+}
+const POSTS = [{"id": "p01", "ordem": 1, "data": "2027-01-04", "titulo": "Como pedir o visto de trabalho do Canadá em 2027", "formato": "Vídeo longo e artigo", "rede": "YouTube", "palavra_chave": "VISTO", "destino": "E-book do visto"}, {"id": "p02", "ordem": 2, "data": "2027-01-05", "titulo": "Visto fechado ou aberto: qual é o seu caso?", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "VISTO", "destino": "E-book do visto"}, {"id": "p03", "ordem": 3, "data": "2027-01-06", "titulo": "5 sinais de golpe de \"vaga com visto\"", "formato": "Carrossel", "rede": "Instagram", "palavra_chave": "VISTO", "destino": "E-book do visto"}, {"id": "p04", "ordem": 4, "data": "2027-01-07", "titulo": "O que é LMIA, em 40 segundos", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "VISTO", "destino": "E-book do visto"}, {"id": "p05", "ordem": 5, "data": "2027-01-08", "titulo": "Quanto custa o visto para um casal", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "VISTO", "destino": "E-book do visto"}, {"id": "p06", "ordem": 6, "data": "2027-01-09", "titulo": "Os 12 documentos do checklist", "formato": "Carrossel", "rede": "Instagram", "palavra_chave": "VISTO", "destino": "E-book do visto"}, {"id": "p07", "ordem": 7, "data": "2027-01-10", "titulo": "E-mail 1 e enquete nos stories: \"qual programa você quer entender?\"", "formato": "E-mail e stories", "rede": "E-mail e stories", "palavra_chave": "", "destino": "Lista"}, {"id": "p08", "ordem": 8, "data": "2027-01-11", "titulo": "Os 6 caminhos para imigrar em 2027, comparados", "formato": "Vídeo longo e artigo", "rede": "YouTube", "palavra_chave": "PROGRAMA", "destino": "Diagnóstico"}, {"id": "p09", "ordem": 9, "data": "2027-01-12", "titulo": "Express Entry: os sorteios por profissão", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "EXPRESS", "destino": "E-book Express Entry"}, {"id": "p10", "ordem": 10, "data": "2027-01-13", "titulo": "Programas provinciais: cada província escolhe quem precisa", "formato": "Carrossel", "rede": "Instagram", "palavra_chave": "PNP", "destino": "E-book PNP"}, {"id": "p11", "ordem": 11, "data": "2027-01-14", "titulo": "Atlântico: oferta de emprego que leva à residência", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "ATLANTICO", "destino": "E-book Atlântico"}, {"id": "p12", "ordem": 12, "data": "2027-01-15", "titulo": "Programa rural vira permanente em 2027", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "RURAL", "destino": "E-book rural"}, {"id": "p13", "ordem": 13, "data": "2027-01-16", "titulo": "Francês: o atalho com nota de corte abaixo de 400", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "FRANCES", "destino": "E-book francófono"}, {"id": "p14", "ordem": 14, "data": "2027-01-17", "titulo": "E-mail 2 e caixa de perguntas sobre cidades", "formato": "E-mail e stories", "rede": "E-mail e stories", "palavra_chave": "", "destino": "Lista"}, {"id": "p15", "ordem": 15, "data": "2027-01-18", "titulo": "As 8 cidades que mais combinam com brasileiros", "formato": "Vídeo longo e artigo", "rede": "YouTube", "palavra_chave": "CIDADE", "destino": "Mapa de destinos"}, {"id": "p16", "ordem": 16, "data": "2027-01-19", "titulo": "Winnipeg: custo baixo e programa aberto", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "WINNIPEG", "destino": "E-book Winnipeg"}, {"id": "p17", "ordem": 17, "data": "2027-01-20", "titulo": "Calgary ou Vancouver?", "formato": "Carrossel", "rede": "Instagram", "palavra_chave": "CALGARY ou VANCOUVER", "destino": "E-books das duas"}, {"id": "p18", "ordem": 18, "data": "2027-01-21", "titulo": "Halifax e Moncton: o Canadá do Atlântico", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "HALIFAX ou MONCTON", "destino": "E-books das duas"}, {"id": "p19", "ordem": 19, "data": "2027-01-22", "titulo": "Sudbury e as cidades pequenas", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "SUDBURY", "destino": "E-book Sudbury"}, {"id": "p20", "ordem": 20, "data": "2027-01-23", "titulo": "Toronto: maior mercado, maior aluguel", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "TORONTO", "destino": "E-book Toronto"}, {"id": "p21", "ordem": 21, "data": "2027-01-24", "titulo": "E-mail 3 e enquete: \"você mudaria de área?\"", "formato": "E-mail e stories", "rede": "E-mail e stories", "palavra_chave": "", "destino": "Lista"}, {"id": "p22", "ordem": 22, "data": "2027-01-25", "titulo": "Advogado, administrador ou professor: como recomeçar em outra área", "formato": "Vídeo longo e artigo", "rede": "YouTube", "palavra_chave": "AREA", "destino": "E-book nova área"}, {"id": "p23", "ordem": 23, "data": "2027-01-26", "titulo": "Eletricista em Winnipeg ganha CAD 71 mil", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "PROFISSAO", "destino": "E-book profissões"}, {"id": "p24", "ordem": 24, "data": "2027-01-27", "titulo": "5 profissões com sorteio próprio", "formato": "Carrossel", "rede": "Instagram", "palavra_chave": "PROFISSAO", "destino": "E-book profissões"}, {"id": "p25", "ordem": 25, "data": "2027-01-28", "titulo": "Currículo brasileiro x canadense", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "CURRICULO", "destino": "E-book currículo"}, {"id": "p26", "ordem": 26, "data": "2027-01-29", "titulo": "Quanto um casal precisa ter para imigrar", "formato": "Curto", "rede": "Reels, TikTok e Shorts", "palavra_chave": "CUSTO", "destino": "Planilha de custos"}, {"id": "p27", "ordem": 27, "data": "2027-01-30", "titulo": "Calculadora: quantos meses você precisa guardar", "formato": "Carrossel", "rede": "Instagram", "palavra_chave": "CUSTO", "destino": "Calculadora do site"}, {"id": "p28", "ordem": 28, "data": "2027-01-31", "titulo": "E-mail 4 com curso e escola recomendados", "formato": "E-mail", "rede": "E-mail", "palavra_chave": "", "destino": "Afiliado e escola"}, {"id": "p29", "ordem": 29, "data": "2027-02-01", "titulo": "Live: perguntas e respostas sobre o seu caminho", "formato": "Live YouTube e Instagram", "rede": "YouTube e Instagram", "palavra_chave": "DIAGNOSTICO", "destino": "Diagnóstico"}, {"id": "p30", "ordem": 30, "data": "2027-02-02", "titulo": "Revisão do mês: melhores posts, palavras-chave mais pedidas, plano do mês 2", "formato": "Interno", "rede": "Interno", "palavra_chave": "", "destino": "—"}];
+boot();
+</script>
+</body>
+</html>

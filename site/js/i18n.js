@@ -44,10 +44,11 @@
     for (var k in D) {
       EX[k] = D[k];
       if (k.indexOf('{}') >= 0) {
-        var re = '^' + k.split('{}').map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('(.+?)') + '$';
+        var re = '^' + k.split('{}').map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('(.*?)') + '$';
         WILD.push([new RegExp(re), D[k]]);
       } else if (/\d/.test(k)) NUM[k.replace(NRE, '#')] = D[k];
     }
+    WILD.sort(function (a, b) { return b[0].source.length - a[0].source.length; });
     return true;
   }
   function fmtNum(n) {

@@ -5,5 +5,6 @@
  */
 window.CPJ_CONFIG = {
   supabaseUrl: 'https://dkyucntsikagfnwehpmt.supabase.co',      // ex.: https://abcdefgh.supabase.co
-  supabaseAnonKey: 'sb_publishable_uzVMEroyJD_TCYv7ZAvdqA_NcBmXWs7'
+  supabaseAnonKey: 'sb_publishable_uzVMEroyJD_TCYv7ZAvdqA_NcBmXWs7',
+  google: false   // mude para true quando o login com Google estiver ligado no Supabase
 };

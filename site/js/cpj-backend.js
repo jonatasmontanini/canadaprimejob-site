@@ -224,7 +224,7 @@
       e.preventDefault(); e.stopImmediatePropagation();
       var email = document.getElementById('li-email').value.trim(), nome = document.getElementById('li-nome').value.trim();
       var btn = f.querySelector('[type=submit]'); btn.disabled = true;
-      sbP.then(function (sb) { return sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: redirect(), data: { nome: nome } } }) })
+      sbP.then(function (sb) { return sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: redirect(), data: { nome: nome, lang: (document.documentElement.lang || 'pt').slice(0, 2) } } }) })
         .then(function (r) {
           btn.disabled = false;
           if (r.error) loginMsg('Não deu certo: ' + r.error.message + '. Tente de novo em 1 minuto.', false);

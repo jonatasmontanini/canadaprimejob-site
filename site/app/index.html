@@ -281,13 +281,145 @@ input:focus,select:focus{outline:2px solid var(--red);border-color:transparent}
 .free{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(43,182,115,.12);border:1px solid rgba(43,182,115,.4);font-size:13px;font-weight:600;color:#7ff0b5}
 .free b{width:100%;color:#fff;font:800 15px var(--h)}
 .offline{position:fixed;top:calc(var(--st) + 64px);left:50%;transform:translateX(-50%);z-index:25;background:var(--gold);color:#151112;font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px}
+/* ===== v2: visual de app (inspirado no Instagram) ===== */
+:root{--bg:#000;--bg2:#0c0c0c;--card:#121212;--card2:#1a1a1a;--line:#262626;--soft:#a8a8a8;--mute:#737373;--ring:conic-gradient(from 210deg,#ffc21a,#ff4a66,#d0102f,#8e0b21,#ffc21a)}
+body,.shell{background:#000}
+@media(min-width:700px){body{background:#0a0a0a}.shell{box-shadow:0 0 0 1px #1c1c1c}}
+.top{background:rgba(0,0,0,.9);border-bottom:0;padding:calc(var(--st) + 8px) 16px 8px}
+.logo i{width:30px;height:30px;border-radius:9px;box-shadow:none}
+.logo>span{font:900 22px/1 var(--h);letter-spacing:-.03em}
+.logo small{display:none}
+.xpchip{background:none;border:0;padding:6px 4px;gap:5px;font-size:14px}
+.xpchip .sep{opacity:.35!important}
+.av{display:none}
+main{padding:4px 0 calc(84px + var(--sb))}
+main>.view>*:not(.full-bleed){margin-left:16px;margin-right:16px}
+main>.view>.full-bleed{margin-left:0;margin-right:0}
+.card{border-radius:16px;background:var(--card);border-color:var(--line)}
+.ms{border-radius:14px;background:var(--card)}
+/* stories */
+.stories{display:flex;gap:14px;overflow-x:auto;padding:10px 16px 14px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-decoration:none}
+.story .rg{width:70px;height:70px;border-radius:50%;padding:3px;background:var(--ring);position:relative;transition:transform .2s var(--ease)}
+.story:active .rg{transform:scale(.94)}
+.story.seen .rg{background:#363636}
+.story .rg>span{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #000;background:#222 center/cover;display:grid;place-items:center;font:900 15px var(--h);color:#fff}
+.story .rg>span svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.story small{font-size:11.5px;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e5e5e5}
+.story .plus{position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:#0095f6;border:3px solid #000;display:grid;place-items:center;color:#fff;font:900 13px/1 var(--f)}
+/* nível compacto */
+.lvl2{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#2a0610,#121212 70%);border:1px solid #3a1019;margin-top:14px}
+.lvl2 .ring b{font-size:17px}
+.lvl2 h2{margin:0;font-size:20px}
+.lvl2 .bar{height:6px;margin:8px 0 4px}
+/* carrosséis */
+.rail-h{display:flex;align-items:baseline;justify-content:space-between;margin:26px 16px 10px}
+.rail-h h2{font-size:17px;margin:0}
+.rail-h a,.rail-h button{background:none;border:0;color:#0095f6;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;padding:0}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:none}
+.ebc{width:118px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
+.ebc .cv{border-radius:10px;font-size:12px}
+.ebc b{display:block;font-size:12.5px;line-height:1.25;margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ebc .bar{height:3px;margin:6px 0 0}
+.crc{width:250px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:left;cursor:pointer;padding:0;color:var(--ink)}
+.crc .im{height:130px;background:#222 center/cover;position:relative}
+.crc .im .tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.crc .im .xp{position:absolute;right:10px;top:10px;font:800 11px var(--f);padding:4px 8px;border-radius:999px;background:var(--gold);color:#151112}
+.crc .bd{padding:10px 12px 12px}
+.crc b{display:block;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.crc .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12.5px}
+/* grade estilo perfil */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.gcell{position:relative;aspect-ratio:3/4;border:0;padding:0;cursor:pointer;background:#222 center/cover;overflow:hidden;display:block;color:#fff;text-decoration:none}
+.gcell::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85))}
+.gcell .gt{position:absolute;left:8px;right:8px;bottom:9px;font:800 12px/1.2 var(--h);text-align:left;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gcell .gp{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}
+.gcell .gp i{display:block;height:100%;background:var(--red2)}
+.gcell .gb{position:absolute;top:7px;right:7px;font:800 9.5px var(--f);padding:3px 6px;border-radius:999px;background:var(--gold);color:#151112}
+.gcell .gk{position:absolute;top:7px;left:7px;width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center;font:900 11px var(--f)}
+/* explorar */
+.search{display:flex;align-items:center;gap:8px;background:#262626;border-radius:12px;padding:0 12px;margin:8px 16px 0}
+.search svg{width:18px;height:18px;fill:none;stroke:#a8a8a8;stroke-width:2}
+.search input{border:0;background:none;min-height:40px;margin:0;padding:0;font-size:15px}
+.search input:focus{outline:0}
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:2px;margin-top:12px}
+.xcell{position:relative;aspect-ratio:1;border:0;padding:0;cursor:pointer;background:#222 center/cover;overflow:hidden;color:#fff;text-align:left}
+.xcell.big{grid-column:span 2;grid-row:span 2}
+.xcell::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.88))}
+.xcell .xt{position:absolute;left:8px;right:8px;bottom:8px;font:800 12px/1.2 var(--h);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.xcell.big .xt{font-size:18px;left:12px;bottom:12px}
+.xcell .xm{display:block;font:600 10.5px var(--f);color:rgba(255,255,255,.8);margin-top:3px}
+.xcell.big .xm{font-size:13px}
+.xcell .xb{position:absolute;top:7px;right:7px;font:800 9.5px var(--f);padding:3px 6px;border-radius:999px;background:var(--gold);color:#151112}
+.xcell:not(.big) .xk{display:none}
+.xcell .xk{position:absolute;top:7px;left:7px;font:700 9.5px var(--f);padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.6)}
+.chips{padding:2px 16px 6px;margin:10px 0 0}
+.chips button{background:#262626;border:0;border-radius:10px;padding:8px 14px}
+.chips button[aria-pressed=true]{background:#fff;color:#000}
+/* perfil */
+.ph-top{display:flex;align-items:center;gap:22px;margin-top:12px}
+.ph-av{flex:none;width:90px;height:90px;border-radius:50%;padding:3px;background:var(--ring)}
+.ph-av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #000;background:linear-gradient(140deg,var(--red),#5c0714);font:900 34px var(--h)}
+.ph-st{flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.ph-st b{display:block;font:800 18px var(--h)}.ph-st span{font-size:13px;color:#e5e5e5}
+.ph-name{margin-top:12px;font-weight:700;font-size:15px}
+.ph-bio{font-size:14px;color:#e5e5e5;line-height:1.45}
+.ph-bio a{color:#e0f1ff;text-decoration:none}
+.ph-btns{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:12px}
+.ph-btns .pb{min-height:34px;border:0;border-radius:9px;background:#262626;font:600 13.5px var(--f);cursor:pointer;color:#fff;text-decoration:none;display:grid;place-items:center;padding:0 14px}
+.ph-btns .pb.blue{background:#0095f6}
+.hl{display:flex;gap:16px;overflow-x:auto;padding:16px 16px 6px;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.hl a,.hl button{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;color:#e5e5e5;font-size:11.5px}
+.hl i{width:64px;height:64px;border-radius:50%;border:1px solid #363636;display:grid;place-items:center;background:#121212;font-style:normal;font-size:24px}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:14px}
+.ptabs button{background:none;border:0;border-top:1px solid transparent;margin-top:-1px;padding:11px 0;cursor:pointer;color:var(--mute);display:grid;place-items:center}
+.ptabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.ptabs button[aria-pressed=true]{color:#fff;border-top-color:#fff}
+.plist{margin-top:14px}
+/* barra de abas v2 */
+.tabbar{background:#000;border-top:1px solid #1f1f1f;padding:6px 6px calc(6px + var(--sb));backdrop-filter:none}
+.tabbar a{padding:8px 0;font-size:0;gap:0;color:#fff}
+.tabbar a::before{display:none!important}
+.tabbar svg{width:26px;height:26px;stroke-width:1.9}
+.tabbar a[aria-current=page] svg{transform:none;stroke:#fff;fill:#fff}
+.tabbar a[aria-current=page] svg .hole{fill:#000;stroke:#000}
+.tabbar a[aria-current=page] svg .nofill{fill:none}
+.tabbar .tav{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--h);background:linear-gradient(140deg,var(--red),#5c0714);border:2px solid transparent}
+.tabbar a[aria-current=page] .tav{border-color:#fff;box-shadow:0 0 0 1px #000 inset}
+.tabbar .dot{position:absolute;top:6px;left:calc(50% + 8px);width:7px;height:7px;border-radius:50%;background:#ff3040}
+/* stories em tela cheia */
+.sv{position:fixed;inset:0;z-index:85;background:#000;display:flex;justify-content:center;animation:fd .2s}
+.sv .fr{position:relative;width:min(480px,100%);height:100%;background:#111 center/cover;overflow:hidden}
+.sv .fr::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.05) 25%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.92))}
+.sv .pg{position:absolute;top:calc(var(--st) + 8px);left:8px;right:8px;display:flex;gap:4px;z-index:3}
+.sv .pg i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.sv .pg i b{display:block;height:100%;width:0;background:#fff}
+.sv .pg i.dn b{width:100%}
+.sv .pg i.on b{animation:svp var(--dur,6s) linear forwards}
+@keyframes svp{to{width:100%}}
+.sv .hd{position:absolute;top:calc(var(--st) + 20px);left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:3;color:#fff;font-weight:700;font-size:14px}
+.sv .hd .mini{width:32px;height:32px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.sv .hd .mini svg{width:18px;height:18px}
+.sv .hd small{font-weight:500;opacity:.7}
+.sv .hd button{margin-left:auto;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+.sv .ct{position:absolute;left:20px;right:20px;bottom:calc(var(--sb) + 26px);z-index:3;color:#fff}
+.sv .ct h2{font-size:30px;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.sv .ct ol{margin:0;padding:0 0 0 20px;display:grid;gap:7px;font-weight:600}
+.sv .tapL,.sv .tapR{position:absolute;top:80px;bottom:160px;z-index:2;background:none;border:0;cursor:pointer}
+.sv .tapL{left:0;width:35%}.sv .tapR{right:0;width:65%}
+.sv .cta{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:18px}
+.sv .cta .btn{width:100%}
 </style>
 </head>
 <body>
 <div class="shell">
  <header class="top">
   <a class="logo" href="#inicio" aria-label="Prime Plan, início"><i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 2l2.6 5.4 3-1.6-1.2 6.6 4.2-4.4.8 2.6 4.6-1-1.6 4.8 1.8 1-6.6 5.2.8 2.6-6.4-.8.2 6.6h-2.4l.2-6.6-6.4.8.8-2.6-6.6-5.2 1.8-1L4 9.6l4.6 1 .8-2.6 4.2 4.4-1.2-6.6 3 1.6z"/></svg></i><span>Prime Plan<small>Canada Prime Job</small></span></a>
-  <button class="xpchip" id="xpchip" type="button" aria-label="Seu XP"><span class="fl" aria-hidden="true">🔥</span><span id="streak">1</span><span style="opacity:.4">|</span><b id="a-xp">0 XP</b></button>
+  <button class="xpchip" id="xpchip" type="button" aria-label="Seu XP"><span class="fl" aria-hidden="true">🔥</span><span id="streak">1</span><span class="sep" style="opacity:.4">|</span><b id="a-xp">0 XP</b></button>
   <button class="av" id="avbtn" type="button" aria-label="Meu perfil">?</button>
   <span id="a-lvl" hidden></span><span id="loginlbl" hidden></span>
  </header>
@@ -295,11 +427,11 @@ input:focus,select:focus{outline:2px solid var(--red);border-color:transparent}
 </div>
 
 <nav class="tabbar" aria-label="Seções do app">
- <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Início</a>
- <a href="#ebooks" data-tab="ebooks"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M8 9h8M8 13h6"/></svg>E-books</a>
- <a href="#missoes" data-tab="missoes"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>Missões</a>
- <a href="#cursos" data-tab="cursos"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg>Cursos</a>
- <a href="#perfil" data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a>
+ <a href="#inicio" data-tab="inicio" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1z"/></svg></a>
+ <a href="#ebooks" data-tab="ebooks" aria-label="E-books"><svg viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 015.5 3H18a2 2 0 012 2v16H6.5A2.5 2.5 0 014 18.5z"/><path class="hole" d="M8 8h8M8 12h5"/></svg></a>
+ <a href="#cursos" data-tab="cursos" aria-label="Explorar cursos"><svg viewBox="0 0 24 24"><circle class="nofill" cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+ <a href="#missoes" data-tab="missoes" aria-label="Missões"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="dot" id="mdot" hidden></span></a>
+ <a href="#perfil" data-tab="perfil" aria-label="Perfil"><span class="tav" id="tav">?</span></a>
 </nav>
 
 <!-- cadastro simples: nome + e-mail. Os ids lform/li-nome/li-email são os mesmos do site, para o login real (js/cpj-backend.js) funcionar aqui também -->
@@ -353,6 +485,7 @@ if(CC&&Array.isArray(CC.CR)&&CC.CR.length){const AR=CC.AR||{};
 let done=store.get('cpj-done',{});
 let RD=store.get('cpj-rd2',null),QS=store.get('cpj-qz2',null);
 if(!RD){RD={visto:store.get('cpj-read',{})};QS={visto:store.get('cpj-ebquiz',{})}}
+if(!QS||typeof QS!=='object')QS={};if(!RD||typeof RD!=='object')RD={};
 let curEb=store.get('cpj-cur','visto');if(!EB[curEb])curEb='visto';
 let BUY=store.get('cpj-buy',{});
 const rdOf=id=>RD[id]||(RD[id]={}),qzOf=id=>QS[id]||(QS[id]={});
@@ -383,7 +516,7 @@ function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());con
 function levelUp(L){const d=document.createElement('div');d.className='lvup';d.innerHTML=`<div class="in"><div style="width:64px;margin:0 auto">${LEAF}</div><small style="font-weight:700;letter-spacing:.1em">NOVO NÍVEL</small><b>${esc(L.name)}</b><p style="color:rgba(255,255,255,.85)">${L.xp} XP. ${L.nx?'Faltam '+(L.nx[0]-L.xp)+' para '+esc(L.nx[1])+'.':'Você chegou ao topo.'}</p><button class="btn b-gold full" type="button">Continuar</button></div>`;document.body.append(d);confetti(d.querySelector('b'));d.addEventListener('click',e=>{if(e.target===d||e.target.closest('button'))d.remove()})}
 
 /* ---------- topo ---------- */
-function hdr(){const u=user(),L=lvlInfo();$('a-xp').textContent=L.xp+' XP';$('a-lvl').textContent=L.name;$('streak').textContent=store.get('cpj-streak',{n:1}).n;$('avbtn').textContent=u?(u.nome||'?')[0].toUpperCase():'?'}
+function hdr(){const u=user(),L=lvlInfo();$('a-xp').textContent=L.xp+' XP';$('a-lvl').textContent=L.name;$('streak').textContent=store.get('cpj-streak',{n:1}).n;$('avbtn').textContent=u?(u.nome||'?')[0].toUpperCase():'?';const tv=$('tav');if(tv)tv.textContent=u?(u.nome||'?')[0].toUpperCase():'?';const md=$('mdot');if(md)md.hidden=!MS.some(m=>!done[m.id])}
 $('avbtn').onclick=()=>go('perfil');$('xpchip').onclick=()=>go('missoes');
 
 /* ---------- capa ---------- */
@@ -402,26 +535,6 @@ const pfDone=()=>{const p=perfil();return PF.filter(f=>p[f[0]]).length};
 
 /* ---------- telas ---------- */
 const V={};
-V.inicio=()=>{const u=user()||{nome:''},L=lvlInfo(),n=nRead(curEb),E=EB[curEb],mine=mineSet(),pf=pfDone(),quiz=store.get('cpj-quiz',[]),next=MS.filter(x=>!done[x.id]).slice(0,3);
- const rec=recommend();
- return `<div class="lvlcard"><div class="leafbg">${LEAF}</div><div class="lvlrow">${ring(L.pct,96,L.xp,'XP')}<div><span class="tag">Nível ${L.li+1} de ${LV.length}</span><h1>${esc(L.name)}</h1><p>${L.nx?`Faltam <b>${L.nx[0]-L.xp} XP</b> para ${esc(L.nx[1])}`:'Nível máximo. Você está pronto para embarcar.'}</p></div></div>
- <div class="stats"><div><b>${mine.size}</b><span>e-books</span></div><div><b>${MS.filter(x=>done[x.id]).length}/${MS.length}</b><span>missões</span></div><div><b>${store.get('cpj-streak',{n:1}).n}🔥</b><span>dias seguidos</span></div></div></div>
- <p style="margin:18px 2px 0;color:var(--soft)">Olá, <b style="color:var(--ink)">${esc((u.nome||'').split(' ')[0]||'viajante')}</b>! Cada passo da sua mudança vale XP.</p>
- ${pf<PF.length&&!done.perfil?`<div class="sec" style="margin-top:14px"><button class="promo" data-go="perfil-edit"><span class="pi">+50</span><span><b>Complete seu perfil</b><small>${pf} de ${PF.length} itens · leva 1 minuto</small></span><span class="go">→</span></button></div>`:''}
- <div class="sec"><div class="tiles">
-  <a class="tile" href="#diagnostico" style="--c:#e2163a"><i>${icon(TI.dg)}</i>Diagnóstico</a>
-  <a class="tile" href="#escolas" style="--c:#1d5f8f"><i>${icon(TI.sc)}</i>Escolas</a>
-  <a class="tile" href="#financas" style="--c:#1f6b55"><i>${icon(TI.fi)}</i>Finanças</a>
-  <a class="tile" href="#novaarea" style="--c:#6b46c1"><i>${icon(TI.na)}</i>Nova área</a>
- </div></div>
- ${!quiz.length?`<div class="sec"><div class="card" style="background:linear-gradient(120deg,#241e1f,#1d1819);display:flex;gap:14px;align-items:center"><div style="flex:1"><span class="tag gold">+120 XP</span><h3 style="margin:8px 0 4px">Descubra seu gargalo</h3><p class="small" style="margin:0">9 perguntas sobre idioma, profissão, experiência e networking.</p></div><a class="btn b-red sm" href="#diagnostico">Começar</a></div></div>`:''}
- <div class="sec"><div class="hd"><h2>Continue de onde parou</h2><a class="lnk" href="#ebooks">Todos</a></div>
-  <button class="card cont" data-read="${curEb}" style="text-align:left;width:100%;cursor:pointer">${cvr(curEb)}<div><span class="tag red">${n?'Lendo':'Comece aqui'}</span><h3 style="margin:8px 0 2px">${esc(E.t)}</h3><div class="bar"><i style="width:${n/E.CH.length*100}%"></i></div><span class="small">${n}/${E.CH.length} capítulos · ${qok(curEb)}/${E.QZ.length} perguntas</span><div class="lnk" style="margin-top:6px">${n?'Continuar leitura':'Ler agora'} →</div></div></button></div>
- <div class="sec"><div class="hd"><h2>Próximas missões</h2><a class="lnk" href="#missoes">Ver todas</a></div>${next.map(msBtn).join('')||'<p class="small">Todas feitas. Parabéns!</p>'}</div>
- <div class="sec">${dscCard()}</div>
- <div class="sec"><div class="card" style="border-color:rgba(43,182,115,.4);background:linear-gradient(120deg,rgba(43,182,115,.14),rgba(43,182,115,.03))"><span class="tag green">App grátis</span><div class="free" style="background:none;border:0;padding:10px 0 12px"><b>Grátis para usar</b><span>✓ Sem cartão de crédito</span><span>✓ Sem assinatura</span><span>✓ Sem passar pela loja de apps</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn b-out" data-invite>Convidar alguém</button><a class="btn b-red" href="#indicar">Indique e ganhe</a></div></div></div>
- ${rec?`<div class="sec"><div class="hd"><h2>Indicado para você</h2><a class="lnk" href="#cursos">Cursos</a></div>${courseCard(rec)}</div>`:''}
- <div class="sec"><a class="card" href="#escolas" style="display:flex;gap:14px;align-items:center;text-decoration:none;background:linear-gradient(120deg,rgba(29,95,143,.35),rgba(29,95,143,.08));border-color:rgba(61,143,214,.35)"><i style="width:48px;height:48px;border-radius:14px;background:#1d5f8f;display:grid;place-items:center;flex:none">${icon(TI.sc).replace('<svg','<svg style="width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2"')}</i><div><h3 style="margin:0 0 2px">Estudar no Canadá</h3><span class="small">10 cidades, 50 instituições. Escolha a sua.</span></div><span style="margin-left:auto;color:var(--red2);font-weight:800">→</span></a></div>`};
 function recommend(){const q=store.get('cpj-quiz',[]);let p=null;if(q.length>=Q.length){const s=score();p=Object.keys(s).sort((a,b)=>s[a]-s[b])[0]}
  const pool=COURSES.filter(c=>c.ty!=='Nosso curso'&&!owned(c.id)&&(!p||c.p===p));return pool[0]||COURSES.find(c=>!owned(c.id))}
 const msBtn=m=>`<button class="ms${done[m.id]?' done':''}" data-m="${m.id}" aria-pressed="${!!done[m.id]}"><span class="ck">${done[m.id]?'✓':''}</span><span class="tx">${esc(m.t)}<small>${esc(m.p)}</small></span><span class="x">+${m.x}</span></button>`;
@@ -435,13 +548,6 @@ V.missoes=()=>{const groups=[...new Set(MS.map(m=>m.p))],dn=MS.filter(x=>done[x.
  <span>📖</span><span>Cada capítulo marcado</span><b style="color:var(--gold)">+10</b>
  <span>✅</span><span>Cada pergunta certa nos e-books</span><b style="color:var(--gold)">+20</b>
  <span>🎓</span><span>Cada curso parceiro comprado (aprovado)</span><b style="color:var(--gold)">+${BUYXP}</b></div></div>`};
-
-let ebf='all';
-V.ebooks=()=>{const mine=mineSet(),G=[['all','Todos'],['mine','Meus'],['guia','Guias'],['prog','Programas'],['cid','Cidades']];
- const ids=Object.keys(EB).filter(id=>ebf==='all'||(ebf==='mine'?mine.has(id):EB[id].g===ebf));
- return `<h1>E-books</h1><p class="small">${Object.keys(EB).length} e-books grátis. Leia aqui marcando capítulos (+10 XP) e respondendo perguntas (+20 XP), ou baixe o PDF.</p>
- <div class="chips" style="margin-top:12px" id="ebchips">${G.map(([k,v])=>`<button data-ebf="${k}" aria-pressed="${ebf===k}">${v}</button>`).join('')}</div>
- <div class="books" style="margin-top:14px">${ids.map(id=>{const n=nRead(id);return `<button class="book" data-href="#ebook/${id}" style="position:relative">${cvr(id,mine.has(id)?'<span class="mine">SEU</span>':'')}<h3>${esc(EB[id].t)}</h3><span class="small">${n}/${EB[id].CH.length} cap. · ${qok(id)}/${EB[id].QZ.length} perguntas</span><div class="bar"><i style="width:${n/EB[id].CH.length*100}%"></i></div></button>`}).join('')}</div>`};
 
 V.ebook=id=>{if(!EB[id])return V.ebooks();const E=EB[id],r=rdOf(id),q=qzOf(id),n=nRead(id);curEb=id;store.set('cpj-cur',id);
  if(!mineSet().has(id)){addLead(id);if(addXP('lead'))setTimeout(()=>toast('E-book adicionado à sua biblioteca · +30 XP'),300)}
@@ -471,13 +577,6 @@ V.diagnostico=()=>{const saved=store.get('cpj-quiz',[]);
 const PNn={idi:'Idioma',pro:'Profissão',exp:'Experiência',net:'Networking'};
 const stars=c=>c.n?`<span class="small" style="color:var(--gold);font-weight:700">★ ${String(c.n).replace('.',',')}</span>${c.r?`<span class="small"> (${Number(c.r).toLocaleString('pt-BR')})</span>`:''}`:'';
 const courseCard=c=>`<button class="course" data-href="#curso/${encodeURIComponent(c.id)}"><div class="ph" style="background-image:${c.col?`linear-gradient(160deg,${c.col}66,transparent 60%),`:''}url(${IMG}${c.img}.jpg);background-position:${c.pos||'center'}"><span class="tag">${esc(c.area||PNn[c.p]||'')}</span>${owned(c.id)?'<span class="owned">✓ Comprado</span>':c.ty==='Nosso curso'?'<span class="tag gold">Nosso curso</span>':`<span class="tag gold">+${BUYXP} XP</span>`}</div><div class="bd"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="row"><span>${stars(c)}${c.prod?`<span class="small"> · ${esc(c.prod)}</span>`:''}</span><span style="font:800 15px var(--h);white-space:nowrap">${esc(c.price||'')}</span></div></div></button>`;
-let cf='all';
-V.cursos=()=>{const gs=[...new Set(COURSES.map(c=>c.g))].filter(g=>GN[g]);const list=COURSES.filter(c=>cf==='all'||c.g===cf),rec=recommend();
- return `<h1>Cursos</h1><p class="small">Escolhidos para quem quer trabalhar no Canadá. Cada compra aprovada vale <b style="color:var(--gold)">+${BUYXP} XP</b> na sua jornada.</p>
- <div class="sec" style="margin-top:14px">${dscCard()}</div>
- ${rec&&cf==='all'?`<div class="sec" style="margin-top:14px"><div class="hd"><h2>Indicado pelo seu diagnóstico</h2></div>${courseCard(rec)}</div>`:''}
- <div class="chips" style="margin-top:18px" id="cchips">${[['all','Todos'],...gs.map(g=>[g,GN[g]])].map(([k,v])=>`<button data-cf="${k}" aria-pressed="${cf===k}">${v}</button>`).join('')}</div>
- <div class="courses" style="margin-top:14px">${list.map(courseCard).join('')}</div>`};
 V.curso=id=>{const c=COURSES.find(x=>x.id===id);if(!c)return V.cursos();const own=owned(c.id),pend=BUY[c.id]&&BUY[c.id].st==='pendente',ours=c.ty==='Nosso curso',ar=c.ar||{};
  if(!ours&&addXP('curso'))setTimeout(()=>toast('Curso escolhido · +30 XP'),300);
  const eb=EB[ar.eb]?ar.eb:({idi:'frances',pro:'profissoes',exp:'curriculo',net:'curriculo'}[c.p]);
@@ -537,22 +636,94 @@ const finOut=F=>`<div class="fin">${ring(F.pct,150,Math.round(F.pct)+'%','guarda
 let osTab=/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'and':'pc';
 const STEPS={and:['Abra este app no Chrome do celular.','Toque em "Instalar app" abaixo, ou no menu ⋮ e depois em "Instalar app".','Confirme. O ícone do Prime Plan aparece na tela inicial.'],ios:['Abra este app no Safari do iPhone.','Toque no botão Compartilhar (o quadrado com a seta para cima).','Role e toque em "Adicionar à Tela de Início", depois em "Adicionar".'],pc:['Abra este app no Chrome ou no Edge.','Clique no ícone de instalar na barra de endereço, ou em "Instalar app" abaixo.','O Prime Plan abre em janela própria, como um programa.']};
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-V.perfil=()=>{const u=user()||{},p=perfil(),pf=pfDone(),L=lvlInfo();
- return `<div class="me"><div class="av">${esc((u.nome||'?')[0].toUpperCase())}</div><div><h2 style="margin:0">${esc(u.nome||'Visitante')}</h2><span class="small">${esc(u.email||'')}</span><br><span class="tag red" style="margin-top:6px">${esc(L.name)} · ${L.xp} XP</span></div></div>
- <div class="sec"><button class="promo" data-go="perfil-edit" style="${done.perfil?'border-color:rgba(43,182,115,.4);background:rgba(43,182,115,.08)':''}"><span class="pi" style="${done.perfil?'background:var(--green);color:#fff':''}">${done.perfil?'✓':'+50'}</span><span><b>${done.perfil?'Perfil completo':'Complete seu perfil'}</b><small>${pf} de ${PF.length} itens${done.perfil?' · editar':' · ganhe 50 XP'}</small></span><span class="go">→</span></button></div>
- <div class="sec install" id="inst">${standalone()?`<span class="tag green">✓ Instalado</span><h3 style="margin:10px 0 4px;color:#fff">O app está na sua tela inicial</h3><p class="small" style="color:rgba(255,255,255,.8);margin:0">Ele abre direto, mesmo sem internet para o que você já viu.</p>`:`<span class="tag">Instale o app</span><h3 style="margin:10px 0 4px;color:#fff">Tenha o Prime Plan na tela inicial</h3><p class="small" style="color:rgba(255,255,255,.8);margin:0">Abre em 1 toque, em tela cheia, e funciona offline para o que você já abriu.</p>
+/* ===== v2: telas no estilo de app ===== */
+const SVGI={home:'<path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1z"/>',book:'<path d="M4 4.5A1.5 1.5 0 015.5 3H18a2 2 0 012 2v16H6.5A2.5 2.5 0 014 18.5z"/><path class="hole" d="M8 8h8M8 12h5"/>',search:'<circle class="nofill" cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',star:'<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3-4.6-4.4 6.3-.9z"/>'};
+const evSeen=id=>nRead(id)>=EB[id].CH.length;
+const storyIds=()=>{const ids=Object.keys(EB);return ids.filter(id=>!evSeen(id)).concat(ids.filter(evSeen))};
+const ebCard=id=>{const n=nRead(id),E=EB[id];return `<button class="ebc" data-story="${id}">${cvr(id)}<b>${esc(E.t)}</b><div class="bar"><i style="width:${n/E.CH.length*100}%"></i></div></button>`};
+const crCard=c=>`<button class="crc" data-href="#curso/${encodeURIComponent(c.id)}"><div class="im" style="background-image:url(${IMG}${c.img}.jpg);background-position:${c.pos||'center'}"><span class="tag">${esc(c.area||'')}</span>${owned(c.id)?'<span class="xp" style="background:var(--green);color:#fff">✓</span>':c.ty==='Nosso curso'?'':`<span class="xp">+${BUYXP} XP</span>`}</div><div class="bd"><b>${esc(c.t)}</b><div class="row"><span>${stars(c)||'<span class="small">'+esc(c.fm||'')+'</span>'}</span><b style="min-height:0;font-size:14px">${esc(c.price||'')}</b></div></div></button>`;
+V.inicio=()=>{const u=user()||{nome:''},L=lvlInfo(),n=nRead(curEb),E=EB[curEb],pf=pfDone(),quiz=store.get('cpj-quiz',[]),next=MS.filter(x=>!done[x.id]).slice(0,3),rec=recommend();
+ const ini=esc((u.nome||'?')[0].toUpperCase());
+ const tools=[['#diagnostico','Diagnóstico',TI.dg,'#e2163a',quiz.length>=Q.length],['#escolas','Escolas',TI.sc,'#1d5f8f',!!done.dest],['#financas','Finanças',TI.fi,'#1f6b55',!!done.meta],['#novaarea','Nova área',TI.na,'#6b46c1',!!done.area]];
+ const mineC=COURSES.filter(c=>c.ty!=='Nosso curso'),pick=(rec?[rec]:[]).concat(mineC.filter(c=>!rec||c.id!==rec.id)).slice(0,10);
+ return `<div class="stories full-bleed" aria-label="Destaques">
+  <a class="story" href="#perfil"><span class="rg" style="background:#363636"><span style="background:linear-gradient(140deg,var(--red),#5c0714)">${ini}</span><span class="plus">+</span></span><small>Seu nível</small></a>
+  ${tools.map(t=>`<a class="story${t[4]?' seen':''}" href="${t[0]}"><span class="rg"><span style="background:${t[3]}">${icon(t[2])}</span></span><small>${t[1]}</small></a>`).join('')}
+  ${storyIds().map(id=>`<button class="story${evSeen(id)?' seen':''}" data-story="${id}"><span class="rg"><span style="background-image:url(${IMG}${EB[id].img}.jpg)"></span></span><small>${esc(EB[id].t.replace(/^(Guia de |Morar e trabalhar em )/,''))}</small></button>`).join('')}
+ </div>
+ <a class="lvl2" href="#missoes" style="text-decoration:none;color:inherit">${ring(L.pct,64,L.xp,'XP')}<div style="flex:1"><span class="small">Olá, ${esc((u.nome||'').split(' ')[0]||'viajante')} · Nível ${L.li+1} de ${LV.length}</span><h2>${esc(L.name)}</h2><div class="bar"><i style="width:${L.pct}%"></i></div><span class="small">${L.nx?`Faltam ${L.nx[0]-L.xp} XP para ${esc(L.nx[1])}`:'Nível máximo'} · ${store.get('cpj-streak',{n:1}).n}🔥 dias</span></div></a>
+ ${pf<PF.length&&!done.perfil?`<div class="sec" style="margin-top:12px"><button class="promo" data-go="perfil-edit"><span class="pi">+50</span><span><b>Complete seu perfil</b><small>${pf} de ${PF.length} itens · leva 1 minuto</small></span><span class="go">→</span></button></div>`:''}
+ <div class="rail-h"><h2>Continue lendo</h2><a href="#ebooks">Biblioteca</a></div>
+ <button class="card cont" data-read="${curEb}" style="text-align:left;width:calc(100% - 32px);cursor:pointer">${cvr(curEb)}<div><span class="tag red">${n?'Lendo':'Comece aqui'}</span><h3 style="margin:8px 0 2px">${esc(E.t)}</h3><div class="bar"><i style="width:${n/E.CH.length*100}%"></i></div><span class="small">${n}/${E.CH.length} capítulos · ${qok(curEb)}/${E.QZ.length} perguntas</span><div class="lnk" style="margin-top:6px">${n?'Continuar leitura':'Ler agora'} →</div></div></button>
+ <div class="rail-h"><h2>Todos os e-books · ${Object.keys(EB).length}</h2><a href="#ebooks">Ver tudo</a></div>
+ <div class="rail full-bleed">${Object.keys(EB).map(ebCard).join('')}</div>
+ ${!quiz.length?`<div class="sec"><div class="card" style="display:flex;gap:14px;align-items:center"><div style="flex:1"><span class="tag gold">+120 XP</span><h3 style="margin:8px 0 4px">Descubra seu gargalo</h3><p class="small" style="margin:0">9 perguntas sobre idioma, profissão, experiência e networking.</p></div><a class="btn b-red sm" href="#diagnostico">Começar</a></div></div>`:''}
+ <div class="rail-h"><h2>${rec&&quiz.length?'Indicados para você':'Cursos'} · ${COURSES.length}</h2><a href="#cursos">Explorar</a></div>
+ <div class="rail full-bleed">${pick.map(crCard).join('')}</div>
+ <div class="rail-h"><h2>Próximas missões</h2><a href="#missoes">Ver todas</a></div>
+ <div>${next.map(msBtn).join('')||'<p class="small">Todas feitas. Parabéns!</p>'}</div>
+ <div class="sec">${dscCard()}</div>
+ <div class="sec"><div class="card" style="border-color:rgba(43,182,115,.4)"><span class="tag green">App grátis</span><div class="free" style="background:none;border:0;padding:10px 0 12px"><b>Grátis para usar</b><span>✓ Sem cartão de crédito</span><span>✓ Sem assinatura</span><span>✓ Sem passar pela loja de apps</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn b-out" data-invite>Convidar alguém</button><a class="btn b-red" href="#indicar">Indique e ganhe</a></div></div></div>`};
+
+let ebf='all';
+V.ebooks=()=>{const mine=mineSet(),G=[['all','Todos'],['mine','Meus'],['guia','Guias'],['prog','Programas'],['cid','Cidades']];
+ const ids=Object.keys(EB).filter(id=>ebf==='all'||(ebf==='mine'?mine.has(id):EB[id].g===ebf));
+ const tot=Object.keys(EB).reduce((a,id)=>a+nRead(id),0),all=Object.keys(EB).reduce((a,id)=>a+EB[id].CH.length,0);
+ return `<div style="display:flex;align-items:end;justify-content:space-between;margin-top:6px"><h1 style="margin:0">E-books</h1><span class="small">${tot}/${all} capítulos lidos</span></div>
+ <p class="small" style="margin-top:6px">${Object.keys(EB).length} e-books grátis, completos aqui no app. Toque para ler: cada capítulo vale +10 XP e cada pergunta certa +20.</p>
+ <div class="chips full-bleed" id="ebchips">${G.map(([k,v])=>`<button data-ebf="${k}" aria-pressed="${ebf===k}">${v}</button>`).join('')}</div>
+ <div class="grid3 full-bleed" style="margin-top:10px">${ids.map(id=>{const n=nRead(id),E=EB[id],full=n>=E.CH.length;return `<button class="gcell" data-href="#ebook/${id}" style="background-image:linear-gradient(160deg,${E.c}99,transparent 70%),url(${IMG}${E.img}.jpg)" aria-label="${esc(E.t)}">${full?'<span class="gk">✓</span>':''}${mine.has(id)&&!full?'<span class="gb">SEU</span>':''}<span class="gt">${esc(E.t)}</span><span class="gp"><i style="width:${n/E.CH.length*100}%"></i></span></button>`}).join('')}</div>`};
+
+let cf='all',cq='';
+const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+V.cursos=()=>{const gs=[...new Set(COURSES.map(c=>c.g))].filter(g=>GN[g]);const q=norm(cq);
+ const list=COURSES.filter(c=>(cf==='all'||c.g===cf)&&(!q||norm(c.t+' '+c.area+' '+c.d+' '+c.prod).includes(q)));
+ const ebs=q?Object.keys(EB).filter(id=>norm(EB[id].t).includes(q)):[];
+ return `<label class="search full-bleed"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cq" type="search" placeholder="Buscar cursos e e-books" value="${esc(cq)}" aria-label="Buscar cursos e e-books"></label>
+ <div class="chips full-bleed" id="cchips">${[['all','Todos'],...gs.map(g=>[g,GN[g]])].map(([k,v])=>`<button data-cf="${k}" aria-pressed="${cf===k}">${v}</button>`).join('')}</div>
+ ${!q&&cf==='all'?`<div class="sec" style="margin-top:10px">${dscCard()}</div>`:''}
+ ${ebs.length?`<div class="rail-h"><h2>E-books</h2></div><div class="rail full-bleed">${ebs.map(ebCard).join('')}</div><div class="rail-h"><h2>Cursos</h2></div>`:''}
+ <div class="xgrid full-bleed" id="xgrid">${list.map((c,i)=>`<button class="xcell${i%10===0?' big':''}" data-href="#curso/${encodeURIComponent(c.id)}" style="background-image:${c.col?`linear-gradient(160deg,${c.col}88,transparent 60%),`:''}url(${IMG}${c.img}.jpg);background-position:${c.pos||'center'}"><span class="xk">${esc(c.area||'')}</span>${owned(c.id)?'<span class="xb" style="background:var(--green);color:#fff">✓</span>':c.ty==='Nosso curso'?'<span class="xb">Nosso</span>':`<span class="xb">+${BUYXP}</span>`}<span class="xt">${esc(c.t)}<span class="xm">${c.n?'★ '+String(c.n).replace('.',',')+' · ':''}${esc(c.price||c.fm||'')}</span></span></button>`).join('')||'<p class="small" style="grid-column:1/-1;padding:20px 16px">Nada encontrado.</p>'}</div>
+ <p class="small" style="margin-top:14px">${COURSES.length} cursos. Compra aprovada vale +${BUYXP} XP. Cursos de parceiros: o Canada Prime Job pode receber comissão, sem custo extra para você.</p>`};
+
+let ptab='lidos';
+V.perfil=()=>{const u=user()||{},L=lvlInfo(),mine=mineSet(),dn=MS.filter(x=>done[x.id]).length,ini=esc((u.nome||'?')[0].toUpperCase());
+ const lidos=Object.keys(EB).filter(id=>nRead(id)>0||mine.has(id)),buys=COURSES.filter(c=>BUY[c.id]);
+ let grid='';
+ if(ptab==='lidos')grid=`<div class="grid3 full-bleed">${lidos.map(id=>{const n=nRead(id),E=EB[id];return `<button class="gcell" data-href="#ebook/${id}" style="background-image:linear-gradient(160deg,${E.c}99,transparent 70%),url(${IMG}${E.img}.jpg)">${n>=E.CH.length?'<span class="gk">✓</span>':''}<span class="gt">${esc(E.t)}</span><span class="gp"><i style="width:${n/E.CH.length*100}%"></i></span></button>`}).join('')}</div>`;
+ if(ptab==='cursos')grid=buys.length?`<div class="xgrid full-bleed" style="margin-top:0">${buys.map(c=>`<button class="xcell" data-href="#curso/${encodeURIComponent(c.id)}" style="background-image:url(${IMG}${c.img}.jpg)"><span class="xb" style="${owned(c.id)?'background:var(--green);color:#fff':''}">${owned(c.id)?'✓':BUY[c.id].st==='pendente'?'⏳':'♥'}</span><span class="xt">${esc(c.t)}</span></button>`).join('')}</div>`:`<div style="text-align:center;padding:30px 16px"><div style="font-size:34px">🎓</div><h3>Seus cursos aparecem aqui</h3><p class="small">Os que você abrir, comprar ou salvar.</p><a class="btn b-out sm" href="#cursos">Explorar cursos</a></div>`;
+ if(ptab==='missoes')grid=`<div class="plist">${MS.map(msBtn).join('')}</div>`;
+ return `<div class="ph-top"><div class="ph-av"><span>${ini}</span></div><div class="ph-st"><div><b>${L.xp}</b><span>XP</span></div><div><b>${mine.size}</b><span>e-books</span></div><div><b>${dn}</b><span>missões</span></div></div></div>
+ <div class="ph-name">${esc(u.nome||'Visitante')}</div>
+ <div class="ph-bio">🍁 ${esc(L.name)} · nível ${L.li+1} de ${LV.length}<br>${L.nx?`Faltam ${L.nx[0]-L.xp} XP para ${esc(L.nx[1])}`:'Nível máximo'} · ${dscOf(L.xp)}% de desconto no Prime Job Canadá${perfil().destino?'<br>📍 Destino: '+esc(perfil().destino):''}</div>
+ <div class="ph-btns"><button class="pb" data-go="perfil-edit">${done.perfil?'Editar perfil':'Completar perfil'}</button><a class="pb blue" href="#indicar">Indicar amigos</a><button class="pb" id="instbtn2" aria-label="Instalar app">⤓</button></div>
+ <div class="hl full-bleed"><a href="#financas"><i>💰</i>Finanças</a><a href="#escolas"><i>🏫</i>Escolas</a><a href="#diagnostico"><i>🎯</i>Diagnóstico</a><a href="#novaarea"><i>🔄</i>Nova área</a><a href="#indicar"><i>💌</i>Indicar</a><a href="../"><i>🌐</i>Site</a></div>
+ <div class="ptabs full-bleed" role="tablist"><button data-pt="lidos" aria-pressed="${ptab==='lidos'}" aria-label="E-books"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button><button data-pt="cursos" aria-pressed="${ptab==='cursos'}" aria-label="Cursos"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></svg></button><button data-pt="missoes" aria-pressed="${ptab==='missoes'}" aria-label="Missões"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3-4.6-4.4 6.3-.9z"/></svg></button></div>
+ ${grid}
+ <div class="sec install" id="inst">${standalone()?`<span class="tag green">✓ Instalado</span><h3 style="margin:10px 0 4px;color:#fff">O app está na sua tela inicial</h3>`:`<span class="tag">Instale o app</span><h3 style="margin:10px 0 4px;color:#fff">Tenha o Prime Plan na tela inicial</h3><p class="small" style="color:rgba(255,255,255,.8);margin:0">Abre em 1 toque, em tela cheia, e funciona offline para o que você já abriu.</p>
   <div class="seg" role="group" aria-label="Seu aparelho">${[['and','Android'],['ios','iPhone'],['pc','Computador']].map(([k,v])=>`<button data-os="${k}" aria-pressed="${osTab===k}">${v}</button>`).join('')}</div>
   <ol class="steps">${STEPS[osTab].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   ${osTab!=='ios'?`<button class="btn b-gold full" style="margin-top:14px" id="instbtn">Instalar app</button>`:''}`}</div>
- <div class="sec"><div class="hd"><h2>Mais</h2></div>
-  <a class="ms" href="../" style="text-decoration:none"><span class="ck">🌐</span><span class="tx">Abrir o site<small>A mesma conta, com a sua área</small></span><span class="x">→</span></a>
-  <a class="ms" href="#financas" style="text-decoration:none"><span class="ck">💰</span><span class="tx">Plano financeiro</span><span class="x">→</span></a>
-  <a class="ms" href="#diagnostico" style="text-decoration:none"><span class="ck">🎯</span><span class="tx">Diagnóstico dos 4 pilares</span><span class="x">→</span></a>
+ <div class="sec">
   <a class="ms" href="https://www.instagram.com/canadaprimejob" target="_blank" rel="noopener" style="text-decoration:none"><span class="ck">📸</span><span class="tx">Canada Prime Job no Instagram</span><span class="x">→</span></a>
-  <a class="ms" href="#indicar" style="text-decoration:none"><span class="ck">💌</span><span class="tx">Indique e ganhe XP<small>Amigos com conta: ${+indS().n||0}</small></span><span class="x">+${IND_X}</span></a>
   <button class="ms" id="logout"><span class="ck">↩</span><span class="tx">Sair desta conta</span></button>
  </div>
  <p class="small" id="cloudnote" style="text-align:center;margin-top:16px">${window.CPJ&&CPJ.live?'Progresso salvo na nuvem: aparece igual no site.':'Versão de teste: o progresso fica salvo neste aparelho.'}</p>`};
+
+/* stories de e-book em tela cheia */
+let sv=null,svT=null;
+function openStory(id,slide){if(!EB[id])return;closeStory(true);const E=EB[id],n=nRead(id),S=[
+ `<span class="tag" style="background:${E.c}">Edição 2027–2028</span><h2 style="margin-top:12px">${esc(E.t)}</h2><p style="color:rgba(255,255,255,.85)">${E.CH.length} capítulos · ${E.QZ.length} perguntas · até ${E.CH.length*10+E.QZ.length*20} XP</p>`,
+ `<span class="small" style="color:rgba(255,255,255,.8)">Neste e-book</span><h2 style="font-size:22px;margin:6px 0 12px">O que você vai aprender</h2><ol>${E.CH.slice(0,8).map((c,i)=>`<li style="${rdOf(id)[i]?'opacity:.55;text-decoration:line-through':''}">${esc(c)}</li>`).join('')}</ol>`,
+ `<h2 style="font-size:26px">${n?'Continue de onde parou':'Leia grátis agora'}</h2><p style="color:rgba(255,255,255,.85)">${n}/${E.CH.length} capítulos lidos. Cada capítulo vale +10 XP.</p>`];
+ const k=Math.min(slide||0,S.length-1);
+ sv=document.createElement('div');sv.className='sv';sv.setAttribute('role','dialog');sv.setAttribute('aria-label',E.t);
+ sv.innerHTML=`<div class="fr" style="background-image:url(${IMG}${E.img}.jpg)"><div class="pg">${S.map((_,i)=>`<i class="${i<k?'dn':i===k?'on':''}"><b></b></i>`).join('')}</div><div class="hd"><span class="mini">${LEAF}</span><span>Canada Prime Job<br><small>E-book grátis</small></span><button data-svx aria-label="Fechar">×</button></div><button class="tapL" data-svp aria-label="Anterior"></button><button class="tapR" data-svn aria-label="Próximo"></button><div class="ct">${S[k]}<div class="cta"><button class="btn b-red" data-read="${id}">${n?'Continuar leitura':'Ler agora'} →</button><button class="lnk" style="color:#fff;margin-top:8px" data-href="#ebook/${id}">Ver capítulos e perguntas</button></div></div></div>`;
+ sv.dataset.id=id;sv.dataset.k=k;sv.dataset.n=S.length;document.body.append(sv);document.body.style.overflow='hidden';
+ if(!RM)svT=setTimeout(()=>svNext(),6000)}
+function svNext(){if(!sv)return;const id=sv.dataset.id,k=+sv.dataset.k,n=+sv.dataset.n;if(k+1<n)return openStory(id,k+1);const L=storyIds(),i=L.indexOf(id);if(i>=0&&i+1<L.length)return openStory(L[i+1],0);closeStory()}
+function svPrev(){if(!sv)return;const id=sv.dataset.id,k=+sv.dataset.k;if(k>0)return openStory(id,k-1);const L=storyIds(),i=L.indexOf(id);if(i>0)return openStory(L[i-1],0);openStory(id,0)}
+function closeStory(keep){clearTimeout(svT);if(sv){sv.remove();sv=null}if(!keep)document.body.style.overflow=''}
 
 function sheet(html,onMount){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="in" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.remove()});onMount&&onMount(d);const f=d.querySelector('input,select,button');f&&f.focus();return d}
 function profileSheet(){const p=perfil();sheet(`<h2>Complete seu perfil</h2><p class="small">Com isso, o app escolhe missões, e-books e cursos certos para você. <b style="color:var(--gold)">+50 XP</b> ao completar.</p><form id="pform">${PF.map(([k,l,t,o])=>t==='sel'?`<label>${l}<select name="${k}"><option value="">Escolha</option>${o.map(x=>`<option ${p[k]===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`:`<label>${l}<input name="${k}" type="${t}" value="${esc(p[k]||'')}" placeholder="${esc(o)}" ${k==='whats'?'autocomplete="tel" inputmode="tel"':''}></label>`).join('')}<button class="btn b-red full" type="submit">Salvar perfil</button><button class="btn b-out full" type="button" data-close style="margin-top:8px">Depois</button></form>`,d=>{
@@ -599,14 +770,21 @@ function render(){const [r,arg]=(location.hash.slice(1)||'inicio').split('/');ro
  requestAnimationFrame(()=>requestAnimationFrame(()=>v.querySelectorAll('.fgc[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)));
  hdr();if(route!=='quiz')scrollTo(0,0)}
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
-addEventListener('hashchange',()=>{if(rdr){rdr.remove();rdr=null;document.body.style.overflow=''}render()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&rdr)closeReader()});
+addEventListener('hashchange',()=>{if(sv)closeStory();if(rdr){rdr.remove();rdr=null;document.body.style.overflow=''}render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(sv)closeStory();else if(rdr)closeReader()}if(sv&&e.key==='ArrowRight'){clearTimeout(svT);svNext()}if(sv&&e.key==='ArrowLeft'){clearTimeout(svT);svPrev()}});
 
 /* ---------- cliques ---------- */
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-invite]')){invite();return}
  if(t.closest('[data-refcopy]')){refCopy();return}
  if(t.closest('[data-rclose]')){closeReader();return}
+ if(t.closest('[data-svx]')){closeStory();return}
+ if(t.closest('[data-svn]')){clearTimeout(svT);svNext();return}
+ if(t.closest('[data-svp]')){clearTimeout(svT);svPrev();return}
+ if(sv&&t.closest('[data-read],[data-href]'))closeStory();
+ const st=t.closest('[data-story]');if(st){openStory(st.dataset.story,0);return}
+ const pt=t.closest('[data-pt]');if(pt){ptab=pt.dataset.pt;render();return}
+ if(t.closest('#instbtn2')){install();return}
  const rd=t.closest('[data-read]');if(rd){openReader(rd.dataset.read);return}
  const h=t.closest('[data-href]');if(h){go(h.dataset.href.slice(1));return}
  const m=t.closest('[data-m]');if(m){const id=m.dataset.m,x=MS.find(y=>y.id===id);if(id==='perfil'&&!done.perfil){profileSheet();return}if(done[id])delete done[id];else{done[id]=1;burst(m,'+'+x.x+' XP');confetti(m)}save();render();return}
@@ -628,14 +806,14 @@ document.addEventListener('click',e=>{const t=e.target;
  const bo=t.closest('[data-bought]');if(bo){const id=bo.dataset.bought,cc=COURSES.find(x=>x.id===id),u=user()||{};sheet(`<h2>Já comprou ${esc(cc.t)}?</h2><p class="small">Confirme com o e-mail usado na compra. Assim que a Hotmart aprovar o pagamento, os <b style="color:var(--gold)">+${BUYXP} XP</b> entram sozinhos na sua jornada.</p><label>E-mail da compra<input id="buyem" type="email" value="${esc(u.email||'')}"></label><button class="btn b-gold full" id="okbuy">Confirmar compra</button><button class="btn b-out full" data-close style="margin-top:8px">Ainda não comprei</button>`,d=>d.querySelector('#okbuy').addEventListener('click',()=>{if(!owned(id))BUY[id]={st:'pendente',t:Date.now(),em:d.querySelector('#buyem').value.trim()};save();d.remove();render();toast('Compra em confirmação. O XP entra quando a Hotmart aprovar.')}));return}
  const w=t.closest('#wait');if(w){addLead('lista-espera-curso');toast('Você está na lista! Avisamos da aula especial ao vivo e do seu desconto de '+dscOf(xpTotal())+'%.');return}
 });
-document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.fk;if(!k)return;const s=Object.assign({},CDEF,store.get('cpj-calc',{}));s[k]=e.target.value;store.set('cpj-calc',s);if(addXP('meta'))toast('Meta definida · +20 XP');const o=$('finout');if(o){o.innerHTML=finOut(fin());requestAnimationFrame(()=>requestAnimationFrame(()=>o.querySelectorAll('.fgc[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)))}});
+document.addEventListener('input',e=>{if(e.target.id==='cq'){cq=e.target.value;const pos=e.target.selectionStart;render();const i=$('cq');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}return}const k=e.target.dataset&&e.target.dataset.fk;if(!k)return;const s=Object.assign({},CDEF,store.get('cpj-calc',{}));s[k]=e.target.value;store.set('cpj-calc',s);if(addXP('meta'))toast('Meta definida · +20 XP');const o=$('finout');if(o){o.innerHTML=finOut(fin());requestAnimationFrame(()=>requestAnimationFrame(()=>o.querySelectorAll('.fgc[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)))}});
 
 /* ---------- cadastro ---------- */
 function showOnb(){$('onb').hidden=false;document.body.style.overflow='hidden'}
 function hideOnb(){$('onb').hidden=true;document.body.style.overflow=''}
 // o clique vem antes do envio: registra o lead mesmo quando o login real (link mágico) assume o formulário
 $('onb-go').addEventListener('click',()=>{const nm=$('li-nome').value.trim(),em=$('li-email').value.trim();if(!nm||!/.+@.+\..+/.test(em))return;const l=store.get('cpj-leads',[]);if(!l.some(x=>x.email===em&&x.origem==='app-cadastro')){l.push({nome:nm,email:em,origem:'app-cadastro',quando:new Date().toLocaleString('pt-BR')});store.set('cpj-leads',l)}});
-$('lform').addEventListener('submit',e=>{e.preventDefault();const nm=$('li-nome').value.trim(),em=$('li-email').value.trim();store.set('cpj-user',{nome:nm||em.split('@')[0],email:em});addXP('login');hideOnb();go('inicio');setTimeout(()=>{toast('Conta criada · +20 XP');confetti(document.querySelector('.lvlcard'))},350)});
+$('lform').addEventListener('submit',e=>{e.preventDefault();const nm=$('li-nome').value.trim(),em=$('li-email').value.trim();store.set('cpj-user',{nome:nm||em.split('@')[0],email:em});addXP('login');hideOnb();render();setTimeout(()=>{toast('Conta criada · +20 XP');confetti(document.querySelector('.lvlcard'))},350)});
 // login real concluído pelo link mágico
 new MutationObserver(()=>{if(user()&&!$('onb').hidden){hideOnb();render()}}).observe($('loginlbl'),{childList:true,characterData:true,subtree:true});
 

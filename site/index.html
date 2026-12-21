@@ -1071,7 +1071,7 @@ nav .login{gap:8px;padding:0 14px}.login svg{width:18px;height:18px;fill:none;st
     <div class="pwa-btns" style="--d:7">
      <a class="btn b-red" href="app/">Abrir o app grátis <span class="ar">→</span></a>
      <a class="btn b-glass" href="#pwa-instalar">Como instalar</a>
-     <button class="btn b-glass" type="button" data-area="painel">Entrar pelo site</button>
+     <button class="btn b-glass" type="button" data-area="painel">Entrar na minha conta</button>
      <button class="btn b-glass" type="button" id="pwa-share">Convidar alguém</button>
     </div>
    </div>
@@ -1612,7 +1612,9 @@ $('pe').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b)
 /* login + área */
 const user=()=>store.get('cpj-user',null);
 function loginUI(){const u=user();$('loginlbl').textContent=u?'Minha área':'Entrar'}
-function openArea(t){pendingBuy=null;if(!user()){$('l-sub').textContent=LSUB;pendingTab=t||'painel';$('ldlg').showModal();return}cur=t||'painel';$('area').hidden=false;document.body.style.overflow='hidden';drawArea(cur);$('a-x').focus()}
+const APPTAB={painel:'inicio',leitor:'ebooks',ebooks:'ebooks',cursos:'cursos',missoes:'missoes',financas:'financas',indicar:'indicar',plano:'financas'};
+function openArea(t){location.href='app/#'+(APPTAB[t]||'inicio')}
+function openAreaSite(t){pendingBuy=null;if(!user()){$('l-sub').textContent=LSUB;pendingTab=t||'painel';$('ldlg').showModal();return}cur=t||'painel';$('area').hidden=false;document.body.style.overflow='hidden';drawArea(cur);$('a-x').focus()}
 function closeArea(){$('area').hidden=true;document.body.style.overflow=''}
 let cur='painel',pendingTab='painel';
 $('loginbtn').addEventListener('click',()=>openArea('painel'));

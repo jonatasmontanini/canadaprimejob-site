@@ -208,7 +208,7 @@
   });
 
   /* ---------- login real (link mágico e Google) ---------- */
-  function redirect() { return location.origin + location.pathname + '#entrar' }
+  function redirect() { return location.origin + '/app/' }   // login (link mágico e Google) sempre cai no app
   /* Google só aparece quando o provedor estiver ligado no Supabase (CPJ_CONFIG.google = true) */
   function gBtn() { var g = document.getElementById('li-g'); if (g && !(window.CPJ_CONFIG || {}).google) g.style.display = 'none' }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gBtn); else gBtn();

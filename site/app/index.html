@@ -663,7 +663,7 @@ V.diagnostico=arg=>{if(arg==='novo'){store.set('cpj-dxw',{_new:1});dxi=0;history
  <div class="dx-ph">${DXP.map((p,i)=>`<span class="${i<s.f?'ok':i===s.f?'on':''}">${p[1]}</span>`).join('<i></i>')}</div>
  <div class="dx-card" style="animation:${RM?'none':'dxin .45s var(--ease)'}"><span class="tag gold">${ph[1]} Fase ${s.f+1} de ${DXP.length} · ${esc(ph[0])}</span>
  <h1>${esc(q)}</h1>
- ${s.f===4&&s.k==='guardado'?'<p class="small">🔒 Só você vê esses números. Eles servem para calcular a sua meta e o mês da mudança.</p>':''}
+ ${s.f===4&&s.k==='guardado'?'<p class="small">🔒 Esses números ficam na sua conta. Só você e a equipe do Canada Prime Job têm acesso. Eles servem para calcular a sua meta e o mês da mudança.</p>':''}
  ${s.t==='text'?`<form id="dxt"><input id="dxv" value="${esc(cur||'')}" placeholder="${esc(s.ph||'')}" maxlength="80" autocomplete="organization-title"><button class="btn b-red full" style="margin-top:12px">Continuar · +${dxXP} XP</button></form>`
   :`<div class="dx-opts">${opts.map((o,i)=>{const v=typeof s.q==='number'?i:o,sel=cur!=null&&String(cur)===String(v);return `<button class="dx-o${sel?' sel':''}" data-dxo="${esc(String(v))}"><span class="k">${'ABCDEFGHIJKLMNOP'[i]}</span>${esc(o)}<span class="pl">+${dxXP}</span></button>`}).join('')}</div>`}
  </div>

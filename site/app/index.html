@@ -462,12 +462,33 @@ body.imm main{padding-bottom:30px}
 .nextc p{color:rgba(255,255,255,.85);margin:0 0 12px;font-size:13.5px}
 .nextc .phs{display:flex;gap:6px;margin:10px 0 14px}
 .nextc .phs span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25);font-size:16px}
+/* convite de instalação */
+.instb{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;border:0;background:var(--gold);color:#151112;font:800 12.5px var(--f);cursor:pointer;margin-left:auto;box-shadow:0 0 0 0 rgba(255,194,26,.6);animation:ipulse 2.4s infinite}
+.instb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.instb+.xpchip{margin-left:0}
+@media(max-width:430px){.instb span{display:none}.instb{width:34px;padding:0;justify-content:center}}
+.top .logo{flex:none}
+@keyframes ipulse{0%{box-shadow:0 0 0 0 rgba(255,194,26,.55)}70%{box-shadow:0 0 0 10px rgba(255,194,26,0)}100%{box-shadow:0 0 0 0 rgba(255,194,26,0)}}
+.ish{text-align:center}
+.ish .ico{width:84px;height:84px;border-radius:22px;margin:4px auto 12px;display:block;box-shadow:0 14px 34px rgba(208,16,47,.45)}
+.ish h2{margin:0 0 6px}
+.ish .perks{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.ish .perks span{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:#1c1c1c;border:1px solid #2e2e2e}
+.ish ol{text-align:left;list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px;counter-reset:s}
+.ish li{counter-increment:s;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#151515;border:1px solid #2a2a2a;font-size:14px;line-height:1.4}
+.ish li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--red);font:900 13px var(--h);color:#fff}
+.ish li i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#2a2a2a;vertical-align:middle;margin:0 2px}
+.ish li i svg{width:16px;height:16px;fill:none;stroke:#4aa3ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ish .warn{background:rgba(255,194,26,.1);border:1px solid rgba(255,194,26,.35);border-radius:14px;padding:12px;font-size:13.5px;text-align:left;margin-bottom:14px}
+.ish .arrow{position:fixed;left:50%;bottom:calc(var(--sb) + 6px);transform:translateX(-50%);font-size:30px;animation:bob 1.2s infinite;z-index:80;pointer-events:none}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
 </style>
 </head>
 <body>
 <div class="shell">
  <header class="top">
   <a class="logo" href="#inicio" aria-label="Prime Plan, início"><i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 2l2.6 5.4 3-1.6-1.2 6.6 4.2-4.4.8 2.6 4.6-1-1.6 4.8 1.8 1-6.6 5.2.8 2.6-6.4-.8.2 6.6h-2.4l.2-6.6-6.4.8.8-2.6-6.6-5.2 1.8-1L4 9.6l4.6 1 .8-2.6 4.2 4.4-1.2-6.6 3 1.6z"/></svg></i><span>Prime Plan<small>Canada Prime Job</small></span></a>
+  <button class="instb" id="instb" type="button" aria-label="Instalar o app no celular" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg><span>Instalar</span></button>
   <button class="xpchip" id="xpchip" type="button" aria-label="Seu XP"><span class="fl" aria-hidden="true">🔥</span><span id="streak">1</span><span class="sep" style="opacity:.4">|</span><b id="a-xp">0 XP</b></button>
   <button class="av" id="avbtn" type="button" aria-label="Meu perfil">?</button>
   <span id="a-lvl" hidden></span><span id="loginlbl" hidden></span>
@@ -916,7 +937,7 @@ async function invite(){if(user()){try{if(navigator.share){await navigator.share
 
 /* ---------- roteador ---------- */
 let route='inicio';
-function render(){const [r,arg]=(location.hash.slice(1)||'inicio').split('/');route=V[r]?r:'inicio';document.body.classList.remove('imm');
+function render(){const [r,arg]=(location.hash.slice(1)||'inicio').split('/');route=V[r]?r:'inicio';document.body.classList.remove('imm');instBtn();
  const v=$('view');v.innerHTML=`<div class="view">${V[route](arg?decodeURIComponent(arg):undefined)}</div>`;
  const tab={indicar:'perfil',ebook:'ebooks',quiz:'ebooks',curso:'cursos',diagnostico:'inicio',plano:'inicio',escolas:'inicio',financas:'inicio',novaarea:'inicio'}[route]||route;
  document.querySelectorAll('.tabbar a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.tab===tab)||a.dataset.tab===tab&&a.setAttribute('aria-current','page'));
@@ -937,6 +958,7 @@ document.addEventListener('click',e=>{const t=e.target;
  if(sv&&t.closest('[data-read],[data-href]'))closeStory();
  const st=t.closest('[data-story]');if(st){openStory(st.dataset.story,0);return}
  const pt=t.closest('[data-pt]');if(pt){ptab=pt.dataset.pt;render();return}
+ if(t.closest('#instb')){instSheet();return}
  if(t.closest('#instbtn2')){install();return}
  const rd=t.closest('[data-read]');if(rd){openReader(rd.dataset.read);return}
  const h=t.closest('[data-href]');if(h){go(h.dataset.href.slice(1));return}
@@ -976,7 +998,22 @@ new MutationObserver(()=>{if(user()&&!$('onb').hidden){hideOnb();goDx();render()
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 addEventListener('appinstalled',()=>{deferred=null;store.set('cpj-inst',1);if(addXP('app'))toast('App instalado!');render()});
-async function install(){if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')toast('Instalando o Prime Plan…')}else toast(osTab==='ios'?'No iPhone, use Compartilhar → Adicionar à Tela de Início':'Use o menu do navegador → Instalar app')}
+/* convite para instalar: botão no topo + janela que aparece sozinha (no máximo a cada 3 dias) */
+const UA=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/android/i.test(UA),inApp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Line\/|WhatsApp/i.test(UA),iosNotSafari=isIOS&&/CriOS|FxiOS|EdgiOS|GSA\//i.test(UA);
+const SHARE_I='<i><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4l4 4M6 11H5v10h14V11h-1"/></svg></i>',PLUS_I='<i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i>',DOTS_I='<i style="color:#fff;font-weight:900">⋮</i>';
+function instSheet(){if(standalone())return;store.set('cpj-instask',Date.now());const link=location.origin+'/app/';
+ let body;
+ if(inApp)body=`<div class="warn">Você abriu pelo ${/Instagram/i.test(UA)?'Instagram':/TikTok|musical/i.test(UA)?'TikTok':/WhatsApp/i.test(UA)?'WhatsApp':'Facebook'}. Por aqui o celular não deixa instalar.</div><ol><li><span>Toque em ${DOTS_I} ou ··· no canto da tela</span></li><li><span>Escolha "Abrir no ${isIOS?'Safari':'navegador'}"</span></li><li><span>Lá, toque em "Instalar" de novo</span></li></ol><button class="btn b-gold full" id="instcopy">Copiar o link do app</button>`;
+ else if(isIOS&&iosNotSafari)body=`<div class="warn">No iPhone, o app só instala pelo Safari.</div><ol><li><span>Toque em "Copiar o link do app", aqui embaixo</span></li><li><span>Abra o Safari e cole na barra de endereço</span></li><li><span>Toque em ${SHARE_I} e depois em ${PLUS_I} "Adicionar à Tela de Início"</span></li></ol><button class="btn b-gold full" id="instcopy">Copiar o link do app</button>`;
+ else if(isIOS)body=`<ol><li><span>Toque em ${SHARE_I} Compartilhar, na barra do Safari (no iOS mais novo, toque antes em ···)</span></li><li><span>Role e toque em ${PLUS_I} "Adicionar à Tela de Início"</span></li><li><span>Toque em "Adicionar". Pronto, o ícone aparece na sua tela</span></li></ol><button class="btn b-out full" data-close>Entendi</button>`;
+ else if(deferred)body=`<button class="btn b-gold full" id="instgo">Instalar agora · grátis</button><p class="small" style="margin:10px 0 0">Ocupa menos de 1 MB. Sem loja de apps, sem cadastro novo.</p>`;
+ else body=`<ol><li><span>Toque em ${DOTS_I} no canto de cima do ${isAnd?'Chrome':'navegador'}</span></li><li><span>Escolha "Instalar app" ou "Adicionar à tela inicial"</span></li><li><span>Confirme. O ícone do Prime Plan aparece na sua tela</span></li></ol><button class="btn b-out full" data-close>Entendi</button>`;
+ sheet(`<div class="ish"><img class="ico" src="icons/icon-192.png" alt=""><h2>Instale o Prime Plan no celular</h2><p class="small" style="margin:0">Abre com um toque, como um app de verdade, e avisa o seu próximo passo.</p><div class="perks"><span>✓ 100% grátis</span><span>✓ Sem loja de apps</span><span>✓ Funciona sem internet</span></div>${body}<button class="lnk" data-close style="margin-top:10px">Agora não</button></div>`,d=>{
+  const g=d.querySelector('#instgo');g&&g.addEventListener('click',async()=>{d.remove();await install()});
+  const c=d.querySelector('#instcopy');c&&c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(link);c.textContent='Link copiado ✓'}catch(e){prompt('Copie o link:',link)}})})}
+function instBtn(){const b=$('instb');if(b)b.hidden=standalone()||!user()}
+function instAuto(){if(standalone()||!user()||document.querySelector('.sheet,.reader,.lvup')||sv||!$('onb').hidden)return;if(/^#?(diagnostico)/.test(location.hash))return;const last=store.get('cpj-instask',0);if(Date.now()-last<3*864e5)return;instSheet()}
+async function install(){if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')toast('Instalando o Prime Plan…')}else instSheet()}
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 function net(){let b=document.querySelector('.offline');if(navigator.onLine){b&&b.remove();return}if(!b){b=document.createElement('div');b.className='offline';b.textContent='Sem internet: mostrando o que já está salvo';document.body.append(b)}}
 addEventListener('online',net);addEventListener('offline',net);net();
@@ -984,7 +1021,7 @@ addEventListener('online',net);addEventListener('offline',net);net();
 /* ---------- início ---------- */
 const qs=new URLSearchParams(location.search);
 if(!user()){showOnb();if(qs.get('email'))$('li-email').value=qs.get('email')}else goDx();
-render();
+render();instBtn();setTimeout(instAuto,25000);addEventListener('hashchange',()=>{instBtn();if(/^#?plano/.test(location.hash)&&!store.get('cpj-instplano',0)){store.set('cpj-instplano',1);setTimeout(()=>{store.set('cpj-instask',0);instAuto()},3500)}});
 window.cpjPlan=()=>({plan:buildPlan(),missing:dxMissing(),done:dxDone(),xp:xpTotal()});
 window.cpjRefresh=()=>{done=store.get('cpj-done',{});RD=store.get('cpj-rd2',RD);QS=store.get('cpj-qz2',QS);BUY=store.get('cpj-buy',{});render()};
 addEventListener('storage',e=>{if(/^cpj-/.test(e.key||'')){done=store.get('cpj-done',{});RD=store.get('cpj-rd2',RD);QS=store.get('cpj-qz2',QS);BUY=store.get('cpj-buy',{});render()}});

@@ -23,6 +23,6 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.open(V).then(async c => {
     if (cacheFirst) { const m = await c.match(r); if (m) return m; }
     try { const res = await fetch(r, /\.js$/i.test(u.pathname) ? { cache: 'no-cache' } : undefined); if (res.ok) c.put(r, res.clone()); return res; }
-    catch (err) { return (await c.match(r)) || (await c.match('./index.html')) || Response.error(); }
+    catch (err) { return (await c.match(r)) || (await c.match(r, { ignoreSearch: true })) || (await c.match('./index.html')) || Response.error(); }
   }));
 });

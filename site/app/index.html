@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="../js/config.js"></script>
-<script src="../js/cpj-backend.js"></script>
+<script src="../js/cpj-backend.js?v=12"></script>
 <script src="../js/cursos.js"></script>
 <script src="data.js"></script>
 <style>
@@ -1099,6 +1099,6 @@ window.cpjRefresh=()=>{done=store.get('cpj-done',{});RD=store.get('cpj-rd2',RD);
 addEventListener('storage',e=>{if(/^cpj-/.test(e.key||'')){done=store.get('cpj-done',{});RD=store.get('cpj-rd2',RD);QS=store.get('cpj-qz2',QS);BUY=store.get('cpj-buy',{});render()}});
 })();
 </script>
-<script src="avisos.js" defer></script>
+<script src="avisos.js?v=12" defer></script>
 </body>
 </html>

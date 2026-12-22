@@ -85,8 +85,13 @@ const msgAviso = (a: any, l: Lang): Msg => ({
 
 // deno-lint-ignore no-explicit-any
 async function enviarAviso(cfg: Cfg, a: any): Promise<number> {
-  const alvo: { user_id: string; lang: Lang }[] = await db("rpc/push_publico", "POST", { p_categoria: a.categoria, p_idioma: a.idioma, p_aviso: a.id });
-  const n = await emLotes(alvo, (p) => paraPessoa(cfg, p.user_id, { tipo: "aviso", aviso_id: a.id }, msgAviso(a, p.lang)));
+  let n = 0;
+  // a API devolve no máximo 1000 pessoas por vez; quem já recebeu sai da busca seguinte
+  for (let k = 0; k < 50; k++) {
+    const alvo: { user_id: string; lang: Lang }[] = await db("rpc/push_publico", "POST", { p_categoria: a.categoria, p_idioma: a.idioma, p_aviso: a.id });
+    if (!alvo.length) break;
+    n += await emLotes(alvo, (p) => paraPessoa(cfg, p.user_id, { tipo: "aviso", aviso_id: a.id }, msgAviso(a, p.lang)));
+  }
   await db(`push_avisos?id=eq.${a.id}`, "PATCH", { status: "enviado", enviado_em: new Date().toISOString() }, "return=minimal");
   return n;
 }
@@ -139,4 +144,4 @@ export async function tratar(req: Request): Promise<Response> {
   } catch (e) { console.error(String(e)); return json({ erro: "servidor" }, 500, CORS); }
 }
 
-if (import.meta.main) Deno.serve(tratar);
+if (!env("CPJ_TESTE")) Deno.serve(tratar); // CPJ_TESTE: só nos testes locais

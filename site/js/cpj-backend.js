@@ -225,14 +225,14 @@
     if (f) f.remove();
     f = document.createElement('form'); f.id = 'cpjx-cod'; f.style.cssText = 'margin:14px 0 0;display:grid;gap:8px';
     var l = document.createElement('label'); l.htmlFor = 'cpjx-cod-i'; l.textContent = 'Está no app instalado? Digite o código que veio no e-mail:'; l.style.cssText = 'font-size:14px;font-weight:600';
-    var i = document.createElement('input'); i.id = 'cpjx-cod-i'; i.inputMode = 'numeric'; i.autocomplete = 'one-time-code'; i.maxLength = 12; i.required = true; i.placeholder = '000000'; i.style.cssText = 'min-height:48px;font-size:20px;letter-spacing:.2em;text-align:center';
+    var i = document.createElement('input'); i.id = 'cpjx-cod-i'; i.inputMode = 'numeric'; i.autocomplete = 'one-time-code'; i.maxLength = 12; i.required = true; i.placeholder = '00000000'; i.style.cssText = 'min-height:48px;font-size:20px;letter-spacing:.2em;text-align:center';
     var b = document.createElement('button'); b.type = 'submit'; b.className = 'btn b-red full'; b.textContent = 'Entrar com o código';
     var er = document.createElement('p'); er.setAttribute('role', 'alert'); er.style.cssText = 'margin:0;font-size:14px;font-weight:600;color:' + (/\/app\//.test(location.pathname) ? '#ff8f9f' : '#d0102f');
     f.append(l, i, b, er); m.after(f);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var tk = i.value.replace(/\D/g, ''); er.textContent = '';
-      if (tk.length < 6) { er.textContent = 'Digite o código completo.'; return }
+      if (tk.length < 8) { er.textContent = 'Digite o código completo.'; return }
       b.disabled = true;
       sbP.then(function (sb) { return sb.auth.verifyOtp({ email: email, token: tk, type: 'email' }) }).then(function (r) {
         if (r.error) { b.disabled = false; er.textContent = 'Código errado ou vencido. Confira o e-mail mais recente.'; return }

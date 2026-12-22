@@ -203,6 +203,7 @@ const IC = {
   cronograma: I('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 15l2 2 4-4"/>'),
   alunos: I('<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'),
   ebooks: I('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'),
+  avisos: I('<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>'),
   ref: I('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'),
   print: I('<path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>'),
   dl: I('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>'),
@@ -211,8 +212,8 @@ const IC = {
   money: I('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'),
   phone: I('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')
 };
-const TABS = [['visao', 'Visão geral', 'Visão'], ['acessos', 'Acessos', 'Acessos'], ['leads', 'Leads', 'Leads'], ['vendas', 'Cliques e vendas', 'Vendas'], ['cronograma', 'Cronograma de posts', 'Posts'], ['alunos', 'Alunos', 'Alunos'], ['ebooks', 'E-books', 'E-books']];
-const SUBS = { visao: 'Tudo o que aconteceu no período, do primeiro acesso à venda.', acessos: 'Quem chegou ao site, de onde, em que página, país e idioma.', leads: 'Cada pessoa que deixou nome e e-mail.', vendas: 'Cliques nos links de afiliado, vendas aprovadas e comissão.', cronograma: 'Os 30 posts do plano de conteúdo. Marque o status e veja o que cada post gerou.', alunos: 'Contas criadas no site e no app.', ebooks: 'Catálogo, status e desempenho de cada e-book.' };
+const TABS = [['visao', 'Visão geral', 'Visão'], ['acessos', 'Acessos', 'Acessos'], ['leads', 'Leads', 'Leads'], ['vendas', 'Cliques e vendas', 'Vendas'], ['cronograma', 'Cronograma de posts', 'Posts'], ['alunos', 'Alunos', 'Alunos'], ['ebooks', 'E-books', 'E-books'], ['avisos', 'Notificações', 'Avisos']];
+const SUBS = { visao: 'Tudo o que aconteceu no período, do primeiro acesso à venda.', acessos: 'Quem chegou ao site, de onde, em que página, país e idioma.', leads: 'Cada pessoa que deixou nome e e-mail.', vendas: 'Cliques nos links de afiliado, vendas aprovadas e comissão.', cronograma: 'Os 30 posts do plano de conteúdo. Marque o status e veja o que cada post gerou.', alunos: 'Contas criadas no site e no app.', ebooks: 'Catálogo, status e desempenho de cada e-book.', avisos: 'Lembretes automáticos e avisos que você envia para quem ligou as notificações no app.' };
 const TIPOS = {ebook:'E-book', destino:'Destino', programa:'Programa', escola:'Escola', 'lista-espera':'Lista de espera', curso:'Cursos', 'nova-area':'Nova área', newsletter:'Newsletter'};
 const ST = { 'a-fazer': ['A fazer', '#cfc7c9'], gravado: ['Gravado', '#1d5f8f'], agendado: ['Agendado', '#c98b00'], postado: ['Postado', '#1f6b55'] };
 const PAIS = { BR: 'Brasil', CA: 'Canadá', PT: 'Portugal', US: 'Estados Unidos', MX: 'México', CO: 'Colômbia', AR: 'Argentina', CL: 'Chile', PE: 'Peru', ES: 'Espanha', GB: 'Reino Unido', FR: 'França', IN: 'Índia', PH: 'Filipinas', '?': 'Não identificado' };
@@ -287,7 +288,7 @@ function periodoTxt() {
 function render() {
   const nav = TABS.map(([k, v]) => `<button data-tab="${k}" ${tab === k ? 'aria-current="page"' : ''}>${IC[k]}<span>${v}</span></button>`).join('');
   const navm = TABS.map(([k, , s]) => `<button data-tab="${k}" ${tab === k ? 'aria-current="page"' : ''}>${IC[k]}<span>${s}</span></button>`).join('');
-  const per = tab !== 'cronograma' && tab !== 'ebooks' && tab !== 'alunos';
+  const per = tab !== 'cronograma' && tab !== 'ebooks' && tab !== 'alunos' && tab !== 'avisos';
   app.innerHTML = `<div class="shell"><aside class="side"><div class="brand">${LEAF}<div>Canada Prime Job<small>Centro de controle</small></div></div>
    <nav class="nav" aria-label="Seções">${nav}</nav>
    <div class="foot"><div>${esc(me.nome || '')}<br>${esc(me.email)}</div>${deferredInstall ? `<button class="btn" id="inst">${IC.phone} Instalar no celular</button>` : ''}${LIVE ? '<button class="btn" id="out">Sair</button>' : ''}</div></aside>
@@ -302,12 +303,12 @@ function render() {
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; history.replaceState(null, '', '#' + tab); render(); scrollTo(0, 0) }));
   $('.seg')?.addEventListener('click', async e => { const b = e.target.closest('[data-d]'); if (!b) return; if (b.dataset.d === 'x') { $('#range').classList.add('on'); $('#r1').focus(); return } dias = +b.dataset.d; de = ate = null; await load(); render() });
   $('#rok')?.addEventListener('click', async () => { const a = $('#r1').value, b = $('#r2').value; if (!a) return toast('Escolha a data inicial'); de = a; ate = b || null; dias = Math.max(1, Math.round(((b ? new Date(b) : new Date()) - new Date(a)) / 864e5)); await load(); render() });
-  $('#ref').addEventListener('click', async () => { await load(); render(); toast('Dados atualizados') });
+  $('#ref').addEventListener('click', async () => { pushD = null; await load(); render(); toast('Dados atualizados') });
   $('#rel')?.addEventListener('click', relatorio);
   $('#exp')?.addEventListener('click', exportar);
   $('#out')?.addEventListener('click', async () => { await sb.auth.signOut(); location.reload() });
   [$('#inst'), $('#inst2')].forEach(b => b?.addEventListener('click', async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; render() }));
-  ({ visao, acessos: vAcessos, leads: vLeads, vendas: vVendas, cronograma: vCrono, alunos: vAlunos, ebooks: vEbooks })[tab]();
+  ({ visao, acessos: vAcessos, leads: vLeads, vendas: vVendas, cronograma: vCrono, alunos: vAlunos, ebooks: vEbooks, avisos: vAvisos })[tab]();
   requestAnimationFrame(() => document.querySelectorAll('[data-w]').forEach(i => i.style.width = i.dataset.w));
 }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200) }
@@ -516,6 +517,87 @@ function vAlunos() {
   const draw = q => $('#ab').innerHTML = alunos.filter(a => !q || (a.nome + ' ' + a.email).toLowerCase().includes(q)).map(a => `<tr><td><b>${esc(a.nome)}</b></td><td>${esc(a.email)}</td><td><span class="lvl">${esc(a.nivel)}</span></td><td><div style="display:flex;gap:8px;align-items:center"><span style="min-width:34px;font-weight:700">${fmt(a.xp)}</span><span class="xpb"><i style="width:${Math.min(100, a.xp / 400 * 100)}%"></i></span></div></td><td class="nowrap">${dt(a.criado_em)}</td><td class="nowrap">${dt(a.visto_em)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Nenhum aluno ainda.</td></tr>';
   $('#qa').addEventListener('input', e => draw(e.target.value.toLowerCase())); draw('');
   $('#csv2').addEventListener('click', () => csv(alunos, 'alunos-canada-prime-job.csv', ['nome', 'email', 'nivel', 'xp', 'criado_em', 'visto_em']));
+}
+
+/* ---------------- notificações do app ---------------- */
+const CATP = { novidades: 'Novidade de imigração', dinheiro: 'Guardar dinheiro', leitura: 'Ler ou seguir o plano', estudo: 'Fazer um curso' };
+const DESTP = [['#inicio', 'Início do app'], ['#plano', 'Meu plano'], ['#financas', 'Plano financeiro'], ['#ebooks', 'E-books'], ['#cursos', 'Cursos'], ['#escolas', 'Escolas'], ['#diagnostico', 'Diagnóstico'], ['#missoes', 'Missões']];
+const REGRP = { dinheiro: 'Dia de guardar dinheiro', diagnostico: 'Fazer o diagnóstico', continuar: 'Continuar um e-book', proximo: 'Próximo passo do plano', aula: 'Estudar o curso comprado', curso: 'Curso indicado' };
+const STP = { rascunho: 'Rascunho', agendado: 'Agendado', enviando: 'Enviando', enviado: 'Enviado', cancelado: 'Cancelado' };
+let pushD = null, pf = null; // pf = formulário em edição
+const pfNovo = () => ({ id: null, categoria: 'novidades', destino: '#inicio', idioma: '', titulo_pt: '', corpo_pt: '', titulo_en: '', corpo_en: '', titulo_es: '', corpo_es: '', quando: '' });
+const pessoasTxt = n => fmt(n) + (n === 1 ? ' pessoa' : ' pessoas');
+async function pushLoad() {
+  if (!LIVE) { pushD = { pessoas: 48, aparelhos: 57, meus: 1, publico: { 'novidades:todos': 46, 'novidades:pt': 40, 'novidades:en': 2, 'novidades:es': 4, 'dinheiro:todos': 41, 'leitura:todos': 44, 'estudo:todos': 33 }, auto: [{ regra: 'continuar', n: 62, abertos: 21 }, { regra: 'dinheiro', n: 38, abertos: 15 }, { regra: 'curso', n: 20, abertos: 4 }], avisos: pushD?.avisos || [{ id: 'd1', categoria: 'novidades', titulo_pt: 'Programa rural muda em 2027', corpo_pt: 'Veja o que muda para quem quer uma cidade pequena.', destino: '#ebooks', status: 'enviado', enviado_em: new Date(Date.now() - 3 * 864e5).toISOString(), n: 44, abertos: 19 }] }; return true }
+  const { data, error } = await sb.rpc('admin_push');
+  if (error) { toast('Erro ao carregar as notificações: ' + error.message); return false }
+  pushD = data; return true;
+}
+async function pushFn(body) {
+  const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(C.supabaseUrl.replace(/\/$/, '') + '/functions/v1/push', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + session.access_token }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erro || 'erro ' + r.status); return j;
+}
+async function vAvisos() {
+  pf = pf || pfNovo();
+  if (!pushD) { $('#view').innerHTML = '<section class="card"><p class="sub">Carregando…</p></section>'; if (!await pushLoad() || tab !== 'avisos') return }
+  const P = pushD, au = P.auto || [], soma = au.reduce((s, x) => s + x.n, 0), ab = au.reduce((s, x) => s + x.abertos, 0);
+  const inp = (k, l, max, ph) => `<label>${l}<input data-pf="${k}" maxlength="${max}" value="${esc(pf[k])}" placeholder="${esc(ph || '')}"></label>`;
+  const txt = (k, l, ph) => `<label>${l}<textarea data-pf="${k}" maxlength="240" rows="3" placeholder="${esc(ph || '')}" style="border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical">${esc(pf[k])}</textarea></label>`;
+  $('#view').innerHTML = `<div class="kpis k3">
+    <div class="kpi"><small>Pessoas com avisos ligados</small><b>${fmt(P.pessoas)}</b></div>
+    <div class="kpi"><small>Lembretes automáticos em 30 dias</small><b>${fmt(soma)}</b></div>
+    <div class="kpi"><small>Abriram o lembrete</small><b>${pct(ab, soma)}</b></div></div>
+   <div class="grid">
+   <section class="card c7"><h3>${pf.id ? 'Editar aviso' : 'Escrever um aviso'}</h3><p class="sub">Só recebe quem ligou os avisos e aceitou este assunto.</p>
+    <div style="display:grid;gap:14px">
+     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+      <label style="min-width:0">Assunto<select style="width:100%;min-width:0" data-pf="categoria">${Object.entries(CATP).map(([k, v]) => `<option value="${k}" ${pf.categoria === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label style="min-width:0">Ao tocar, abre<select style="width:100%;min-width:0" data-pf="destino">${DESTP.concat(ebooks.filter(e => e.status === 'disponivel').map(e => ['#ebook/' + e.id, 'E-book: ' + e.titulo])).map(([k, v]) => `<option value="${esc(k)}" ${pf.destino === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+      <label style="min-width:0">Quem recebe<select style="width:100%;min-width:0" data-pf="idioma">${[['', 'Todos os idiomas'], ['pt', 'Só português'], ['en', 'Só inglês'], ['es', 'Só espanhol']].map(([k, v]) => `<option value="${k}" ${(pf.idioma || '') === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
+     ${inp('titulo_pt', 'Título', 80, 'Ex.: Novo sorteio para enfermeiros')}${txt('corpo_pt', 'Mensagem', 'Ex.: Saiu hoje. Abra o app e veja se você se encaixa.')}
+     <details ${pf.titulo_en || pf.titulo_es ? 'open' : ''}><summary style="cursor:pointer;font-weight:600;font-size:14px">Inglês e espanhol (opcional)</summary><p class="sub" style="margin:8px 0">Sem tradução, a pessoa recebe em português.</p><div style="display:grid;gap:12px">${inp('titulo_en', 'Título em inglês', 80)}${txt('corpo_en', 'Mensagem em inglês')}${inp('titulo_es', 'Título em espanhol', 80)}${txt('corpo_es', 'Mensagem em espanhol')}</div></details>
+     <label>Agendar para (opcional, no seu horário)<input type="datetime-local" data-pf="quando" value="${esc(pf.quando)}"></label>
+     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="pEnv"></button><button class="btn out" id="pTst" ${P.meus ? '' : 'disabled'}>Testar no meu celular</button><button class="btn out" id="pSal">Salvar rascunho</button>${pf.id ? '<button class="btn out" id="pNov">Novo aviso</button>' : ''}</div>
+     ${P.meus ? '' : '<p class="sub">Para testar, entre no app com este mesmo e-mail e ligue os avisos no Perfil.</p>'}
+     <p class="msg" id="pMsg" role="status"></p></div></section>
+   <section class="card c5"><h3>Como aparece</h3><p class="sub">No celular, pode cortar textos longos.</p><div id="pPre"></div>
+    <h3 style="margin-top:26px">Lembretes automáticos</h3><p class="sub">Últimos 30 dias. No máximo um a cada 2 dias por pessoa.</p>${au.length ? hbars(au.map(x => ({ nome: REGRP[x.regra] || x.regra, n: x.n, extra: pct(x.abertos, x.n) + ' abriram' })), 'n', 'nome', 'envios') : '<p class="sub">Nenhum enviado ainda.</p>'}</section>
+   <section class="card c12"><h3>Avisos</h3>${(P.avisos || []).length ? `<div class="tw" style="margin-top:12px"><table><thead><tr><th>Aviso</th><th>Assunto</th><th>Situação</th><th>Receberam</th><th>Abriram</th><th></th></tr></thead><tbody>${P.avisos.map(a => `<tr><td><b>${esc(a.titulo_pt)}</b><br><small style="color:var(--mute)">${esc(a.corpo_pt)}</small></td><td>${CATP[a.categoria] || ''}</td><td class="nowrap">${STP[a.status]}${a.status === 'agendado' ? '<br><small>' + dt(a.agendado_para) + '</small>' : a.enviado_em ? '<br><small>' + dt(a.enviado_em) + '</small>' : ''}</td><td>${a.status === 'enviado' ? fmt(a.n) : '–'}</td><td>${a.status === 'enviado' ? pct(a.abertos, a.n) : '–'}</td><td class="nowrap">${a.status === 'rascunho' ? `<button class="btn out sm" data-ped="${esc(a.id)}">Editar</button>` : a.status === 'agendado' ? `<button class="btn out sm" data-pca="${esc(a.id)}">Cancelar envio</button>` : `<button class="btn out sm" data-pcp="${esc(a.id)}">Copiar</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Nenhum aviso ainda.</p>'}</section></div>`;
+  const msg = (t, err) => { const m = $('#pMsg'); if (m) { m.className = 'msg ' + (err ? 'err' : 'ok'); m.textContent = t } };
+  const alvo = () => P.publico[pf.categoria + ':' + (pf.idioma || 'todos')] || 0;
+  const pre = () => { $('#pPre').innerHTML = `<div style="background:#e9e3e4;border-radius:18px;padding:14px;display:flex;gap:12px"><img src="../app/icons/icon-192.png" alt="" width="38" height="38" style="border-radius:9px;flex:none"><div style="min-width:0;overflow-wrap:anywhere"><b>${esc(pf.titulo_pt || 'Título do aviso')}</b><div style="font-size:14px">${esc(pf.corpo_pt || 'A mensagem aparece aqui.')}</div></div></div>`;
+    $('#pEnv').textContent = (pf.quando ? 'Agendar para ' : 'Enviar para ') + pessoasTxt(alvo()); $('#pEnv').disabled = !pf.quando && !alvo() };
+  pre();
+  const guardar = async extra => {
+    if (!pf.titulo_pt.trim() || !pf.corpo_pt.trim()) throw new Error('Escreva o título e a mensagem.');
+    for (const l of ['en', 'es']) if (!pf['titulo_' + l].trim() !== !pf['corpo_' + l].trim()) throw new Error('Preencha título e mensagem em ' + (l === 'en' ? 'inglês' : 'espanhol') + ', ou deixe os dois vazios.');
+    const o = { categoria: pf.categoria, destino: pf.destino, idioma: pf.idioma || null, status: 'rascunho', agendado_para: null, ...extra };
+    for (const k of ['titulo_pt', 'corpo_pt', 'titulo_en', 'corpo_en', 'titulo_es', 'corpo_es']) o[k] = pf[k].trim() || null;
+    if (!LIVE) { const a = pushD.avisos.find(x => x.id === pf.id); if (a) Object.assign(a, o); else pushD.avisos.unshift({ ...o, id: pf.id = 'd' + Date.now(), n: 0, abertos: 0 }); return pf.id }
+    // só altera rascunho: um aviso que já saiu ou está agendado não muda por aqui
+    const { data, error } = pf.id ? await sb.from('push_avisos').update(o).eq('id', pf.id).eq('status', 'rascunho').select('id') : await sb.from('push_avisos').insert(o).select('id');
+    if (error) throw new Error(error.message); if (!data.length) throw new Error('Este aviso não é mais um rascunho. Atualize a página.');
+    return pf.id = data[0].id;
+  };
+  const acao = async f => { const bs = ['#pEnv', '#pTst', '#pSal'].map(s => $(s)); bs.forEach(b => b.disabled = true); msg('Um momento…');
+    try { await f() } catch (e) { msg(e.message, true) } finally { if (bs[0].isConnected) { bs.forEach(b => b.disabled = false); $('#pTst').disabled = !P.meus; pre() } } };
+  const recarrega = async t => { if (LIVE) await pushLoad(); if (tab === 'avisos') await vAvisos(); toast(t) };
+  $('#view').oninput = $('#view').onchange = e => { const k = e.target.dataset.pf; if (k) { pf[k] = e.target.value; pre() } };
+  $('#pSal').onclick = () => acao(async () => { await guardar(); await recarrega('Rascunho salvo') });
+  $('#pTst').onclick = () => acao(async () => { const id = await guardar(); const r = LIVE ? await pushFn({ acao: 'teste', id }) : { aparelhos: 1 }; msg(r.aparelhos ? 'Teste enviado só para você. Olhe o seu celular.' : 'O teste não chegou a nenhum aparelho seu. Ligue os avisos no app de novo.', !r.aparelhos) });
+  $('#pEnv').onclick = () => { const q = pf.quando ? new Date(pf.quando) : null;
+    if (q && !(q > new Date())) return msg('Escolha uma data no futuro.', true);
+    if (!pf.titulo_pt.trim() || !pf.corpo_pt.trim()) return msg('Escreva o título e a mensagem.', true);
+    if (!confirm(q ? `Agendar este aviso para ${dt(q)}?\n\n${pf.titulo_pt}` : `Enviar agora para ${pessoasTxt(alvo())}? Não dá para desfazer.\n\n${pf.titulo_pt}`)) return;
+    acao(async () => { const id = await guardar(q ? { status: 'agendado', agendado_para: q.toISOString() } : {});
+      let n = 0; if (!q) { if (LIVE) n = (await pushFn({ acao: 'enviar', id })).pessoas; else Object.assign(pushD.avisos.find(x => x.id === id), { status: 'enviado', enviado_em: new Date().toISOString(), n: n = alvo() }) }
+      pf = null; await recarrega(q ? 'Aviso agendado' : 'Enviado para ' + pessoasTxt(n)) }) };
+  if ($('#pNov')) $('#pNov').onclick = () => { pf = null; vAvisos() };
+  $('#view').onclick = async e => { const b = e.target.closest('[data-ped],[data-pcp],[data-pca]'); if (!b) return;
+    const id = b.dataset.ped || b.dataset.pcp || b.dataset.pca, a = P.avisos.find(x => x.id === id);
+    if (b.dataset.pca) { if (LIVE) { const { data, error } = await sb.from('push_avisos').update({ status: 'cancelado' }).eq('id', id).eq('status', 'agendado').select('id'); if (error || !data.length) return toast('Não deu para cancelar: o envio já começou.') } else a.status = 'cancelado'; return recarrega('Envio cancelado') }
+    pf = pfNovo(); for (const k in pf) if (a[k]) pf[k] = a[k]; pf.id = b.dataset.ped ? id : null; vAvisos(); scrollTo(0, 0) };
 }
 
 /* ---------------- e-books ---------------- */

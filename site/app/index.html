@@ -482,6 +482,12 @@ body.imm main{padding-bottom:30px}
 .ish .warn{background:rgba(255,194,26,.1);border:1px solid rgba(255,194,26,.35);border-radius:14px;padding:12px;font-size:13.5px;text-align:left;margin-bottom:14px}
 .ish .arrow{position:fixed;left:50%;bottom:calc(var(--sb) + 6px);transform:translateX(-50%);font-size:30px;animation:bob 1.2s infinite;z-index:80;pointer-events:none}
 @keyframes bob{50%{transform:translate(-50%,8px)}}
+.dx-sub{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.dx-sub .lnk,.dx-top .lnk{font-size:13px;color:#a8a8a8}
+.dx-clock{font-size:52px;margin:18px 0 6px}
+.dx-phl{display:grid;gap:8px;margin:18px 0;text-align:left}
+.dx-phl div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#141414;border:1px solid #262626}
+.dx-phl span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#222;font-size:17px}
 </style>
 </head>
 <body>
@@ -643,7 +649,6 @@ const DX=[
  {f:0,k:'quando',q:'Quando você quer estar no Canadá?',o:['Em até 12 meses','Em 1 a 2 anos','Mais de 2 anos','Já estou no Canadá']},
  {f:1,k:'q1',q:1},{f:1,k:'q2',q:2},
  {f:2,k:'q3',q:3},{f:2,k:'q4',q:4},
- {f:2,k:'profissao',q:'Qual é a sua profissão hoje?',t:'text',ph:'Ex.: enfermeira, advogado, eletricista'},
  {f:2,k:'q5',q:5},{f:2,k:'q8',q:8},
  {f:3,k:'destino',q:'Qual cidade você mais quer no Canadá?',o:CITIES.concat(['Cidade pequena (programa rural)','Ainda não sei'])},
  {f:3,k:'contato',q:'Você tem amigos ou parentes morando no Canadá?',o:['Não conheço ninguém','Sim, amigos','Sim, parentes','Sim, amigos e parentes']},
@@ -660,13 +665,13 @@ function dxAns(){const w=dxW(),nw=!!w._new,p=nw?{}:perfil(),qz=nw?[]:store.get('
 const dxSteps=()=>{const a=dxAns();return DX.filter(s=>!s.when||s.when(a))};
 const dxDone=()=>{const a=dxAns();return !dxW()._new&&dxSteps().every(s=>a[s.k]!=null&&a[s.k]!=='')&&store.get('cpj-quiz',[]).length>=Q.length};
 const dxMissing=()=>{const a=dxAns();return dxSteps().filter(s=>a[s.k]==null||a[s.k]==='').length};
-let dxi=-1;
+let dxi=-1,dxIntro=false;
 function dxStart(){const a=dxAns(),S=dxSteps();dxi=S.findIndex(s=>a[s.k]==null||a[s.k]==='');if(dxi<0)dxi=0}
 function dxSave(k,v){const w=dxW();w[k]=/^q\d$/.test(k)?+v:v;store.set('cpj-dxw',w)}
 PF.find(f=>f[0]==='destino')[3]=['Ainda não sei',...CITIES,'Cidade pequena (programa rural)','Outra'];
 function dxFinish(){const a=dxAns(),qz=[];Q.forEach((_,i)=>qz[i]=a['q'+i]!=null?+a['q'+i]:0);store.set('cpj-quiz',qz);
  const p=perfil(),ING=['Básico','Intermediário','Avançado','Fluente'],FR=['Nenhum','Básico','Intermediário ou mais'];
- DX.forEach(s=>{if(typeof s.q!=='number'&&a[s.k])p[s.k]=String(a[s.k]).slice(0,120)});p.ingles=ING[qz[1]]||p.ingles;p.frances=FR[qz[2]]||p.frances;p.dxv=2;
+ DX.forEach(s=>{if(typeof s.q!=='number'&&a[s.k])p[s.k]=String(a[s.k]).slice(0,120)});if(!p.profissao&&Q[4].o[qz[4]]&&qz[4]<Q[4].o.length-1)p.profissao=Q[4].o[qz[4]][0];p.ingles=ING[qz[1]]||p.ingles;p.frances=FR[qz[2]]||p.frances;p.dxv=2;
  store.set('cpj-perfil',p);
  const c=Object.assign({},CDEF,store.get('cpj-calc',{}));c['c-fam']={'Só eu':1,'Com cônjuge':2,'Com cônjuge e filhos':4,'Com filhos':3}[p.familia]||c['c-fam'];
  DX.forEach(s=>{if(s.ck&&a[s.k]){const i=s.o.indexOf(a[s.k]);if(i>=0)c[s.ck]=s.cv[i]}});store.set('cpj-calc',c);
@@ -675,12 +680,19 @@ function dxFinish(){const a=dxAns(),qz=[];Q.forEach((_,i)=>qz[i]=a['q'+i]!=null?
  return g}
 V.diagnostico=arg=>{if(arg==='novo'){store.set('cpj-dxw',{_new:1});dxi=0;history.replaceState(null,'','#diagnostico')}
  if(dxDone()&&dxi<0){document.body.classList.remove('imm');return dxResult()}
- if(dxi<0)dxStart();const S=dxSteps();if(dxi>=S.length)dxi=S.length-1;const s=S[dxi],a=dxAns(),ph=DXP[s.f];
+ if(dxi<0){dxStart();const a0=dxAns();dxIntro=!Object.keys(a0).length||!!dxW()._new&&Object.keys(dxW()).length<2}
+ if(dxIntro){document.body.classList.add('imm');const n=dxSteps().length;return `<div class="dx"><div class="dx-top"><span style="flex:1"></span><button class="lnk" data-dxexit>Pular, faço depois</button></div>
+ <div class="dx-card dx-intro" style="text-align:center;animation:${RM?'none':'dxin .45s var(--ease)'}"><div class="dx-clock">⏱️</div><span class="tag gold">Leva só 3 minutos</span><h1 style="margin-top:12px">Vamos montar o seu plano para o Canadá</h1><p class="small" style="font-size:15px">${n} perguntas rápidas, todas de tocar na resposta. Nada para digitar.</p>
+ <div class="dx-phl">${DXP.map((x,i)=>`<div><span>${x[1]}</span><b>${esc(x[0])}</b></div>`).join('')}</div>
+ <p class="small">No fim você ganha até <b style="color:var(--gold)">+${120+50+20} XP</b> e um plano passo a passo: o que fazer, o que estudar e por onde começar.</p></div>
+ <div class="dx-foot" style="flex-direction:column;gap:10px"><button class="btn b-red full" data-dxstart>Começar · 3 min →</button><button class="lnk" data-dxexit>Agora não, quero ver o app</button></div></div>`}
+ const S=dxSteps();if(dxi>=S.length)dxi=S.length-1;const s=S[dxi],a=dxAns(),ph=DXP[s.f];
  document.body.classList.add('imm');
  const q=typeof s.q==='number'?Q[s.q].q:s.q,opts=typeof s.q==='number'?Q[s.q].o.map(o=>o[0]):s.o,cur=a[s.k];
  const earned=Math.min(120,S.filter((x,i)=>i<dxi).length*dxXP);
  return `<div class="dx">
  <div class="dx-top"><button class="dx-x" data-dxexit aria-label="Sair do diagnóstico">×</button><div class="dx-bar"><i style="width:${dxi/S.length*100}%"></i></div><span class="dx-xp">⚡ ${earned}</span></div>
+ <div class="dx-sub"><span class="small">${(m=>m<1?'⏱️ Menos de 1 min para terminar':`⏱️ Cerca de ${m} min para terminar`)(Math.ceil((S.length-dxi)*10/60))}</span><button class="lnk" data-dxexit>Pular, faço depois</button></div>
  <div class="dx-ph">${DXP.map((p,i)=>`<span class="${i<s.f?'ok':i===s.f?'on':''}">${p[1]}</span>`).join('<i></i>')}</div>
  <div class="dx-card" style="animation:${RM?'none':'dxin .45s var(--ease)'}"><span class="tag gold">${ph[1]} Fase ${s.f+1} de ${DXP.length} · ${esc(ph[0])}</span>
  <h1>${esc(q)}</h1>
@@ -806,7 +818,7 @@ const storyIds=()=>{const ids=Object.keys(EB);return ids.filter(id=>!evSeen(id))
 const ebCard=id=>{const n=nRead(id),E=EB[id];return `<button class="ebc" data-story="${id}">${cvr(id)}<b>${esc(E.t)}</b><div class="bar"><i style="width:${n/E.CH.length*100}%"></i></div></button>`};
 const crCard=c=>`<button class="crc" data-href="#curso/${encodeURIComponent(c.id)}"><div class="im" style="background-image:url(${IMG}${c.img}.jpg);background-position:${c.pos||'center'}"><span class="tag">${esc(c.area||'')}</span>${owned(c.id)?'<span class="xp" style="background:var(--green);color:#fff">✓</span>':c.ty==='Nosso curso'?'':`<span class="xp">+${BUYXP} XP</span>`}</div><div class="bd"><b>${esc(c.t)}</b><div class="row"><span>${stars(c)||'<span class="small">'+esc(c.fm||'')+'</span>'}</span><b style="min-height:0;font-size:14px">${esc(c.price||'')}</b></div></div></button>`;
 function nextCard(){const leaf='<svg class="leafbg" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.6 3.6 3-1.2-.8 4.4 2.8-1.6.4 2.6 2.6-.4-1.4 3 1.4.8-4.6 3.4.6 2.2-4.4-.8L12 22l-.6-4-4.4.8.6-2.2L3 13.2l1.4-.8-1.4-3 2.6.4.4-2.6 2.8 1.6-.8-4.4 3 1.2z"/></svg>';
- if(!store.get('cpj-quiz',[]).length||dxW()._new)return `<a class="nextc" href="#diagnostico">${leaf}<span class="tag gold">⚡ Até +${120+50+20} XP</span><h2>Monte o seu plano para o Canadá</h2><p>Responda ${DX.length} perguntas rápidas sobre você, seu destino e seu dinheiro. O app diz o que fazer, o que estudar e por onde começar.</p><div class="phs">${DXP.map(p=>`<span>${p[1]}</span>`).join('')}</div><span class="btn b-gold sm">Começar agora · 3 min →</span></a>`;
+ if(!store.get('cpj-quiz',[]).length||dxW()._new)return `<a class="nextc" href="#diagnostico">${leaf}<span class="tag gold">⚡ Até +${120+50+20} XP</span><h2>Monte o seu plano para o Canadá</h2><p>Responda ${DX.length} perguntas rápidas sobre você, seu destino e seu dinheiro. Leva só 3 minutos e é tudo de tocar. O app diz o que fazer, o que estudar e por onde começar.</p><div class="phs">${DXP.map(p=>`<span>${p[1]}</span>`).join('')}</div><span class="btn b-gold sm">Começar agora · 3 min →</span></a>`;
  const m=dxMissing();if(m)return `<a class="nextc" href="#diagnostico">${leaf}<span class="tag gold">Novo</span><h2>Atualize o seu plano</h2><p>Temos ${m} perguntas novas sobre destino, contatos e dinheiro. Com elas o seu plano fica sob medida.</p><span class="btn b-gold sm">Responder agora →</span></a>`;
  const P=buildPlan(),i=P.findIndex(x=>!x.ok),dn=P.filter(x=>x.ok).length;if(i<0)return `<a class="nextc" href="#plano">${leaf}<span class="tag gold">★ Plano completo</span><h2>Você fez todos os passos</h2><p>Reveja o seu plano ou refaça o diagnóstico se algo mudou.</p></a>`;
  const x=P[i],href=x.kind==='eb'?'#ebook/'+x.eb:x.kind==='cr'?'#curso/'+encodeURIComponent(x.cr):x.href;
@@ -972,7 +984,8 @@ document.addEventListener('click',e=>{const t=e.target;
  const sch=t.closest('[data-school]');if(sch){schoolSheet(sch.dataset.school,sch.dataset.city);return}
  const dxo=t.closest('[data-dxo]');if(dxo){const S=dxSteps(),s=S[dxi];dxSave(s.k,dxo.dataset.dxo);dxNext();return}
  if(t.closest('[data-dxback]')){dxi=Math.max(0,dxi-1);render();return}
- if(t.closest('[data-dxexit]')){dxi=-1;location.hash='#inicio';return}
+ if(t.closest('[data-dxstart]')){dxIntro=false;dxi=0;dxStart();render();return}
+ if(t.closest('[data-dxexit]')){dxi=-1;dxIntro=false;try{sessionStorage.setItem('cpj-dxa','1')}catch(_){}location.hash='#inicio';setTimeout(()=>toast(Object.keys(dxW()).length?'Tudo bem! Suas respostas ficaram salvas. Continue quando quiser.':'Tudo bem! O diagnóstico fica no Início quando você quiser.'),200);return}
  const ft=t.closest('[data-fit]');if(ft){const id=ft.dataset.fit,first=setFit(id,+ft.dataset.fv);const b=ft.closest('.fitbox');if(b)b.outerHTML=fitBox(id);if(first)toast(`Plano ajustado · +${FITXP} XP`);return}
  const pe=t.closest('[data-go="perfil-edit"]');if(pe){profileSheet();return}
  const os=t.closest('[data-os]');if(os){osTab=os.dataset.os;render();setTimeout(()=>$('inst')&&$('inst').scrollIntoView({block:'center'}),30);return}

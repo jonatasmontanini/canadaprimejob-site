@@ -37,6 +37,7 @@
   var sbP = import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(function (m) {
     return m.createClient(C.supabaseUrl, C.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
   });
+  window.CPJ.sb = sbP; // usado por app/avisos.js (notificações)
   var session = null, profile = null;
 
   function track(nome, props) {
@@ -216,7 +217,28 @@
     var f = document.getElementById('lform'); if (!f) return;
     var m = document.getElementById('cpjx-lmsg');
     if (!m) { m = document.createElement('p'); m.id = 'cpjx-lmsg'; m.setAttribute('role', 'status'); m.style.cssText = 'margin:12px 0 0;font-weight:600'; f.after(m) }
-    m.style.color = ok ? '#1f6b55' : '#d0102f'; m.textContent = txt;
+    var esc = /\/app\//.test(location.pathname); m.style.color = ok ? (esc ? '#5fd3a5' : '#1f6b55') : (esc ? '#ff8f9f' : '#d0102f'); m.textContent = txt;
+  }
+  // Entrar com o código do e-mail: no iPhone o link abre no Safari, então o app instalado só entra pelo código
+  function codigoForm(email) {
+    var m = document.getElementById('cpjx-lmsg'), f = document.getElementById('cpjx-cod'); if (!m) return;
+    if (f) f.remove();
+    f = document.createElement('form'); f.id = 'cpjx-cod'; f.style.cssText = 'margin:14px 0 0;display:grid;gap:8px';
+    var l = document.createElement('label'); l.htmlFor = 'cpjx-cod-i'; l.textContent = 'Está no app instalado? Digite o código que veio no e-mail:'; l.style.cssText = 'font-size:14px;font-weight:600';
+    var i = document.createElement('input'); i.id = 'cpjx-cod-i'; i.inputMode = 'numeric'; i.autocomplete = 'one-time-code'; i.maxLength = 12; i.required = true; i.placeholder = '000000'; i.style.cssText = 'min-height:48px;font-size:20px;letter-spacing:.2em;text-align:center';
+    var b = document.createElement('button'); b.type = 'submit'; b.className = 'btn b-red full'; b.textContent = 'Entrar com o código';
+    var er = document.createElement('p'); er.setAttribute('role', 'alert'); er.style.cssText = 'margin:0;font-size:14px;font-weight:600;color:' + (/\/app\//.test(location.pathname) ? '#ff8f9f' : '#d0102f');
+    f.append(l, i, b, er); m.after(f);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var tk = i.value.replace(/\D/g, ''); er.textContent = '';
+      if (tk.length < 6) { er.textContent = 'Digite o código completo.'; return }
+      b.disabled = true;
+      sbP.then(function (sb) { return sb.auth.verifyOtp({ email: email, token: tk, type: 'email' }) }).then(function (r) {
+        if (r.error) { b.disabled = false; er.textContent = 'Código errado ou vencido. Confira o e-mail mais recente.'; return }
+        if (/\/app\//.test(location.pathname)) location.reload(); else location.href = redirect();
+      }).catch(function () { b.disabled = false; er.textContent = 'Sem conexão. Tente de novo.' });
+    });
   }
   window.addEventListener('submit', function (e) {
     var f = e.target;
@@ -228,7 +250,7 @@
         .then(function (r) {
           btn.disabled = false;
           if (r.error) loginMsg('Não deu certo: ' + r.error.message + '. Tente de novo em 1 minuto.', false);
-          else loginMsg('Pronto! Enviamos um link de acesso para ' + email + '. Abra o e-mail neste aparelho e toque no link.', true);
+          else { loginMsg('Pronto! Enviamos um link de acesso para ' + email + '. Abra o e-mail neste aparelho e toque no link.', true); codigoForm(email) }
         });
     }
   }, true);

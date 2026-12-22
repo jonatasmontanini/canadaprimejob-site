@@ -488,6 +488,53 @@ body.imm main{padding-bottom:30px}
 .dx-phl{display:grid;gap:8px;margin:18px 0;text-align:left}
 .dx-phl div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#141414;border:1px solid #262626}
 .dx-phl span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#222;font-size:17px}
+/* v3: painel do plano (menos Instagram, mais app de acompanhamento) */
+.tabbar a{font-size:10.5px!important;gap:3px!important;padding:6px 0 4px!important;color:#8a8a8a}
+.tabbar a span:not(.tav):not(.dot){line-height:1}
+.tabbar svg{width:23px;height:23px}
+.tabbar a[aria-current=page]{color:#fff}
+.tabbar a[aria-current=page] svg{fill:none!important;stroke:var(--red2)!important}
+.tabbar a[aria-current=page]::after{content:"";position:absolute;top:-6px;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--red2)}
+.tabbar .tav{width:24px;height:24px;border-radius:8px;font-size:11px}
+.tabbar a[aria-current=page] .tav{border-color:var(--red2)}
+.tabbar .dot{top:2px}
+.hi{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:6px}
+.hi h1{font-size:25px;margin:2px 0 0}
+.dest{flex:none;font-size:12px;font-weight:700;color:#fff;text-decoration:none;padding:7px 10px;border-radius:10px;background:#1a1a1a;border:1px solid #2c2c2c}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis.k4{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.kpi{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:#121212;border:1px solid #242424;text-decoration:none;color:#fff;min-width:0}
+.k4 .kpi{padding:12px 6px;text-align:center;align-items:center}
+.kpi .kh{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#a8a8a8}
+.kpi .kh i{font-style:normal}
+.kpi b{font:900 22px var(--h);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.k4 .kpi b{font-size:18px}
+.kpi .ks{font-size:12px;color:#a8a8a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kpi .kb{height:5px;border-radius:5px;background:#262626;overflow:hidden;margin-top:4px}
+.kpi .kb i{display:block;height:100%;border-radius:5px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:16px;background:#121212;border:1px solid #242424;text-decoration:none;color:#fff;min-width:0}
+.tile .ti{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:4px}
+.tile .ti svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile .ti.em{background:#1f1f1f;font-size:20px}
+.tile b{font-size:13.5px}
+.tile small{font-size:11.5px;color:#a8a8a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile.sm{align-items:center;text-align:center;padding:12px 6px}
+.vst{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.vst::-webkit-scrollbar{display:none}
+.vs{flex:none;width:108px;height:150px;border-radius:16px;border:2px solid var(--red2);background:#222 center/cover;display:flex;align-items:flex-end;padding:9px;text-align:left;color:#fff;font:700 12px/1.25 var(--f);cursor:pointer}
+.vs.seen{border-color:#2c2c2c;opacity:.8}
+.pfc{padding:16px;border-radius:20px;background:linear-gradient(140deg,#2a0610,#121212 65%);border:1px solid #3a1019;margin-top:8px}
+.pfr{display:flex;align-items:center;gap:14px}
+.pfa{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(140deg,var(--red),#5c0714);font:900 28px var(--h)}
+.pfc h1{font-size:22px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfe{flex:none;border:1px solid #3a3a3a;background:#1a1a1a;color:#fff;border-radius:10px;padding:8px 12px;font:700 13px var(--f);cursor:pointer}
+.pfl{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.pfb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ptabs{border-top:0!important;gap:6px;margin-top:18px!important;background:#121212;border-radius:14px;padding:4px}
+.ptabs button{display:flex!important;align-items:center;justify-content:center;gap:6px;border:0!important;border-radius:10px;font:700 13px var(--f);margin:0!important;padding:9px 0!important}
+.ptabs button svg{width:17px!important;height:17px!important}
+.ptabs button[aria-pressed=true]{background:#262626;color:#fff}
 </style>
 </head>
 <body>
@@ -503,11 +550,11 @@ body.imm main{padding-bottom:30px}
 </div>
 
 <nav class="tabbar" aria-label="Seções do app">
- <a href="#inicio" data-tab="inicio" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1z"/></svg></a>
- <a href="#ebooks" data-tab="ebooks" aria-label="E-books"><svg viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 015.5 3H18a2 2 0 012 2v16H6.5A2.5 2.5 0 014 18.5z"/><path class="hole" d="M8 8h8M8 12h5"/></svg></a>
- <a href="#cursos" data-tab="cursos" aria-label="Explorar cursos"><svg viewBox="0 0 24 24"><circle class="nofill" cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
- <a href="#missoes" data-tab="missoes" aria-label="Missões"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span class="dot" id="mdot" hidden></span></a>
- <a href="#perfil" data-tab="perfil" aria-label="Perfil"><span class="tav" id="tav">?</span></a>
+ <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1z"/></svg><span>Início</span></a>
+ <a href="#plano" data-tab="plano"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Meu plano</span><span class="dot" id="mdot" hidden></span></a>
+ <a href="#ebooks" data-tab="ebooks"><svg viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 015.5 3H18a2 2 0 012 2v16H6.5A2.5 2.5 0 014 18.5z"/><path d="M8 8h8M8 12h5"/></svg><span>E-books</span></a>
+ <a href="#cursos" data-tab="cursos"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></svg><span>Cursos</span></a>
+ <a href="#perfil" data-tab="perfil"><span class="tav" id="tav">?</span><span>Perfil</span></a>
 </nav>
 
 <!-- cadastro simples: nome + e-mail. Os ids lform/li-nome/li-email são os mesmos do site, para o login real (js/cpj-backend.js) funcionar aqui também -->
@@ -593,7 +640,7 @@ function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());con
 function levelUp(L){const d=document.createElement('div');d.className='lvup';d.innerHTML=`<div class="in"><div style="width:64px;margin:0 auto">${LEAF}</div><small style="font-weight:700;letter-spacing:.1em">NOVO NÍVEL</small><b>${esc(L.name)}</b><p style="color:rgba(255,255,255,.85)">${L.xp} XP. ${L.nx?'Faltam '+(L.nx[0]-L.xp)+' para '+esc(L.nx[1])+'.':'Você chegou ao topo.'}</p><button class="btn b-gold full" type="button">Continuar</button></div>`;document.body.append(d);confetti(d.querySelector('b'));d.addEventListener('click',e=>{if(e.target===d||e.target.closest('button'))d.remove()})}
 
 /* ---------- topo ---------- */
-function hdr(){const u=user(),L=lvlInfo();$('a-xp').textContent=L.xp+' XP';$('a-lvl').textContent=L.name;$('streak').textContent=store.get('cpj-streak',{n:1}).n;$('avbtn').textContent=u?(u.nome||'?')[0].toUpperCase():'?';const tv=$('tav');if(tv)tv.textContent=u?(u.nome||'?')[0].toUpperCase():'?';const md=$('mdot');if(md)md.hidden=!MS.some(m=>!done[m.id])}
+function hdr(){const u=user(),L=lvlInfo();$('a-xp').textContent=L.xp+' XP';$('a-lvl').textContent=L.name;$('streak').textContent=store.get('cpj-streak',{n:1}).n;$('avbtn').textContent=u?(u.nome||'?')[0].toUpperCase():'?';const tv=$('tav');if(tv)tv.textContent=u?(u.nome||'?')[0].toUpperCase():'?';const md=$('mdot');if(md)md.hidden=!(typeof dxDone==='function'&&!dxDone())}
 $('avbtn').onclick=()=>go('perfil');$('xpchip').onclick=()=>go('missoes');
 
 /* ---------- capa ---------- */
@@ -824,19 +871,28 @@ function nextCard(){const leaf='<svg class="leafbg" viewBox="0 0 24 24" fill="#f
  const x=P[i],href=x.kind==='eb'?'#ebook/'+x.eb:x.kind==='cr'?'#curso/'+encodeURIComponent(x.cr):x.href;
  return `<div class="nextc">${leaf}<span class="tag gold">Seu próximo passo · ${i+1} de ${P.length}</span><h2>${esc(x.t)}</h2><p>${esc(x.why||'')}</p><div class="bar" style="background:rgba(0,0,0,.3);margin-bottom:14px"><i style="width:${dn/P.length*100}%;background:var(--gold)"></i></div><div style="display:flex;gap:8px"><a class="btn b-gold sm" href="${href}">${x.kind==='eb'?'Ler agora':'Fazer agora'} →</a><a class="btn b-out sm" href="#plano" style="border-color:rgba(255,255,255,.5);color:#fff">Meu plano</a></div></div>`}
 V.inicio=()=>{const u=user()||{nome:''},L=lvlInfo(),n=nRead(curEb),E=EB[curEb],pf=pfDone(),quiz=store.get('cpj-quiz',[]),next=MS.filter(x=>!done[x.id]).slice(0,3),rec=recommend();
- const ini=esc((u.nome||'?')[0].toUpperCase());
- const tools=[dxDone()?['#plano','Meu plano',TI.dg,'#e2163a',false]:['#diagnostico','Diagnóstico',TI.dg,'#e2163a',false],['#escolas','Escolas',TI.sc,'#1d5f8f',!!done.dest],['#financas','Finanças',TI.fi,'#1f6b55',!!done.meta],['#novaarea','Nova área',TI.na,'#6b46c1',!!done.area]];
+ const pp=perfil(),P=dxDone()?buildPlan():null,pd=P?P.filter(x=>x.ok).length:0,F=fin(),sc=quiz.length>=Q.length?score():null,NM={idi:'Idioma',pro:'Profissão',exp:'Experiência',net:'Networking'},low=sc?Object.keys(sc).sort((a,b)=>sc[a]-sc[b])[0]:null,NE=Object.keys(EB).length,nl=Object.keys(EB).filter(id=>nRead(id)>=EB[id].CH.length).length,na=Object.keys(EB).filter(id=>nRead(id)>0).length;
+ const tools=[[dxDone()?'#plano':'#diagnostico',dxDone()?'Meu plano':'Diagnóstico',TI.dg,'#e2163a',dxDone()?`${pd} de ${P.length} passos`:'3 minutos'],['#financas','Finanças',TI.fi,'#1f8a63',F.falta>0?`${Math.round(F.pct)}% guardado`:'Meta batida'],['#escolas','Escolas',TI.sc,'#1d5f8f',pp.destino&&pp.destino!=='Ainda não sei'?pp.destino:'10 cidades'],['#missoes','Missões',TI.ms,'#b7791f',`${MS.filter(x=>done[x.id]).length} de ${MS.length}`],['#novaarea','Nova área',TI.na,'#6b46c1','Recomeçar'],['#indicar','Indicar',TI.pin,'#c2185b','+100 XP']];
  const mineC=COURSES.filter(c=>c.ty!=='Nosso curso'),pick=(rec?[rec]:[]).concat(mineC.filter(c=>!rec||c.id!==rec.id)).slice(0,10);
- return `<div class="stories full-bleed" aria-label="Destaques">
-  <a class="story" href="#perfil"><span class="rg" style="background:#363636"><span style="background:linear-gradient(140deg,var(--red),#5c0714)">${ini}</span><span class="plus">+</span></span><small>Seu nível</small></a>
-  ${tools.map(t=>`<a class="story${t[4]?' seen':''}" href="${t[0]}"><span class="rg"><span style="background:${t[3]}">${icon(t[2])}</span></span><small>${t[1]}</small></a>`).join('')}
-  ${storyIds().map(id=>`<button class="story${evSeen(id)?' seen':''}" data-story="${id}"><span class="rg"><span style="background-image:url(${IMG}${EB[id].img}.jpg)"></span></span><small>${esc(EB[id].t.replace(/^(Guia de |Morar e trabalhar em )/,''))}</small></button>`).join('')}
- </div>
+ const kpi=(href,ic,t,v,sub,pct,col)=>`<a class="kpi" href="${href}"><span class="kh"><i>${ic}</i>${t}</span><b>${v}</b><span class="ks">${sub}</span><span class="kb"><i style="width:${Math.max(3,Math.min(100,pct))}%;background:${col}"></i></span></a>`;
+ return `<div class="hi"><div><span class="small">Olá, ${esc((u.nome||'').split(' ')[0]||'viajante')} 👋</span><h1>Meu plano para o Canadá</h1></div>${pp.destino&&pp.destino!=='Ainda não sei'?`<a class="dest" href="#escolas">📍 ${esc(pp.destino)}</a>`:''}</div>
  ${nextCard()}
- <a class="lvl2" href="#missoes" style="text-decoration:none;color:inherit">${ring(L.pct,64,L.xp,'XP')}<div style="flex:1"><span class="small">Olá, ${esc((u.nome||'').split(' ')[0]||'viajante')} · Nível ${L.li+1} de ${LV.length}</span><h2>${esc(L.name)}</h2><div class="bar"><i style="width:${L.pct}%"></i></div><span class="small">${L.nx?`Faltam ${L.nx[0]-L.xp} XP para ${esc(L.nx[1])}`:'Nível máximo'} · ${store.get('cpj-streak',{n:1}).n}🔥 dias</span></div></a>
+ <div id="avisos-slot"></div>
+ <div class="rail-h" style="margin-top:22px"><h2>Como está o meu plano</h2><a href="#plano">Ver plano</a></div>
+ <div class="kpis">
+  ${kpi(P?'#plano':'#diagnostico','🧭','Plano',P?Math.round(pd/P.length*100)+'%':'—',P?`${pd} de ${P.length} passos`:'Faça o diagnóstico',P?pd/P.length*100:0,'var(--red2)')}
+  ${kpi('#financas','💰','Dinheiro',Math.round(F.pct)+'%',F.falta>0?`Faltam ${brl(F.falta)}`:'Meta batida',F.pct,'#2bb673')}
+  ${kpi(sc?'#ebook/'+(MIS[low]||[])[1]:'#diagnostico','🎯','Ponto de atenção',sc?NM[low]:'—',sc?`${sc[low]} de 100 pontos`:'Descubra no diagnóstico',sc?sc[low]:0,'var(--gold)')}
+  ${kpi('#ebooks','📚','Leitura',`${nl} de ${NE}`,`${na} e-books começados`,nl/NE*100,'#3d8fd6')}
+ </div>
+ <a class="lvl2" href="#missoes" style="text-decoration:none;color:inherit">${ring(L.pct,64,L.xp,'XP')}<div style="flex:1"><span class="small">Nível ${L.li+1} de ${LV.length} · ${dscOf(L.xp)}% de desconto no curso</span><h2>${esc(L.name)}</h2><div class="bar"><i style="width:${L.pct}%"></i></div><span class="small">${L.nx?`Faltam ${L.nx[0]-L.xp} XP para ${esc(L.nx[1])}`:'Nível máximo'} · ${store.get('cpj-streak',{n:1}).n}🔥 dias</span></div></a>
+ <div class="rail-h"><h2>Ferramentas</h2></div>
+ <div class="tiles">${tools.map(t=>`<a class="tile" href="${t[0]}"><span class="ti" style="background:${t[3]}">${icon(t[2])}</span><b>${t[1]}</b><small>${esc(t[4])}</small></a>`).join('')}</div>
  ${pf<PF.length&&!done.perfil?`<div class="sec" style="margin-top:12px"><button class="promo" data-go="perfil-edit"><span class="pi">+50</span><span><b>Complete seu perfil</b><small>${pf} de ${PF.length} itens · leva 1 minuto</small></span><span class="go">→</span></button></div>`:''}
  <div class="rail-h"><h2>Continue lendo</h2><a href="#ebooks">Biblioteca</a></div>
  <button class="card cont" data-read="${curEb}" style="text-align:left;width:calc(100% - 32px);cursor:pointer">${cvr(curEb)}<div><span class="tag red">${n?'Lendo':'Comece aqui'}</span><h3 style="margin:8px 0 2px">${esc(E.t)}</h3><div class="bar"><i style="width:${n/E.CH.length*100}%"></i></div><span class="small">${n}/${E.CH.length} capítulos · ${qok(curEb)}/${E.QZ.length} perguntas</span><div class="lnk" style="margin-top:6px">${n?'Continuar leitura':'Ler agora'} →</div></div></button>
+ <div class="rail-h"><h2>Destaques do Canadá</h2><span class="small">Toque para ver</span></div>
+ <div class="vst full-bleed">${storyIds().map(id=>`<button class="vs${evSeen(id)?' seen':''}" data-story="${id}" style="background-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85)),url(${IMG}${EB[id].img}.jpg)"><span>${esc(EB[id].t.replace(/^(Guia de |Morar e trabalhar em )/,''))}</span></button>`).join('')}</div>
  <div class="rail-h"><h2>Todos os e-books · ${Object.keys(EB).length}</h2><a href="#ebooks">Ver tudo</a></div>
  <div class="rail full-bleed">${Object.keys(EB).map(ebCard).join('')}</div>
  <div class="rail-h"><h2>${rec&&quiz.length?'Indicados para você':'Cursos'} · ${COURSES.length}</h2><a href="#cursos">Explorar</a></div>
@@ -874,17 +930,20 @@ V.perfil=()=>{const u=user()||{},L=lvlInfo(),mine=mineSet(),dn=MS.filter(x=>done
  if(ptab==='lidos')grid=`<div class="grid3 full-bleed">${lidos.map(id=>{const n=nRead(id),E=EB[id];return `<button class="gcell" data-href="#ebook/${id}" style="background-image:linear-gradient(160deg,${E.c}99,transparent 70%),url(${IMG}${E.img}.jpg)">${n>=E.CH.length?'<span class="gk">✓</span>':''}<span class="gt">${esc(E.t)}</span><span class="gp"><i style="width:${n/E.CH.length*100}%"></i></span></button>`}).join('')}</div>`;
  if(ptab==='cursos')grid=buys.length?`<div class="xgrid full-bleed" style="margin-top:0">${buys.map(c=>`<button class="xcell" data-href="#curso/${encodeURIComponent(c.id)}" style="background-image:url(${IMG}${c.img}.jpg)"><span class="xb" style="${owned(c.id)?'background:var(--green);color:#fff':''}">${owned(c.id)?'✓':BUY[c.id].st==='pendente'?'⏳':'♥'}</span><span class="xt">${esc(c.t)}</span></button>`).join('')}</div>`:`<div style="text-align:center;padding:30px 16px"><div style="font-size:34px">🎓</div><h3>Seus cursos aparecem aqui</h3><p class="small">Os que você abrir, comprar ou salvar.</p><a class="btn b-out sm" href="#cursos">Explorar cursos</a></div>`;
  if(ptab==='missoes')grid=`<div class="plist">${MS.map(msBtn).join('')}</div>`;
- return `<div class="ph-top"><div class="ph-av"><span>${ini}</span></div><div class="ph-st"><div><b>${L.xp}</b><span>XP</span></div><div><b>${mine.size}</b><span>e-books</span></div><div><b>${dn}</b><span>missões</span></div></div></div>
- <div class="ph-name">${esc(u.nome||'Visitante')}</div>
- <div class="ph-bio">🍁 ${esc(L.name)} · nível ${L.li+1} de ${LV.length}<br>${L.nx?`Faltam ${L.nx[0]-L.xp} XP para ${esc(L.nx[1])}`:'Nível máximo'} · ${dscOf(L.xp)}% de desconto no Prime Job Canadá${perfil().destino?'<br>📍 Destino: '+esc(perfil().destino):''}</div>
- <div class="ph-btns"><button class="pb" data-go="perfil-edit">${done.perfil?'Editar perfil':'Completar perfil'}</button><a class="pb blue" href="#indicar">Indicar amigos</a><button class="pb" id="instbtn2" aria-label="Instalar app">⤓</button></div>
- <div class="hl full-bleed"><a href="#financas"><i>💰</i>Finanças</a><a href="#escolas"><i>🏫</i>Escolas</a><a href="#diagnostico"><i>🎯</i>Diagnóstico</a><a href="#novaarea"><i>🔄</i>Nova área</a><a href="#indicar"><i>💌</i>Indicar</a><a href="../"><i>🌐</i>Site</a></div>
- <div class="ptabs full-bleed" role="tablist"><button data-pt="lidos" aria-pressed="${ptab==='lidos'}" aria-label="E-books"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button><button data-pt="cursos" aria-pressed="${ptab==='cursos'}" aria-label="Cursos"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></svg></button><button data-pt="missoes" aria-pressed="${ptab==='missoes'}" aria-label="Missões"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3-4.6-4.4 6.3-.9z"/></svg></button></div>
+ const pp=perfil(),P=dxDone()?buildPlan():null,pd=P?P.filter(x=>x.ok).length:0;
+ return `<div class="pfc"><div class="pfr"><div class="pfa">${ini}</div><div style="flex:1;min-width:0"><h1>${esc(u.nome||'Visitante')}</h1><span class="small">${pp.destino&&pp.destino!=='Ainda não sei'?'📍 Destino: '+esc(pp.destino):'📍 Destino ainda não definido'}${pp.quando?' · '+esc(pp.quando):''}</span></div><button class="pfe" data-go="perfil-edit">${done.perfil?'Editar':'Completar'}</button></div>
+ <div class="pfl"><span class="tag gold">🍁 Nível ${L.li+1} · ${esc(L.name)}</span><span class="tag green">${dscOf(L.xp)}% de desconto no curso</span></div>
+ <div class="bar" style="margin:12px 0 6px"><i style="width:${L.pct}%"></i></div><span class="small">${L.nx?`Faltam ${L.nx[0]-L.xp} XP para ${esc(L.nx[1])}`:'Nível máximo'}</span></div>
+ <div class="kpis k4"><div class="kpi"><b>${L.xp}</b><span class="ks">XP</span></div><div class="kpi"><b>${P?Math.round(pd/P.length*100)+'%':'—'}</b><span class="ks">do plano</span></div><div class="kpi"><b>${mine.size}</b><span class="ks">e-books</span></div><div class="kpi"><b>${dn}</b><span class="ks">missões</span></div></div>
+ <div class="pfb"><a class="btn b-red" href="#indicar">💌 Indicar amigos</a>${standalone()?`<a class="btn b-out" href="#plano">Meu plano</a>`:`<button class="btn b-out" id="instbtn2">⤓ Instalar app</button>`}</div>
+ <div class="tiles" style="margin-top:14px">${[['#financas','💰','Finanças'],['#escolas','🏫','Escolas'],[dxDone()?'#plano':'#diagnostico','🎯',dxDone()?'Meu plano':'Diagnóstico'],['#novaarea','🔄','Nova área'],['#missoes','⭐','Missões'],['../','🌐','Site']].map(t=>`<a class="tile sm" href="${t[0]}"><span class="ti em">${t[1]}</span><b>${t[2]}</b></a>`).join('')}</div>
+ <div class="ptabs full-bleed" role="tablist"><button data-pt="lidos" aria-pressed="${ptab==='lidos'}"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>E-books</span></button><button data-pt="cursos" aria-pressed="${ptab==='cursos'}"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></svg><span>Cursos</span></button><button data-pt="missoes" aria-pressed="${ptab==='missoes'}"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span>Missões</span></button></div>
  ${grid}
  <div class="sec install" id="inst">${standalone()?`<span class="tag green">✓ Instalado</span><h3 style="margin:10px 0 4px;color:#fff">O app está na sua tela inicial</h3>`:`<span class="tag">Instale o app</span><h3 style="margin:10px 0 4px;color:#fff">Tenha o Prime Plan na tela inicial</h3><p class="small" style="color:rgba(255,255,255,.8);margin:0">Abre em 1 toque, em tela cheia, e funciona offline para o que você já abriu.</p>
   <div class="seg" role="group" aria-label="Seu aparelho">${[['and','Android'],['ios','iPhone'],['pc','Computador']].map(([k,v])=>`<button data-os="${k}" aria-pressed="${osTab===k}">${v}</button>`).join('')}</div>
   <ol class="steps">${STEPS[osTab].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   ${osTab!=='ios'?`<button class="btn b-gold full" style="margin-top:14px" id="instbtn">Instalar app</button>`:''}`}</div>
+ <div id="avisos-perfil"></div>
  <div class="sec">
   <a class="ms" href="https://www.instagram.com/canadaprimejob" target="_blank" rel="noopener" style="text-decoration:none"><span class="ck">📸</span><span class="tx">Canada Prime Job no Instagram</span><span class="x">→</span></a>
   <button class="ms" id="logout"><span class="ck">↩</span><span class="tx">Sair desta conta</span></button>
@@ -951,7 +1010,7 @@ async function invite(){if(user()){try{if(navigator.share){await navigator.share
 let route='inicio';
 function render(){const [r,arg]=(location.hash.slice(1)||'inicio').split('/');route=V[r]?r:'inicio';document.body.classList.remove('imm');instBtn();
  const v=$('view');v.innerHTML=`<div class="view">${V[route](arg?decodeURIComponent(arg):undefined)}</div>`;
- const tab={indicar:'perfil',ebook:'ebooks',quiz:'ebooks',curso:'cursos',diagnostico:'inicio',plano:'inicio',escolas:'inicio',financas:'inicio',novaarea:'inicio'}[route]||route;
+ const tab={indicar:'perfil',ebook:'ebooks',quiz:'ebooks',curso:'cursos',diagnostico:'plano',plano:'plano',missoes:'plano',escolas:'inicio',financas:'inicio',novaarea:'inicio'}[route]||route;
  document.querySelectorAll('.tabbar a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.tab===tab)||a.dataset.tab===tab&&a.setAttribute('aria-current','page'));
  requestAnimationFrame(()=>requestAnimationFrame(()=>v.querySelectorAll('.fgc[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)));
  hdr();if(route!=='quiz')scrollTo(0,0)}
@@ -1040,5 +1099,6 @@ window.cpjRefresh=()=>{done=store.get('cpj-done',{});RD=store.get('cpj-rd2',RD);
 addEventListener('storage',e=>{if(/^cpj-/.test(e.key||'')){done=store.get('cpj-done',{});RD=store.get('cpj-rd2',RD);QS=store.get('cpj-qz2',QS);BUY=store.get('cpj-buy',{});render()}});
 })();
 </script>
+<script src="avisos.js" defer></script>
 </body>
 </html>

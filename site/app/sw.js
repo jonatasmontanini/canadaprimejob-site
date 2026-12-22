@@ -1,5 +1,5 @@
 /* Prime Plan — service worker: abre offline e guarda o que a pessoa já viu */
-const V = 'primeplan-v9';
+const V = 'primeplan-v10';
 const SHELL = ['./', './index.html', './data.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   '../js/config.js', '../js/cpj-backend.js', '../js/i18n.js', '../js/i18n-dict.js', '../img/aeroporto.jpg'];
 self.addEventListener('install', e => {

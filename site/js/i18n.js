@@ -200,7 +200,8 @@
       '.cpj-lang.up ul{top:auto;bottom:calc(100% + 8px)}.cpj-lang-foot{grid-column:1/-1;display:flex;margin-top:18px}' +
       '.cpj-lang.compact>button{width:40px;height:40px;padding:0;justify-content:center;font-size:12px}.cpj-lang.compact svg{display:none}' +
       '#nav .links a{white-space:nowrap}' +
-      '@media (max-width:760px){.cpj-lang.in-nav{display:none}}';
+      '.cpj-lang.in-ann{position:absolute;right:10px;top:4px;z-index:40;display:none}.cpj-lang.in-ann>button{width:auto;height:30px;padding:0 9px;gap:4px;color:#fff;border-color:rgba(255,255,255,.55);background:rgba(0,0,0,.18);font-size:12px}.cpj-lang.in-ann>button::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;margin-left:2px}' +
+      '@media (max-width:760px){.cpj-lang.in-nav{display:none}.cpj-lang.in-ann{display:inline-flex}.ann{padding-right:64px!important;padding-left:12px!important}}';
     document.head.appendChild(s);
   }
   var menus = [];
@@ -235,6 +236,12 @@
       var lb = document.getElementById('loginbtn'), app = document.querySelector('header.top'), ft = document.querySelector('footer');
       if (app) { var xc = app.querySelector('#xpchip'); app.insertBefore(makeMenu('compact'), xc && xc.parentNode === app ? xc : null); }
       else if (lb && lb.parentNode && lb.offsetParent !== null) lb.parentNode.insertBefore(makeMenu('in-nav compact'), lb);
+      var ann = document.querySelector('.ann');
+      if (ann && !app) {
+        var am = makeMenu('in-ann compact'); document.body.appendChild(am);
+        var place = function () { am.style.top = Math.max(0, ann.offsetTop + (ann.offsetHeight - 30) / 2) + 'px'; };
+        place(); window.addEventListener('resize', place); window.addEventListener('load', place);
+      }
       if (ft) { var fw = ft.querySelector('.wrap') || ft; var box = document.createElement('div'); box.className = 'cpj-lang-foot'; box.appendChild(makeMenu('up')); fw.appendChild(box); }
       if (!menus.length) { document.body.appendChild(makeMenu('float up')); }
     }

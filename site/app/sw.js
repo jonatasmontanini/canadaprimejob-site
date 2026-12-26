@@ -1,8 +1,8 @@
 /* Prime Plan — service worker: abre offline e guarda o que a pessoa já viu */
 importScripts('./avisos-sw.js'); // notificações
-const V = 'primeplan-v12';
+const V = 'primeplan-v13';
 const SHELL = ['./', './index.html', './data.js', './avisos.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
-  '../js/config.js', '../js/cpj-backend.js', '../js/i18n.js', '../js/i18n-dict.js', '../img/aeroporto.jpg'];
+  '../js/config.js', '../js/cpj-backend.js?v=13', '../js/trilha.js?v=1', '../js/cursos.js', '../js/i18n.js?v=2', '../js/i18n-dict.js?v=2', '../img/aeroporto.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
 });

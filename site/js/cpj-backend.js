@@ -13,7 +13,7 @@
 
   var FN = C.supabaseUrl.replace(/\/$/, '') + '/functions/v1/lead';
   // chaves sincronizadas: as atuais e variações por e-book (ex.: cpj-read-wpg, cpj-ebquiz-wpg)
-  var SYNC_RE = /^cpj-(done|read|ebquiz|rd2|qz2|cur|calc|quiz|fin|xp|perfil|buy|streak|fit)(-[a-z0-9-]{1,30})?$/;
+  var SYNC_RE = /^cpj-(done|read|ebquiz|rd2|qz2|cur|calc|quiz|fin|xp|perfil|buy|streak|fit|trilha)(-[a-z0-9-]{1,30})?$/;
   var isSync = function (k) { return SYNC_RE.test(k) };
   var isUnion = function (k) { return /^cpj-(done|read|ebquiz|buy|perfil|fit)/.test(k) };
   var syncKeys = function () { var o = []; for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (isSync(k)) o.push(k) } return o };
@@ -45,6 +45,10 @@
       return sb.from('events').insert({ nome: nome, anon_id: anon, user_id: session ? session.user.id : null, props: props || {}, pagina: location.pathname });
     }).catch(function () {});
   }
+  window.CPJ.track = track;                                  // funil do diagnóstico (página inicial) e trilha (app)
+  window.CPJ.entrar = function (email, nome) {               // link de acesso por e-mail, usado no fim do diagnóstico
+    return sbP.then(function (sb) { return sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + '/app/', data: { nome: nome, lang: (document.documentElement.lang || 'pt').slice(0, 2) } } }) });
+  };
   // contexto de cada acesso (sem dados pessoais): origem, campanha, post, idioma, país aproximado pelo fuso e aparelho
   var TZ = { 'America/Sao_Paulo':'BR','America/Bahia':'BR','America/Fortaleza':'BR','America/Recife':'BR','America/Belem':'BR','America/Manaus':'BR','America/Cuiaba':'BR','America/Campo_Grande':'BR','America/Porto_Velho':'BR','America/Boa_Vista':'BR','America/Rio_Branco':'BR','America/Maceio':'BR','America/Araguaina':'BR','America/Santarem':'BR','America/Noronha':'BR',
     'America/Toronto':'CA','America/Vancouver':'CA','America/Winnipeg':'CA','America/Edmonton':'CA','America/Regina':'CA','America/Halifax':'CA','America/Moncton':'CA','America/St_Johns':'CA','America/Montreal':'CA',

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<script src="../js/i18n.js"></script>
+<script src="../js/i18n.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prime Plan · Canada Prime Job</title>
 <!--og-->
@@ -35,7 +35,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="../js/config.js"></script>
-<script src="../js/cpj-backend.js?v=12"></script>
+<script src="../js/cpj-backend.js?v=13"></script>
+<script src="../js/trilha.js?v=1"></script>
 <script src="../js/cursos.js"></script>
 <script src="data.js"></script>
 <style>
@@ -80,7 +81,7 @@ main{padding:16px 18px calc(110px + var(--sb))}
 .b-gold{background:var(--gold);color:#151112;box-shadow:0 10px 26px rgba(255,194,26,.3)}
 .b-out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .b-glass{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.btn.full{width:100%}
+.btn.full{width:100%}.view>.btn.full{width:calc(100% - 32px)}
 .btn.sm{min-height:40px;padding:0 16px;font-size:13.5px}
 .btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:sh 3.6s 1s infinite}
 .b-out::after,.b-glass::after{display:none}
@@ -459,6 +460,12 @@ body.imm main{padding-bottom:30px}
 .nextc{display:block;text-decoration:none;color:#fff;margin-top:14px;padding:18px;border-radius:22px;background:linear-gradient(140deg,#e2163a,#7d0a1e 60%,#2a0610);position:relative;overflow:hidden}
 .nextc .leafbg{position:absolute;right:-20px;bottom:-30px;width:140px;opacity:.12}
 .nextc h2{color:#fff;margin:8px 0 6px;font-size:22px}
+.nextc .pular{display:block;margin:10px 0 -6px;color:rgba(255,255,255,.75);font-size:13px;position:relative}
+.view .lknota{margin:10px 16px 0}
+.trc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.trc .n{display:block;font:900 24px/1.1 var(--h);margin:4px 0}
+.trd{border-bottom:1px solid var(--line);margin-top:6px}.trd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px}.trd summary::after{content:"+";margin-left:auto;font-size:20px}.trd[open] summary::after{content:"−"}
+.tru{display:flex;gap:12px;align-items:center;padding:8px 0;font-size:14px}.tru b{flex:none;width:58px;font:800 18px var(--h);color:var(--gold)}
+.pst .kn{font-style:normal;font-size:11.5px;font-weight:700;color:var(--soft);display:block}.pst .kn.c{color:var(--gold)}
 .nextc p{color:rgba(255,255,255,.85);margin:0 0 12px;font-size:13.5px}
 .nextc .phs{display:flex;gap:6px;margin:10px 0 14px}
 .nextc .phs span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25);font-size:16px}
@@ -689,78 +696,83 @@ function score(){const a=store.get('cpj-quiz',[]),s={idi:0,pro:0,exp:0,net:0};a.
 const PROVS=['Colúmbia Britânica','Alberta','Saskatchewan','Manitoba','Ontário','Québec','New Brunswick','Nova Scotia','Prince Edward Island','Newfoundland','Não sei'];
 const CITY_EB={Vancouver:'van',Calgary:'cal',Saskatoon:'sas',Winnipeg:'wpg',Sudbury:'sud',Toronto:'tor',Moncton:'mon',Halifax:'hal'};
 const CITIES=[...new Set(Object.values(SCH).map(c=>c.n).concat(['Saskatoon','Sudbury']))];
-const DXP=[['Você hoje','🧭'],['Idiomas','🗣️'],['Profissão','💼'],['Destino e rede','📍'],['Dinheiro','💰']];
-const DX=[
- {f:0,k:'q0',q:0},
+const DXP=[['Você hoje','🧭'],['Profissão','💼'],['Idiomas','🗣️'],['Destino e rede','📍'],['Dinheiro','💰']];
+/* TR (js/trilha.js) é o mesmo diagnóstico de 8 perguntas da página inicial do site: nota, cidade e trilha */
+const TR=window.CPJ_TRILHA,TRF=[0,0,1,1,1,2,2,3];
+const DX=TR.Q.map((x,i)=>({f:TRF[i],k:'t'+i,tr:i,q:x[0],o:x[1]})).concat([
  {f:0,k:'familia',q:'Quem vai com você para o Canadá?',o:['Só eu','Com cônjuge','Com cônjuge e filhos','Com filhos']},
  {f:0,k:'quando',q:'Quando você quer estar no Canadá?',o:['Em até 12 meses','Em 1 a 2 anos','Mais de 2 anos','Já estou no Canadá']},
- {f:1,k:'q1',q:1},{f:1,k:'q2',q:2},
- {f:2,k:'q3',q:3},{f:2,k:'q4',q:4},
- {f:2,k:'q5',q:5},{f:2,k:'q8',q:8},
- {f:3,k:'destino',q:'Qual cidade você mais quer no Canadá?',o:CITIES.concat(['Cidade pequena (programa rural)','Ainda não sei'])},
  {f:3,k:'contato',q:'Você tem amigos ou parentes morando no Canadá?',o:['Não conheço ninguém','Sim, amigos','Sim, parentes','Sim, amigos e parentes']},
  {f:3,k:'contatoProv',q:'Em qual província eles moram?',o:PROVS,when:p=>p.contato&&p.contato!=='Não conheço ninguém'},
- {f:3,k:'q7',q:7},{f:3,k:'q6',q:6},
  {f:4,k:'guardado',q:'Quanto você já tem guardado ou investido para a mudança?',o:['Ainda nada','Até R$ 20 mil','R$ 20 mil a 60 mil','R$ 60 mil a 120 mil','R$ 120 mil a 250 mil','Mais de R$ 250 mil'],cv:[0,10000,40000,90000,185000,300000],ck:'c-tenho'},
  {f:4,k:'renda',q:'Qual é a renda mensal da sua casa hoje?',o:['Até R$ 3 mil','R$ 3 mil a 6 mil','R$ 6 mil a 10 mil','R$ 10 mil a 20 mil','Mais de R$ 20 mil']},
  {f:4,k:'guardaMes',q:'Quanto você consegue guardar por mês?',o:['Nada por enquanto','Até R$ 500','R$ 500 a 1.500','R$ 1.500 a 3.000','R$ 3.000 a 6.000','Mais de R$ 6.000'],cv:[0,300,1000,2250,4500,8000],ck:'c-mensal'}
-];
-const dxXP=Math.round(120/DX.length);
+]);
 const dxW=()=>store.get('cpj-dxw',{})||{};
-function dxAns(){const w=dxW(),nw=!!w._new,p=nw?{}:perfil(),qz=nw?[]:store.get('cpj-quiz',[]),a={};
- DX.forEach(s=>{if(typeof s.q==='number'){const v=w[s.k]!=null?w[s.k]:qz[s.q];if(v!=null)a[s.k]=v}else{const v=w[s.k]!=null?w[s.k]:p[s.k];if(v)a[s.k]=v}});return a}
-const dxSteps=()=>{const a=dxAns();return DX.filter(s=>!s.when||s.when(a))};
-const dxDone=()=>{const a=dxAns();return !dxW()._new&&dxSteps().every(s=>a[s.k]!=null&&a[s.k]!=='')&&store.get('cpj-quiz',[]).length>=Q.length};
-const dxMissing=()=>{const a=dxAns();return dxSteps().filter(s=>a[s.k]==null||a[s.k]==='').length};
+/* 1ª etapa: as 8 perguntas que montam a trilha. 2ª etapa, quando a pessoa quiser: família, contatos e dinheiro */
+const dxNova=()=>!!dxW()._new||!TR.atual();
+function dxAns(){const w=dxW(),p=perfil(),t=w._new?null:TR.atual(),a={};
+ DX.forEach(s=>{const v=w[s.k]!=null?w[s.k]:s.tr!=null?(t?t.r[s.tr]:null):p[s.k];if(v!=null&&v!=='')a[s.k]=v});return a}
+const dxSteps=()=>{const a=dxAns(),nova=dxNova();return DX.filter(s=>(s.tr!=null)===nova&&(!s.when||s.when(a)))};
+const dxDone=()=>!dxW()._new&&(!!TR.atual()||store.get('cpj-quiz',[]).length>=Q.length);
+const dxMissing=()=>{const a=dxAns();return dxSteps().filter(s=>a[s.k]==null).length};
 let dxi=-1,dxIntro=false;
-function dxStart(){const a=dxAns(),S=dxSteps();dxi=S.findIndex(s=>a[s.k]==null||a[s.k]==='');if(dxi<0)dxi=0}
-function dxSave(k,v){const w=dxW();w[k]=/^q\d$/.test(k)?+v:v;store.set('cpj-dxw',w)}
+function dxStart(){const a=dxAns(),S=dxSteps();dxi=S.findIndex(s=>a[s.k]==null);if(dxi<0)dxi=0}
+function dxSave(k,v){const w=dxW();w[k]=/^t\d$/.test(k)?+v:v;store.set('cpj-dxw',w)}
 PF.find(f=>f[0]==='destino')[3]=['Ainda não sei',...CITIES,'Cidade pequena (programa rural)','Outra'];
-function dxFinish(){const a=dxAns(),qz=[];Q.forEach((_,i)=>qz[i]=a['q'+i]!=null?+a['q'+i]:0);store.set('cpj-quiz',qz);
- const p=perfil(),ING=['Básico','Intermediário','Avançado','Fluente'],FR=['Nenhum','Básico','Intermediário ou mais'];
- DX.forEach(s=>{if(typeof s.q!=='number'&&a[s.k])p[s.k]=String(a[s.k]).slice(0,120)});if(!p.profissao&&Q[4].o[qz[4]]&&qz[4]<Q[4].o.length-1)p.profissao=Q[4].o[qz[4]][0];p.ingles=ING[qz[1]]||p.ingles;p.frances=FR[qz[2]]||p.frances;p.dxv=2;
- store.set('cpj-perfil',p);
- const c=Object.assign({},CDEF,store.get('cpj-calc',{}));c['c-fam']={'Só eu':1,'Com cônjuge':2,'Com cônjuge e filhos':4,'Com filhos':3}[p.familia]||c['c-fam'];
- DX.forEach(s=>{if(s.ck&&a[s.k]){const i=s.o.indexOf(a[s.k]);if(i>=0)c[s.ck]=s.cv[i]}});store.set('cpj-calc',c);
+function dxFinish(){const a=dxAns(),nova=dxNova();
+ if(nova){TR.salvar(TR.Q.map((_,i)=>+a['t'+i]));done=store.get('cpj-done',{})}
+ else{const p=perfil(),c=Object.assign({},CDEF,store.get('cpj-calc',{}));
+  DX.forEach(s=>{if(s.tr==null&&a[s.k])p[s.k]=String(a[s.k]).slice(0,120);if(s.ck&&a[s.k]){const i=s.o.indexOf(a[s.k]);if(i>=0)c[s.ck]=s.cv[i]}});p.dxv=2;store.set('cpj-perfil',p);
+  c['c-fam']={'Só eu':1,'Com cônjuge':2,'Com cônjuge e filhos':4,'Com filhos':3}[p.familia]||c['c-fam'];store.set('cpj-calc',c)}
  store.set('cpj-dxw',{});
- let g=0;['quiz','perfil','meta'].forEach(id=>{const m=MS.find(x=>x.id===id);if(m&&addXP(id))g+=m.x});if(p.destino&&p.destino!=='Ainda não sei'&&addXP('dest'))g+=30;
+ let g=0;(nova?['quiz']:['perfil','meta']).forEach(id=>{const m=MS.find(x=>x.id===id);if(m&&addXP(id))g+=m.x});
  return g}
 V.diagnostico=arg=>{if(arg==='novo'){store.set('cpj-dxw',{_new:1});dxi=0;history.replaceState(null,'','#diagnostico')}
- if(dxDone()&&dxi<0){document.body.classList.remove('imm');return dxResult()}
- if(dxi<0){dxStart();const a0=dxAns();dxIntro=!Object.keys(a0).length||!!dxW()._new&&Object.keys(dxW()).length<2}
+ if(TR.atual()&&!dxNova()&&!dxMissing()&&dxi<0){document.body.classList.remove('imm');return dxResult()}
+ if(dxi<0){dxStart();const a0=dxAns();dxIntro=dxNova()&&!Object.keys(dxW()).some(k=>/^t\d$/.test(k))}
  if(dxIntro){document.body.classList.add('imm');const n=dxSteps().length;return `<div class="dx"><div class="dx-top"><span style="flex:1"></span><button class="lnk" data-dxexit>Pular, faço depois</button></div>
- <div class="dx-card dx-intro" style="text-align:center;animation:${RM?'none':'dxin .45s var(--ease)'}"><div class="dx-clock">⏱️</div><span class="tag gold">Leva só 3 minutos</span><h1 style="margin-top:12px">Vamos montar o seu plano para o Canadá</h1><p class="small" style="font-size:15px">${n} perguntas rápidas, todas de tocar na resposta. Nada para digitar.</p>
- <div class="dx-phl">${DXP.map((x,i)=>`<div><span>${x[1]}</span><b>${esc(x[0])}</b></div>`).join('')}</div>
- <p class="small">No fim você ganha até <b style="color:var(--gold)">+${120+50+20} XP</b> e um plano passo a passo: o que fazer, o que estudar e por onde começar.</p></div>
- <div class="dx-foot" style="flex-direction:column;gap:10px"><button class="btn b-red full" data-dxstart>Começar · 3 min →</button><button class="lnk" data-dxexit>Agora não, quero ver o app</button></div></div>`}
+ <div class="dx-card dx-intro" style="text-align:center;animation:${RM?'none':'dxin .45s var(--ease)'}"><div class="dx-clock">⏱️</div><span class="tag gold">Leva só 1 minuto</span><h1 style="margin-top:12px">Vamos montar o seu plano para o Canadá</h1><p class="small" style="font-size:15px">${n} perguntas rápidas, todas de tocar na resposta. Nada para digitar.</p>
+ <div class="dx-phl">${DXP.slice(0,4).map((x,i)=>`<div><span>${x[1]}</span><b>${esc(x[0])}</b></div>`).join('')}</div>
+ <p class="small">No fim você vê a sua nota estimada, a cidade indicada e por onde começar. E ganha <b style="color:var(--gold)">+120 XP</b>.</p></div>
+ <div class="dx-foot" style="flex-direction:column;gap:10px"><button class="btn b-red full" data-dxstart>Começar · 1 min →</button><button class="lnk" data-dxexit>Agora não, quero ver o app</button></div></div>`}
  const S=dxSteps();if(dxi>=S.length)dxi=S.length-1;const s=S[dxi],a=dxAns(),ph=DXP[s.f];
  document.body.classList.add('imm');
- const q=typeof s.q==='number'?Q[s.q].q:s.q,opts=typeof s.q==='number'?Q[s.q].o.map(o=>o[0]):s.o,cur=a[s.k];
+ const q=s.q,opts=s.o,cur=a[s.k],PH=[...new Set(S.map(x=>x.f))],pi=PH.indexOf(s.f),dxXP=Math.round(120/S.length);
  const earned=Math.min(120,S.filter((x,i)=>i<dxi).length*dxXP);
  return `<div class="dx">
  <div class="dx-top"><button class="dx-x" data-dxexit aria-label="Sair do diagnóstico">×</button><div class="dx-bar"><i style="width:${dxi/S.length*100}%"></i></div><span class="dx-xp">⚡ ${earned}</span></div>
  <div class="dx-sub"><span class="small">${(m=>m<1?'⏱️ Menos de 1 min para terminar':`⏱️ Cerca de ${m} min para terminar`)(Math.ceil((S.length-dxi)*10/60))}</span><button class="lnk" data-dxexit>Pular, faço depois</button></div>
- <div class="dx-ph">${DXP.map((p,i)=>`<span class="${i<s.f?'ok':i===s.f?'on':''}">${p[1]}</span>`).join('<i></i>')}</div>
- <div class="dx-card" style="animation:${RM?'none':'dxin .45s var(--ease)'}"><span class="tag gold">${ph[1]} Fase ${s.f+1} de ${DXP.length} · ${esc(ph[0])}</span>
+ <div class="dx-ph">${PH.map((f,i)=>`<span class="${i<pi?'ok':i===pi?'on':''}">${DXP[f][1]}</span>`).join('<i></i>')}</div>
+ <div class="dx-card" style="animation:${RM?'none':'dxin .45s var(--ease)'}"><span class="tag gold">${ph[1]} ${esc(ph[0])}</span>
  <h1>${esc(q)}</h1>
  ${s.f===4&&s.k==='guardado'?'<p class="small">🔒 Esses números ficam na sua conta. Só você e a equipe do Canada Prime Job têm acesso. Eles servem para calcular a sua meta e o mês da mudança.</p>':''}
- ${s.t==='text'?`<form id="dxt"><input id="dxv" value="${esc(cur||'')}" placeholder="${esc(s.ph||'')}" maxlength="80" autocomplete="organization-title"><button class="btn b-red full" style="margin-top:12px">Continuar · +${dxXP} XP</button></form>`
-  :`<div class="dx-opts">${opts.map((o,i)=>{const v=typeof s.q==='number'?i:o,sel=cur!=null&&String(cur)===String(v);return `<button class="dx-o${sel?' sel':''}" data-dxo="${esc(String(v))}"><span class="k">${'ABCDEFGHIJKLMNOP'[i]}</span>${esc(o)}<span class="pl">+${dxXP}</span></button>`}).join('')}</div>`}
+ ${`<div class="dx-opts">${opts.map((o,i)=>{const v=s.tr!=null?i:o,sel=cur!=null&&String(cur)===String(v);return `<button class="dx-o${sel?' sel':''}" data-dxo="${esc(String(v))}"><span class="k">${'ABCDEFGHIJKLMNOP'[i]}</span>${esc(o)}<span class="pl">+${dxXP}</span></button>`}).join('')}</div>`}
  </div>
  <div class="dx-foot">${dxi?'<button class="lnk" data-dxback>← Voltar</button>':'<span></span>'}<span class="small">${dxi+1} de ${S.length}</span></div></div>`};
-function dxResult(){const s=score(),low=Object.keys(s).sort((a,b)=>s[a]-s[b])[0],NM={idi:'Idioma',pro:'Profissão',exp:'Experiência',net:'Networking'},P=buildPlan(),nx=P.find(x=>!x.ok);
- setTimeout(()=>document.querySelectorAll('.pbar .t i').forEach(i=>i.style.width=i.dataset.v+'%'),80);
- return `<button class="back plain" data-href="#inicio">← Início</button><span class="tag gold">★ Diagnóstico completo</span><h1 style="margin-top:10px">Seu ponto de atenção é ${esc(NM[low])}</h1>
- <div class="card pbars">${Object.keys(s).map(k=>`<div class="pbar${k===low?' low':''}"><span>${NM[k]}</span><div class="t"><i data-v="${s[k]}"></i></div><b>${s[k]}</b></div>`).join('')}</div>
- ${nx?`<div class="sec"><div class="hd"><h2>Seu próximo passo</h2></div>${planStep(nx,P.indexOf(nx),true)}</div>`:''}
- <a class="btn b-red full" style="margin-top:16px" href="#plano">Ver meu plano completo →</a>
+/* nota, cidade e trilha: o mesmo resultado da página inicial */
+function trCard(){const t=TR.atual();if(!t)return '';const p=TR.perfil(t.r),n=TR.nota(p),v=TR.situacao(p),c=TR.cidades(p);
+ return `<div class="card trc"><div><span class="small">Sua nota estimada</span><b class="n">${n[0]===n[1]?n[0]:n[0]+' a '+n[1]}</b><span class="small">${v[0]}</span></div><div><span class="small">A cidade indicada para você</span><b class="n">${esc(c[0].n)}</b><span class="small">${esc(c[0].pv)}</span></div></div>
+ <details class="trd"><summary>O que faz a sua nota subir</summary><p class="small">${v[1]}</p>${TR.alavancas(p).map(x=>`<div class="tru"><b>+${x[0]}</b><span>${x[1]}</span></div>`).join('')}<p class="small">Estimativa educativa, pela tabela oficial do Express Entry de novembro de 2026. Considera só você: cônjuge, irmãos no Canadá e oferta de emprego mudam a nota. Não é aconselhamento de imigração.</p></details>`}
+function dxResult(){return `<button class="back plain" data-href="#inicio">← Início</button><span class="tag gold">★ Diagnóstico completo</span><h1 style="margin-top:10px">Seu resultado</h1>${trCard()}
+ <a class="btn b-red full" style="margin-top:16px" href="#plano">Ver a minha trilha →</a>
  <button class="btn b-out full" style="margin-top:8px" data-href="#diagnostico/novo">Refazer o diagnóstico</button>`}
 
 /* plano personalizado */
-function buildPlan(){const p=perfil(),qz=store.get('cpj-quiz',[]),fit=fitS(),s=qz.length>=Q.length?score():null,F=fin(),P=[];
+/* com trilha, o plano é ela; só depois de terminada entram os passos extras do plano antigo */
+const naLista=()=>store.get('cpj-leads',[]).some(l=>l.origem==='curso-4-pilares'||l.origem==='lista-espera-curso');
+function trilhaPlan(t){const fit=fitS();return TR.trilha(TR.perfil(t.r)).filter(x=>x.k!=='eb'||fit[x.id]!==0).map(x=>{const pulou=!!(t.f&&t.f[x.id]);
+ if(x.k==='eb')return{kind:'eb',eb:x.id,id:x.id,t:x.t,why:x.why,ok:pulou||nRead(x.id)>=EB[x.id].CH.length,fit:fit[x.id]};
+ if(x.k==='cr')return{kind:'cr',cr:x.id,id:x.id,t:x.t,why:x.why+' Pago, na Hotmart.',ok:pulou||owned(x.id)};
+ return{kind:'aula',cr:x.id,id:x.id,t:x.t,why:x.why,ok:pulou||naLista()}})}
+function buildPlan(){const t=TR.atual();if(!t)return planoExtra();const P=trilhaPlan(t);
+ if(P.every(x=>x.ok)){const tem=new Set(P.map(x=>x.id));P.push(...planoExtra().filter(x=>!tem.has(x.eb||x.cr)))}
+ return P}
+function pularPasso(id){const t=TR.atual();if(!t)return;t.f=t.f||{};t.f[id]=1;store.set('cpj-trilha',t);render();toast('Passo pulado. Você pode voltar a ele no Meu plano.')}
+function planoExtra(){const p=perfil(),qz=store.get('cpj-quiz',[]),fit=fitS(),s=qz.length>=Q.length?score():null,F=fin(),P=[];
  const eb=(id,t,why)=>{if(!EB[id]||fit[id]===0)return;if(P.some(x=>x.eb===id))return;P.push({kind:'eb',eb:id,t:t||EB[id].t,why,ok:nRead(id)>=EB[id].CH.length||fit[id]===2,fit:fit[id]})};
  const go=(t,href,why,ok,ic)=>P.push({kind:'go',t,href,why,ok:!!ok,ic});
- if(!s){go('Fazer o diagnóstico','#diagnostico','Em 3 minutos o app entende o seu perfil e monta o plano.',false,'🎯');return P}
+ if(!s){go('Fazer o diagnóstico','#diagnostico','Em 1 minuto o app entende o seu perfil e monta o plano.',false,'🎯');return P}
  eb('visto','Entenda o visto de trabalho','É a base de tudo: tipos de visto, custos e prazos.');
  if(qz[8]===2){eb('nova-area','Escolha a sua nova área','Você quer recomeçar: veja profissões com falta de gente e o caminho de formação.');go('Explorar profissões novas','#novaarea','Compare 3 caminhos possíveis para a sua área de hoje.',done.area,'🔄')}
  const order=Object.keys(s).sort((a,b)=>s[a]-s[b]);
@@ -782,14 +794,16 @@ function buildPlan(){const p=perfil(),qz=store.get('cpj-quiz',[]),fit=fitS(),s=q
  go(d&&d!=='Ainda não sei'?`Ver escolas em ${d}`:'Ver escolas em outras cidades','#escolas','Estudar no Canadá também abre a permissão de trabalho.',done.dest,'🏫');
  eb('90dias','Prepare os primeiros 90 dias','Documentos, banco, telefone e saúde na chegada.');
  return P}
-function planStep(x,i,big){const href=x.kind==='eb'?'#ebook/'+x.eb:x.kind==='cr'?'#curso/'+encodeURIComponent(x.cr):x.href;
+const KN={eb:'E-book',cr:'Curso',aula:'Aula ao vivo'};
+function planStep(x,i,big){const href=x.kind==='eb'?'#ebook/'+x.eb:x.kind==='cr'||x.kind==='aula'?'#curso/'+encodeURIComponent(x.cr):x.href;
  const img=x.kind==='eb'?`url(${IMG}${EB[x.eb].img}.jpg)`:x.kind==='cr'?`url(${IMG}${(COURSES.find(c=>c.id===x.cr)||{}).img||'estudo'}.jpg)`:'';
- return `<a class="pst${x.ok?' ok':''}${big?' big':''}" href="${href}"><span class="pn" style="${img&&!x.ok?`background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),${img}`:''}">${x.ok?'✓':x.ic||(i+1)}</span><span class="pt"><b>${esc(x.t)}</b><small>${esc(x.why||'')}</small>${x.fit===2?'<em class="fitok">Faz sentido para mim ✓</em>':''}</span><span class="pa">${x.ok?'':'→'}</span></a>`}
+ return `<a class="pst${x.ok?' ok':''}${big?' big':''}" href="${href}"><span class="pn" style="${img&&!x.ok?`background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),${img}`:''}">${x.ok?'✓':x.ic||(i+1)}</span><span class="pt">${KN[x.kind]?`<i class="kn${x.kind==='eb'?'':' c'}">${KN[x.kind]}</i>`:''}<b>${esc(x.t)}</b><small>${esc(x.why||'')}</small>${x.fit===2?'<em class="fitok">Faz sentido para mim ✓</em>':''}</span><span class="pa">${x.ok?'':'→'}</span></a>`}
 V.plano=()=>{const P=buildPlan(),dn=P.filter(x=>x.ok).length,nx=P.findIndex(x=>!x.ok);
- return `<button class="back plain" data-href="#inicio">← Início</button><h1>Meu plano</h1><p class="small">Montado a partir do seu diagnóstico e do que você avaliou nos e-books. Ele muda conforme você avança.</p>
+ return `<button class="back plain" data-href="#inicio">← Início</button><h1>Meu plano</h1><p class="small">Montado a partir do seu diagnóstico e do que você avaliou nos e-books. Ele muda conforme você avança.</p>${trCard()}
  <div class="card" style="display:flex;align-items:center;gap:16px;margin-top:12px">${ring(P.length?dn/P.length*100:0,78,dn,'de '+P.length)}<div><h3 style="margin:0 0 4px">${dn===P.length?'Plano completo!':'Passo '+(nx+1)+' de '+P.length}</h3><p class="small" style="margin:0">Cada e-book que você avalia ajusta o caminho. Os que não fazem sentido saem do plano.</p></div></div>
  <div class="plan">${P.map((x,i)=>planStep(x,i,i===nx)).join('')}</div>
- ${dxMissing()?`<a class="btn b-gold full" style="margin-top:16px" href="#diagnostico">Responder ${dxMissing()} perguntas novas do diagnóstico</a>`:''}
+ ${nx>=0&&P[nx].id&&TR.atual()?`<button class="lnk" data-pular="${esc(P[nx].id)}" style="display:block;margin:6px auto 0">Pular o passo ${nx+1}</button>`:''}
+ ${dxMissing()?`<a class="btn b-gold full" style="margin-top:16px" href="#diagnostico">${TR.atual()?'Calcular a minha meta de dinheiro':'Ver a minha nota e a minha cidade'}</a><p class="small" style="text-align:center;margin:8px 16px 0">${dxMissing()} perguntas, só tocar na resposta.</p>`:''}
  <button class="btn b-out full" style="margin-top:10px" data-href="#diagnostico/novo">Refazer o diagnóstico</button>`};
 const fitBox=id=>{const f=fitS()[id];return `<div class="fitbox" id="fit"><span class="tag gold">+${FITXP} XP</span><h3 style="margin:8px 0 4px">Esse caminho faz sentido para você?</h3><p class="small" style="margin:0 0 10px">A sua resposta ajusta o seu plano.</p>${[[2,'💯 Sim, é o meu plano'],[1,'🤔 Talvez, quero entender mais'],[0,'🙅 Não é para mim']].map(([v,l])=>`<button class="dx-o${f===v?' sel':''}" data-fit="${id}" data-fv="${v}">${l}</button>`).join('')}${f!=null?`<p class="small" style="margin:8px 0 0">${f===2?'Ótimo! Esse tema ficou marcado no seu plano.':f===1?'Combinado. Ele continua no plano para você ler com calma.':'Entendido. Tiramos esse tema do seu plano e mostramos outro caminho.'} <a href="#plano">Ver meu plano →</a></p>`:''}</div>`};
 function setFit(id,v){const f=fitS(),first=f[id]==null;f[id]=v;store.set('cpj-fit',f);save();return first}
@@ -865,14 +879,16 @@ const storyIds=()=>{const ids=Object.keys(EB);return ids.filter(id=>!evSeen(id))
 const ebCard=id=>{const n=nRead(id),E=EB[id];return `<button class="ebc" data-story="${id}">${cvr(id)}<b>${esc(E.t)}</b><div class="bar"><i style="width:${n/E.CH.length*100}%"></i></div></button>`};
 const crCard=c=>`<button class="crc" data-href="#curso/${encodeURIComponent(c.id)}"><div class="im" style="background-image:url(${IMG}${c.img}.jpg);background-position:${c.pos||'center'}"><span class="tag">${esc(c.area||'')}</span>${owned(c.id)?'<span class="xp" style="background:var(--green);color:#fff">✓</span>':c.ty==='Nosso curso'?'':`<span class="xp">+${BUYXP} XP</span>`}</div><div class="bd"><b>${esc(c.t)}</b><div class="row"><span>${stars(c)||'<span class="small">'+esc(c.fm||'')+'</span>'}</span><b style="min-height:0;font-size:14px">${esc(c.price||'')}</b></div></div></button>`;
 function nextCard(){const leaf='<svg class="leafbg" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.6 3.6 3-1.2-.8 4.4 2.8-1.6.4 2.6 2.6-.4-1.4 3 1.4.8-4.6 3.4.6 2.2-4.4-.8L12 22l-.6-4-4.4.8.6-2.2L3 13.2l1.4-.8-1.4-3 2.6.4.4-2.6 2.8 1.6-.8-4.4 3 1.2z"/></svg>';
- if(!store.get('cpj-quiz',[]).length||dxW()._new)return `<a class="nextc" href="#diagnostico">${leaf}<span class="tag gold">⚡ Até +${120+50+20} XP</span><h2>Monte o seu plano para o Canadá</h2><p>Responda ${DX.length} perguntas rápidas sobre você, seu destino e seu dinheiro. Leva só 3 minutos e é tudo de tocar. O app diz o que fazer, o que estudar e por onde começar.</p><div class="phs">${DXP.map(p=>`<span>${p[1]}</span>`).join('')}</div><span class="btn b-gold sm">Começar agora · 3 min →</span></a>`;
- const m=dxMissing();if(m)return `<a class="nextc" href="#diagnostico">${leaf}<span class="tag gold">Novo</span><h2>Atualize o seu plano</h2><p>Temos ${m} perguntas novas sobre destino, contatos e dinheiro. Com elas o seu plano fica sob medida.</p><span class="btn b-gold sm">Responder agora →</span></a>`;
+ if(!dxDone())return `<a class="nextc" href="#diagnostico">${leaf}<span class="tag gold">⚡ +120 XP</span><h2>Qual lugar do Canadá combina com você?</h2><p>Responda ${TR.Q.length} perguntas, só tocar na resposta. Você vê a sua nota estimada, a cidade indicada e por onde começar.</p><span class="btn b-gold sm">Começar agora · 1 min →</span></a>`;
+ if(!TR.atual())return `<a class="nextc" href="#diagnostico">${leaf}<span class="tag gold">Novo</span><h2>Veja a sua nota e a sua cidade</h2><p>O diagnóstico ficou mais curto: ${TR.Q.length} perguntas. No fim você recebe a sua trilha, um passo por vez.</p><span class="btn b-gold sm">Responder agora →</span></a>`;
  const P=buildPlan(),i=P.findIndex(x=>!x.ok),dn=P.filter(x=>x.ok).length;if(i<0)return `<a class="nextc" href="#plano">${leaf}<span class="tag gold">★ Plano completo</span><h2>Você fez todos os passos</h2><p>Reveja o seu plano ou refaça o diagnóstico se algo mudou.</p></a>`;
- const x=P[i],href=x.kind==='eb'?'#ebook/'+x.eb:x.kind==='cr'?'#curso/'+encodeURIComponent(x.cr):x.href;
- return `<div class="nextc">${leaf}<span class="tag gold">Seu próximo passo · ${i+1} de ${P.length}</span><h2>${esc(x.t)}</h2><p>${esc(x.why||'')}</p><div class="bar" style="background:rgba(0,0,0,.3);margin-bottom:14px"><i style="width:${dn/P.length*100}%;background:var(--gold)"></i></div><div style="display:flex;gap:8px"><a class="btn b-gold sm" href="${href}">${x.kind==='eb'?'Ler agora':'Fazer agora'} →</a><a class="btn b-out sm" href="#plano" style="border-color:rgba(255,255,255,.5);color:#fff">Meu plano</a></div></div>`}
+ const x=P[i],href=x.kind==='eb'?'#ebook/'+x.eb:x.kind==='cr'||x.kind==='aula'?'#curso/'+encodeURIComponent(x.cr):x.href;
+ return `<div class="nextc">${leaf}<span class="tag gold">Seu próximo passo · ${i+1} de ${P.length}</span><h2>${esc(x.t)}</h2><p>${esc(x.why||'')}</p><div class="bar" style="background:rgba(0,0,0,.3);margin-bottom:14px"><i style="width:${dn/P.length*100}%;background:var(--gold)"></i></div><div style="display:flex;gap:8px"><a class="btn b-gold sm" href="${href}">${({eb:'Ler agora',cr:'Conhecer o curso',aula:'Entrar na lista'})[x.kind]||'Fazer agora'} →</a><a class="btn b-out sm" href="#plano" style="border-color:rgba(255,255,255,.5);color:#fff">Meu plano</a></div>${x.id?`<button class="lnk pular" data-pular="${esc(x.id)}">Pular este passo</button>`:''}</div>${linkNota()}`}
+/* conta criada no diagnóstico: o progresso só vai para a nuvem depois do toque no link do e-mail */
+function linkNota(){const u=user();if(!u||!store.get('cpjx-link',0)||Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))return '';return `<p class="small lknota">Para guardar o seu progresso, toque no link que enviamos para <b>${esc(u.email)}</b>.</p>`}
 V.inicio=()=>{const u=user()||{nome:''},L=lvlInfo(),n=nRead(curEb),E=EB[curEb],pf=pfDone(),quiz=store.get('cpj-quiz',[]),next=MS.filter(x=>!done[x.id]).slice(0,3),rec=recommend();
  const pp=perfil(),P=dxDone()?buildPlan():null,pd=P?P.filter(x=>x.ok).length:0,F=fin(),sc=quiz.length>=Q.length?score():null,NM={idi:'Idioma',pro:'Profissão',exp:'Experiência',net:'Networking'},low=sc?Object.keys(sc).sort((a,b)=>sc[a]-sc[b])[0]:null,NE=Object.keys(EB).length,nl=Object.keys(EB).filter(id=>nRead(id)>=EB[id].CH.length).length,na=Object.keys(EB).filter(id=>nRead(id)>0).length;
- const tools=[[dxDone()?'#plano':'#diagnostico',dxDone()?'Meu plano':'Diagnóstico',TI.dg,'#e2163a',dxDone()?`${pd} de ${P.length} passos`:'3 minutos'],['#financas','Finanças',TI.fi,'#1f8a63',F.falta>0?`${Math.round(F.pct)}% guardado`:'Meta batida'],['#escolas','Escolas',TI.sc,'#1d5f8f',pp.destino&&pp.destino!=='Ainda não sei'?pp.destino:'10 cidades'],['#missoes','Missões',TI.ms,'#b7791f',`${MS.filter(x=>done[x.id]).length} de ${MS.length}`],['#novaarea','Nova área',TI.na,'#6b46c1','Recomeçar'],['#indicar','Indicar',TI.pin,'#c2185b','+100 XP']];
+ const tools=[[dxDone()?'#plano':'#diagnostico',dxDone()?'Meu plano':'Diagnóstico',TI.dg,'#e2163a',dxDone()?`${pd} de ${P.length} passos`:'1 minuto'],['#financas','Finanças',TI.fi,'#1f8a63',F.falta>0?`${Math.round(F.pct)}% guardado`:'Meta batida'],['#escolas','Escolas',TI.sc,'#1d5f8f',pp.destino&&pp.destino!=='Ainda não sei'?pp.destino:'10 cidades'],['#missoes','Missões',TI.ms,'#b7791f',`${MS.filter(x=>done[x.id]).length} de ${MS.length}`],['#novaarea','Nova área',TI.na,'#6b46c1','Recomeçar'],['#indicar','Indicar',TI.pin,'#c2185b','+100 XP']];
  const mineC=COURSES.filter(c=>c.ty!=='Nosso curso'),pick=(rec?[rec]:[]).concat(mineC.filter(c=>!rec||c.id!==rec.id)).slice(0,10);
  const kpi=(href,ic,t,v,sub,pct,col)=>`<a class="kpi" href="${href}"><span class="kh"><i>${ic}</i>${t}</span><b>${v}</b><span class="ks">${sub}</span><span class="kb"><i style="width:${Math.max(3,Math.min(100,pct))}%;background:${col}"></i></span></a>`;
  return `<div class="hi"><div><span class="small">Olá, ${esc((u.nome||'').split(' ')[0]||'viajante')} 👋</span><h1>Meu plano para o Canadá</h1></div>${pp.destino&&pp.destino!=='Ainda não sei'?`<a class="dest" href="#escolas">📍 ${esc(pp.destino)}</a>`:''}</div>
@@ -966,10 +982,9 @@ function svPrev(){if(!sv)return;const id=sv.dataset.id,k=+sv.dataset.k;if(k>0)re
 function closeStory(keep){clearTimeout(svT);if(sv){sv.remove();sv=null}if(!keep)document.body.style.overflow=''}
 
 function dxNext(){const S=dxSteps();dxi++;if(dxi<S.length){render();scrollTo(0,0);return}
- dxi=-1;const g=dxFinish();document.body.classList.add('imm');const P=buildPlan();
- $('view').innerHTML=`<div class="view dx-build"><div><div class="sp"></div><h1>Montando o seu plano…</h1><ul style="padding:0">${['Lendo o seu perfil','Calculando a sua meta financeira','Escolhendo e-books e cursos',`Ordenando os ${P.length} passos`].map((x,i)=>`<li style="animation-delay:${.3+i*.45}s">✓ ${x}</li>`).join('')}</ul></div></div>`;
- setTimeout(()=>{location.hash='#plano';setTimeout(()=>{toast(g?`Plano pronto · +${g} XP`:'Plano atualizado');confetti(document.querySelector('.view h1'))},120)},RM?300:2300)}
-document.addEventListener('submit',e=>{if(e.target.id!=='dxt')return;e.preventDefault();const v=$('dxv').value.trim();if(!v){$('dxv').focus();return}dxSave(dxSteps()[dxi].k,v.slice(0,80));dxNext()});
+ dxi=-1;const nova=dxNova(),g=dxFinish();document.body.classList.add('imm');const P=buildPlan();
+ $('view').innerHTML=`<div class="view dx-build"><div><div class="sp"></div><h1>Montando o seu plano…</h1><ul style="padding:0">${(nova?['Lendo o seu perfil','Calculando a sua nota','Escolhendo a sua cidade',`Ordenando os ${P.length} passos`]:['Lendo o seu perfil','Calculando a sua meta financeira']).map((x,i)=>`<li style="animation-delay:${.3+i*.45}s">✓ ${x}</li>`).join('')}</ul></div></div>`;
+ setTimeout(()=>{location.hash=nova?'#plano':'#financas';setTimeout(()=>{toast(g?`Plano pronto · +${g} XP`:'Plano atualizado');confetti(document.querySelector('.view h1'))},120)},RM?300:2300)}
 function sheet(html,onMount){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="in" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.remove()});onMount&&onMount(d);const f=d.querySelector('input,select,button');f&&f.focus();return d}
 function profileSheet(){const p=perfil();sheet(`<h2>Complete seu perfil</h2><p class="small">Com isso, o app escolhe missões, e-books e cursos certos para você. <b style="color:var(--gold)">+50 XP</b> ao completar.</p><form id="pform">${PF.map(([k,l,t,o])=>t==='sel'?`<label>${l}<select name="${k}"><option value="">Escolha</option>${o.map(x=>`<option ${p[k]===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`:`<label>${l}<input name="${k}" type="${t}" value="${esc(p[k]||'')}" placeholder="${esc(o)}" ${k==='whats'?'autocomplete="tel" inputmode="tel"':''}></label>`).join('')}<button class="btn b-red full" type="submit">Salvar perfil</button><button class="btn b-out full" type="button" data-close style="margin-top:8px">Depois</button></form>`,d=>{
  d.querySelector('#pform').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),o={};PF.forEach(([k])=>{const v=String(fd.get(k)||'').trim().slice(0,120);if(v)o[k]=v});store.set('cpj-perfil',o);
@@ -1042,6 +1057,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const n=t.closest('[data-na]');if(n){na=n.dataset.na;addXP('area');render();return}
  const sch=t.closest('[data-school]');if(sch){schoolSheet(sch.dataset.school,sch.dataset.city);return}
  const dxo=t.closest('[data-dxo]');if(dxo){const S=dxSteps(),s=S[dxi];dxSave(s.k,dxo.dataset.dxo);dxNext();return}
+ const pl=t.closest('[data-pular]');if(pl){pularPasso(pl.dataset.pular);return}
  if(t.closest('[data-dxback]')){dxi=Math.max(0,dxi-1);render();return}
  if(t.closest('[data-dxstart]')){dxIntro=false;dxi=0;dxStart();render();return}
  if(t.closest('[data-dxexit]')){dxi=-1;dxIntro=false;try{sessionStorage.setItem('cpj-dxa','1')}catch(_){}location.hash='#inicio';setTimeout(()=>toast(Object.keys(dxW()).length?'Tudo bem! Suas respostas ficaram salvas. Continue quando quiser.':'Tudo bem! O diagnóstico fica no Início quando você quiser.'),200);return}
@@ -1052,7 +1068,7 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('#logout')){if(window.CPJ&&CPJ.live){$('a-out').click();return}store.set('cpj-user',null);showOnb();return}
  const gb=t.closest('[data-go-buy]');if(gb){const id=gb.dataset.goBuy;addLead('curso-'+id);if(!BUY[id]){BUY[id]={st:'clique',t:Date.now(),em:(user()||{}).email||''};save()}if(gb.dataset.soon){e.preventDefault();toast('Link do parceiro em configuração. Avisamos por e-mail quando abrir.')}return}
  const bo=t.closest('[data-bought]');if(bo){const id=bo.dataset.bought,cc=COURSES.find(x=>x.id===id),u=user()||{};sheet(`<h2>Já comprou ${esc(cc.t)}?</h2><p class="small">Confirme com o e-mail usado na compra. Assim que a Hotmart aprovar o pagamento, os <b style="color:var(--gold)">+${BUYXP} XP</b> entram sozinhos na sua jornada.</p><label>E-mail da compra<input id="buyem" type="email" value="${esc(u.email||'')}"></label><button class="btn b-gold full" id="okbuy">Confirmar compra</button><button class="btn b-out full" data-close style="margin-top:8px">Ainda não comprei</button>`,d=>d.querySelector('#okbuy').addEventListener('click',()=>{if(!owned(id))BUY[id]={st:'pendente',t:Date.now(),em:d.querySelector('#buyem').value.trim()};save();d.remove();render();toast('Compra em confirmação. O XP entra quando a Hotmart aprovar.')}));return}
- const w=t.closest('#wait');if(w){addLead('lista-espera-curso');toast('Você está na lista! Avisamos da aula especial ao vivo e do seu desconto de '+dscOf(xpTotal())+'%.');return}
+ const w=t.closest('#wait');if(w){addLead('curso-4-pilares');toast('Você está na lista! Avisamos da aula especial ao vivo e do seu desconto de '+dscOf(xpTotal())+'%.');return}
 });
 document.addEventListener('input',e=>{if(e.target.id==='cq'){cq=e.target.value;const pos=e.target.selectionStart;render();const i=$('cq');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}return}const k=e.target.dataset&&e.target.dataset.fk;if(!k)return;const s=Object.assign({},CDEF,store.get('cpj-calc',{}));s[k]=e.target.value;store.set('cpj-calc',s);if(addXP('meta'))toast('Meta definida · +20 XP');const o=$('finout');if(o){o.innerHTML=finOut(fin());requestAnimationFrame(()=>requestAnimationFrame(()=>o.querySelectorAll('.fgc[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)))}});
 

@@ -10,6 +10,7 @@
   var PT_C = 'BR PT AO MZ CV GW ST TL'.split(' ');
   var ES_C = 'ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR GQ'.split(' ');
   var me = document.currentScript;
+  var ver = me && me.src ? (me.src.match(/\?.*$/) || [''])[0] : ''; // a versão do i18n.js vale também para o dicionário
   var base = me && me.src ? me.src.replace(/i18n\.js(\?.*)?$/, '') : 'js/';
   var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -253,7 +254,7 @@
     lang = l; idx = l === 'es' ? 1 : 0;
     window.CPJ_LANG = l;
     if (l === 'pt' || EX) { applyAll(); done(); return; }
-    var s = document.createElement('script'); s.src = base + 'i18n-dict.js';
+    var s = document.createElement('script'); s.src = base + 'i18n-dict.js' + ver;
     s.onload = function () { index(); applyAll(); done(); };
     s.onerror = done;
     document.head.appendChild(s);
